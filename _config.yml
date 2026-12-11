@@ -1,0 +1,55 @@
+remote_theme: "mmistakes/minimal-mistakes@4.26.2"
+minimal_mistakes_skin: "default"
+
+locale: "vi-VN"
+title: "Ghi chú học tập · Đức Anh"
+description: "Sổ tay học tập: ghi nhanh trong kỳ, chỉnh sửa cuối kỳ."
+url: "https://lokidinh.github.io"
+baseurl: "/notes"
+repository: "LokiDinh/notes"
+timezone: Asia/Ho_Chi_Minh
+search: true
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: true
+  toc_levels: 1..6
+
+plugins:
+  - jekyll-remote-theme
+  - jekyll-include-cache
+  - jekyll-feed
+  - jekyll-sitemap
+
+footer:
+  links:
+    - label: "Portfolio của Đức Anh"
+      icon: "fas fa-fw fa-user"
+      url: "https://lokidinh.github.io/"
+
+category_archive:
+  type: liquid
+  path: /categories/
+tag_archive:
+  type: liquid
+  path: /tags/
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: single
+      author_profile: false
+      read_time: false
+      show_date: true
+      share: false
+      related: true
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: single
+      author_profile: false

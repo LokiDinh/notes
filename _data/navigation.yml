@@ -1,0 +1,13 @@
+main:
+  - title: "Đang học"
+    url: /dang-hoc/
+  - title: "Thống kê kinh tế"
+    url: /thong-ke-kinh-te/
+  - title: "Tiếng Anh"
+    url: /tieng-anh/
+  - title: "Marketing"
+    url: /marketing/
+  - title: "Ôn thi hạng B"
+    url: /on-thi-ly-thuyet-hang-b/
+  - title: "Portfolio ↗"
+    url: https://lokidinh.github.io/
