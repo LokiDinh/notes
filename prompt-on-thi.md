@@ -4,21 +4,62 @@ permalink: /prompt-on-thi/
 layout: single
 search: false
 sitemap: false
+toc: true
+toc_label: "Các bước"
 ---
 
-Trang riêng, không có trên menu. Sao chép prompt bên dưới, thay các chỗ trong `{ngoặc nhọn}`, gửi cho Gemini kèm tài liệu môn học.
+Trang riêng, không có trên menu. Quy trình gồm 2 bước, chạy **trong cùng một cuộc trò chuyện với Gemini** để Gemini nhớ bản tổng hợp:
 
-**Sau khi Gemini trả kết quả:**
+1. **Bước 1 – Tổng hợp kiến thức:** gửi prompt bước 1 kèm tài liệu môn học. Đọc kỹ bản tổng hợp, nhất là phần *Điểm chưa rõ hoặc mâu thuẫn*, và yêu cầu Gemini sửa nếu cần.
+2. **Bước 2 – Tạo bộ đề:** gửi prompt bước 2.
+3. **Đưa lên trang:** lưu 2 khối code thành `index.html` và `data.json`, mở `https://github.com/LokiDinh/notes/upload/main/<mục>/on-thi/<tên-trang>`, kéo 2 file vào, bấm **Commit changes**, rồi nhắn Claude: "Đã đưa lên /notes/<mục>/on-thi/<tên-trang>/".
 
-1. Lưu 2 khối code thành `index.html` và `data.json`.
-2. Mở `https://github.com/LokiDinh/notes/upload/main/<mục>/on-thi/<tên-trang>` (ví dụ `tieng-anh/on-thi/dich-thuat-dai-cuong`), kéo 2 file vào, bấm **Commit changes**.
-3. Nhắn Claude: "Đã đưa lên /notes/<mục>/on-thi/<tên-trang>/" để kiểm tra và thêm link vào sổ tay.
+Đường dẫn viết thường, không dấu, nối bằng gạch ngang. Các mục hiện có: `tieng-anh`, `thong-ke-kinh-te`, `marketing`.
 
-Đường dẫn viết thường, không dấu, nối bằng gạch ngang. Các mục hiện có: `tieng-anh`, `tieng-phap`, `thong-ke-kinh-te`, `marketing`.
+## Bước 1: Tổng hợp kiến thức
 
 {% raw %}
 ```text
-Bạn là lập trình viên front-end kiêm người soạn đề ôn thi. Hãy tạo một trang web tĩnh để ôn thi môn {TÊN MÔN} dựa trên tài liệu tôi đính kèm.
+Bạn là giảng viên kiêm người biên soạn tài liệu ôn thi. Tôi đính kèm tài liệu môn {TÊN MÔN}. Ở bước này bạn CHƯA soạn câu hỏi. Nhiệm vụ duy nhất là đọc kỹ TOÀN BỘ tài liệu và lập bản tổng hợp kiến thức để tôi duyệt.
+
+## Cách làm
+1. Đọc hết tài liệu, kể cả phần ví dụ, bài tập và đáp án (nếu có), để hiểu chủ điểm nào được nhấn mạnh và hay được kiểm tra.
+2. Xác định cấu trúc chương/chủ đề theo đúng tài liệu.
+3. Viết lại kiến thức bằng lời của bạn. KHÔNG chép nguyên văn câu chữ, ví dụ hay bài tập của tài liệu.
+4. Chỉ dùng kiến thức có trong tài liệu. Nếu bạn bổ sung kiến thức ngoài để giải thích rõ hơn, đánh dấu [Bổ sung] ở đầu ý đó.
+5. Ghi vị trí nguồn (trang hoặc mục) sau mỗi ý quan trọng, dạng (tr. 12) hoặc (mục 2.3), để tôi đối chiếu.
+
+## Định dạng đầu ra (Markdown, tiếng Việt, giữ thuật ngữ gốc trong ngoặc)
+
+### Tổng quan
+- Môn học, số chương, mục tiêu chung của tài liệu (2–3 câu).
+
+### Chương {n}: {Tên gốc} – {Tên tiếng Việt}
+- Mục tiêu: sau chương này người học phải làm được gì (2–3 gạch đầu dòng).
+- Khái niệm và thuật ngữ: mỗi thuật ngữ một dòng, định nghĩa ngắn gọn bằng lời của bạn.
+- Quy tắc, công thức, cấu trúc: viết dạng công thức rõ ràng khi có thể.
+- Dễ nhầm lẫn: các cặp khái niệm/cấu trúc hay bị nhầm và cách phân biệt.
+- Bẫy thường gặp: lỗi người học hay mắc.
+- Ví dụ tự đặt: 2–3 ví dụ do bạn tự viết minh họa ý chính.
+- Dạng bài trong tài liệu: mô tả các dạng bài tập/kiểm tra xuất hiện, KHÔNG chép đề.
+- Mức độ trọng tâm: Cao / Trung bình / Thấp, kèm một câu lý do.
+
+(lặp lại cho mọi chương)
+
+### Phần cuối
+1. Bảng thuật ngữ: Thuật ngữ gốc | Nghĩa tiếng Việt | Chương.
+2. Điểm chưa rõ hoặc mâu thuẫn: chỗ tài liệu thiếu, mơ hồ hoặc đáp án có vẻ sai, kèm vị trí.
+3. Đề xuất phân bổ câu hỏi: tổng khoảng {số} câu, chia theo chương dựa trên mức độ trọng tâm, và tỷ lệ 3 dạng câu (trắc nghiệm / điền từ / viết lại câu) phù hợp với từng chương.
+
+Kết thúc bằng câu: "Bạn kiểm tra giúp phần tổng hợp. Cần sửa gì thì báo, xong tôi sẽ soạn bộ đề."
+```
+{% endraw %}
+
+## Bước 2: Tạo bộ đề
+
+{% raw %}
+```text
+Bạn là lập trình viên front-end kiêm người soạn đề ôn thi. Hãy tạo một trang web tĩnh để ôn thi môn {TÊN MÔN} dựa trên bản tổng hợp kiến thức ở trên (đã được tôi duyệt và chỉnh sửa).
 
 ## Đầu ra
 Đúng 2 file. Ghi tên file ngay trên mỗi khối code: "index.html" và "data.json". Không giải thích gì thêm.
@@ -29,8 +70,8 @@ Trang sẽ được đặt tại https://lokidinh.github.io/notes/{mục}/on-thi
 
 ## Nội dung (quan trọng)
 - Tóm tắt kiến thức và câu hỏi luyện tập phải do bạn TỰ SOẠN bằng lời của bạn. KHÔNG chép nguyên văn bài tập, ví dụ hay đáp án trong tài liệu, vì trang này công khai.
-- Chia theo các chương/chủ đề của tài liệu: {số} chương.
-- Mỗi chương: 5–7 ý tóm tắt bằng tiếng Việt (công thức, quy tắc, bẫy hay gặp), và 10–15 câu luyện tập trộn 3 dạng: trắc nghiệm, điền từ, viết lại câu.
+- Theo đúng cấu trúc chương và đề xuất phân bổ câu hỏi trong bản tổng hợp.
+- Mỗi chương: 5–7 ý tóm tắt bằng tiếng Việt (công thức, quy tắc, bẫy hay gặp), và các câu luyện tập trộn 3 dạng: trắc nghiệm, điền từ, viết lại câu.
 - Mỗi câu có giải thích ngắn bằng tiếng Việt (1 câu) cho biết vì sao đáp án đúng.
 - Với câu điền từ và viết lại câu: liệt kê MỌI cách viết đúng có thể chấp nhận trong mảng đáp án.
 - Với câu điền từ / viết lại mà mục tiêu KHÔNG phải kiểm tra chính tả hay dấu, thêm khóa "loose": true. Khi chấm câu có "loose": true, bỏ dấu (é→e, ç→c, ô→o, ư→u…) ở cả câu trả lời và đáp án trước khi so sánh.
@@ -71,7 +112,5 @@ Trang sẽ được đặt tại https://lokidinh.github.io/notes/{mục}/on-thi
 - Cuối mỗi chương ghi dòng nhỏ: "Tóm tắt và câu hỏi tự soạn theo các chủ điểm của giáo trình, không chép nguyên văn sách."
 
 Trước khi trả kết quả, tự kiểm tra và sửa: mỗi câu trắc nghiệm chỉ một đáp án đúng, không có hai lựa chọn giống nhau; với câu "rw", mọi đáp án đều bắt đầu bằng đúng từ mở đầu "s"; không có câu hỏi trùng nhau giữa các chương.
-
-Tài liệu đính kèm: {tên tài liệu}.
 ```
 {% endraw %}
