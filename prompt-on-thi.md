@@ -65,6 +65,8 @@ Bạn là lập trình viên front-end kiêm người soạn đề ôn thi. Hãy
 Đúng 2 file. Ghi tên file ngay trên mỗi khối code: "index.html" và "data.json". Không giải thích gì thêm.
 1. index.html: toàn bộ HTML, CSS, JavaScript trong một file, không dùng framework, không build. Chỉ được tải thêm font Google Fonts "Be Vietnam Pro".
 2. data.json: toàn bộ nội dung ôn thi.
+3. Ngay trước thẻ </body> của index.html, thêm đúng dòng này (nút "Hỏi AI" dùng chung của sổ tay): <script src="/notes/assets/js/ask-ai.js" defer></script>
+   Mỗi câu hỏi phải nằm trong một thẻ <article class="card"> riêng; khối tóm tắt là <details class="summary-box">.
 
 Trang sẽ được đặt tại https://lokidinh.github.io/notes/{mục}/on-thi/{tên-trang}/. Link quay lại đặt ở đầu trang, trỏ tới /notes/{mục}/, chữ hiển thị "‹ {Tên mục} · Ghi chú học tập".
 
