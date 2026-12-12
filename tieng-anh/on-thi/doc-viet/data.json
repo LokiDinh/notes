@@ -1,0 +1,1034 @@
+{
+  "chapters": [
+    {
+      "id": 1,
+      "title": "Unit 1: Sociology – First Impressions",
+      "vi": "Tạo ấn tượng ban đầu",
+      "sum": [
+        "Bố cục đoạn văn/bài luận hướng dẫn (How-to): <b>Topic Sentence / Thesis Statement → 2–3 ý lớn (kèm ví dụ, lý do) → Kết bài</b>, dùng từ nối thứ tự <i>First, Second, Finally</i>.",
+        "Câu điều kiện có thật ở hiện tại (thói quen, sự thật chung): <b>If / When + S + V(hiện tại đơn), S + V(hiện tại đơn) / may / might / could + V</b>.",
+        "Câu điều kiện có thật ở tương lai (kết quả có thể xảy ra): <b>If / When + S + V(hiện tại đơn), S + will / be going to + V</b>.",
+        "Bẫy hay gặp: <b>Không dùng will ngay sau If/When</b>; luôn chia thì hiện tại đơn trong mệnh đề điều kiện.",
+        "Chuỗi nhân quả (<i>causal chain</i>) khác trình tự thời gian: sự kiện trước phải là <b>nguyên nhân trực tiếp</b> gây ra sự kiện sau.",
+        "Kiểm tra kỹ từ loại (<i>word forms</i>): phân biệt danh từ (<i>confidence, accomplishment</i>), động từ (<i>demonstrate, impress</i>), tính từ (<i>effective, punctual</i>) trước khi đặt vào câu."
+      ],
+      "essay": {
+        "prompt": "How do you make a good first impression in a new workplace or job interview?",
+        "type": "How-to Essay (Mở rộng từ Paragraph lên Essay 4 đoạn)",
+        "outline": [
+          "Mở bài: Nêu tầm quan trọng của ấn tượng ban đầu trong môi trường học tập/công việc. Thesis statement: chuẩn bị kỹ trước cuộc gặp và giao tiếp khéo léo sẽ giúp tạo ấn tượng tích cực.",
+          "Thân bài 1 (Chuẩn bị trước khi gặp): Tìm hiểu về tổ chức, ăn mặc chuyên nghiệp và đến đúng giờ (dùng câu điều kiện có thật).",
+          "Thân bài 2 (Giao tiếp trực tiếp): Dùng trò chuyện xã giao (small talk) để tìm điểm chung, duy trì giao tiếp bằng mắt và tránh lời nói thiếu lịch sự.",
+          "Kết bài: Tóm tắt hai yếu tố cốt lõi (sự chuẩn bị và thái độ giao tiếp) và khẳng định lợi ích lâu dài."
+        ],
+        "sample": [
+          "Meeting someone for the first time in a professional setting can feel stressful, yet those opening minutes often shape future opportunities. Whether you are attending a job interview or joining a new team, people quickly form judgments based on your behavior. Fortunately, making a positive first impression is a skill anyone can master. If you prepare thoroughly beforehand and communicate with genuine confidence, you will leave a lasting, favorable impression.",
+          "First, careful preparation demonstrates that you take the meeting seriously. Before an interview, you should research the company's history, main goals, and recent projects. When you know key facts about an organization, you can ask thoughtful questions that impress the interviewer. In addition, choosing neat, professional clothing and arriving ten minutes early show that you are responsible and punctual. If you walk in rushed or unprepared, the other person may assume that you lack discipline.",
+          "Second, effective communication during the conversation helps build immediate trust. Starting with polite small talk is a reliable way to find common ground and make everyone feel comfortable. For example, mentioning a shared interest or complimenting the office environment can keep the dialogue flowing naturally. While speaking, you should maintain steady eye contact and smile warmly, because these habits make you appear honest and approachable. At the same time, avoid using slang or making offensive jokes, as careless remarks can quickly ruin an otherwise strong meeting.",
+          "In short, creating a great first impression does not require perfection, but it does demand effort and awareness. By preparing well in advance and practicing respectful, attentive communication, you can turn brief introductions into valuable relationships. If you apply these simple habits consistently, every new encounter will become a stepping stone to personal and professional success."
+        ],
+        "tips": [
+          "Dùng ít nhất 2–3 câu điều kiện có thật (If/When + hiện tại đơn, will/may + V) để đạt chuẩn ngữ pháp Unit 1.",
+          "Chèn từ nối liệt kê thứ tự (First, Second, In addition) để cấu trúc How-to rõ ràng.",
+          "Đưa từ vựng trọng tâm của Unit 1 vào bài một cách tự nhiên: demonstrate, impress, punctual, responsible, effective, common ground, eye contact, offensive."
+        ]
+      },
+      "qs": [
+        {
+          "t": "mc",
+          "q": "Trong một đoạn văn học thuật, chức năng chính của câu chủ đề (topic sentence) là gì?",
+          "o": [
+            "Nêu chủ đề và ý kiểm soát chính của cả đoạn văn",
+            "Liệt kê toàn bộ ví dụ minh họa cho bài viết",
+            "Tổng kết lại nội dung của bài luận",
+            "Giải thích nghĩa của các từ vựng mới"
+          ],
+          "a": 0,
+          "ex": "Câu chủ đề (topic sentence) giới thiệu chủ đề và ý kiểm soát (controlling idea) định hướng toàn bộ đoạn văn."
+        },
+        {
+          "t": "mc",
+          "q": "Cặp sự kiện nào sau đây thể hiện đúng mối quan hệ chuỗi nhân quả (causal chain) thay vì chỉ là thứ tự thời gian?",
+          "o": [
+            "Bạn tập trung lắng nghe → người đối diện cảm thấy được tôn trọng → sự tin tưởng hình thành",
+            "Bạn thức dậy lúc 6 giờ → bạn uống trà → bạn đi bộ ra trạm xe buýt",
+            "Hôm qua trời nắng → hôm nay là thứ Ba → tuần sau có kỳ nghỉ",
+            "Cô ấy đọc xong chương 1 → cô ấy gấp sách lại → trời bắt đầu tối"
+          ],
+          "a": 0,
+          "ex": "Chuỗi nhân quả yêu cầu sự kiện trước trực tiếp tạo ra kết quả ở sự kiện tiếp theo."
+        },
+        {
+          "t": "mc",
+          "q": "Chọn câu dùng ĐÚNG cấu trúc câu điều kiện có thật ở tương lai (future real conditional):",
+          "o": [
+            "If you practice your answers beforehand, you will sound more natural.",
+            "If you will practice your answers beforehand, you sound more natural.",
+            "If you practiced your answers beforehand, you will sound more natural.",
+            "When you will arrive on time, the manager respects you."
+          ],
+          "a": 0,
+          "ex": "Câu điều kiện có thật ở tương lai dùng hiện tại đơn trong mệnh đề If và will + V nguyên mẫu ở mệnh đề chính."
+        },
+        {
+          "t": "mc",
+          "q": "Từ loại nào phù hợp nhất để điền vào chỗ trống: 'Maintaining eye contact helps build ___ during an interview.'",
+          "o": [
+            "confidence",
+            "confident",
+            "confidently",
+            "confide"
+          ],
+          "a": 0,
+          "ex": "Sau ngoại động từ build cần một danh từ làm tân ngữ (confidence)."
+        },
+        {
+          "t": "fill",
+          "q": "If a speaker tells an offensive joke, the listeners ___ (may / feel) awkward.",
+          "a": [
+            "may feel"
+          ],
+          "ex": "Câu điều kiện có thật ở hiện tại có thể dùng động từ khuyết thiếu may + V nguyên mẫu ở mệnh đề kết quả."
+        },
+        {
+          "t": "fill",
+          "q": "When you ___ (prepare) carefully for a presentation, you make a better impression.",
+          "a": [
+            "prepare"
+          ],
+          "ex": "Mệnh đề điều kiện bắt đầu bằng When luôn chia ở thì hiện tại đơn."
+        },
+        {
+          "t": "fill",
+          "q": "She spoke with great ___ (confident) even though she was meeting the director for the first time.",
+          "a": [
+            "confidence"
+          ],
+          "ex": "Sau giới từ with và tính từ great cần danh từ confidence."
+        },
+        {
+          "t": "rw",
+          "q": "Arrive early so the interviewer will see that you are punctual. (Viết lại dùng câu điều kiện If)",
+          "s": "If you arrive early,",
+          "a": [
+            "If you arrive early, the interviewer will see that you are punctual."
+          ],
+          "ex": "Mệnh đề If chia hiện tại đơn (arrive), mệnh đề chính giữ will + V.",
+          "loose": true
+        },
+        {
+          "t": "rw",
+          "q": "You don't research the company, so you might miss important questions. (Viết lại dùng If)",
+          "s": "If you do not research the company,",
+          "a": [
+            "If you do not research the company, you might miss important questions.",
+            "If you do not research the company, you might miss the important questions."
+          ],
+          "ex": "Chuyển nguyên nhân thành mệnh đề If ở hiện tại đơn và giữ động từ khuyết thiếu might ở vế kết quả.",
+          "loose": true
+        },
+        {
+          "t": "rw",
+          "q": "People trust you more whenever you maintain steady eye contact. (Đảo mệnh đề điều kiện lên đầu câu)",
+          "s": "Whenever you maintain steady eye contact,",
+          "a": [
+            "Whenever you maintain steady eye contact, people trust you more."
+          ],
+          "ex": "Khi đưa mệnh đề Whenever lên đầu câu, cần thêm dấu phẩy ngăn cách với mệnh đề chính.",
+          "loose": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Unit 2: Nutritional Science – Food Appeal",
+      "vi": "Sức hấp dẫn của món ăn",
+      "sum": [
+        "Trật tự tính từ trước danh từ: <b>Opinion → Size → Age → Shape → Color → Origin → Material → Kind/Purpose + Noun</b>.",
+        "Tính từ trong tiếng Anh <b>luôn ở dạng số ít</b> (không thêm -s dù danh từ số nhiều).",
+        "Quy tắc số lượng: chỉ nên dùng tối đa <b>2–3 tính từ</b> trước danh từ; phần mô tả thêm nên đặt sau danh từ.",
+        "Bài miêu tả (<i>Descriptive</i>) cần dùng tính từ tác động nhiều giác quan (<b>nhìn, ngửi, nếm, chạm, cảm xúc</b>) thay vì chỉ khen chung chung <i>good/nice</i>.",
+        "Kỹ năng <b>Previewing</b> (đọc trước): xem tiêu đề, đề mục, hình ảnh, đoạn đầu và đoạn cuối để nắm nhanh ý chính.",
+        "<b>Inference</b> (suy luận) là rút ra thông tin không nói thẳng trong văn bản dựa trên bằng chứng sẵn có kết hợp kiến thức nền."
+      ],
+      "essay": {
+        "prompt": "Describe your favorite traditional dish and explain what makes it attractive to you.",
+        "type": "Descriptive Essay (Mở rộng từ Descriptive Paragraph lên Essay 4 đoạn)",
+        "outline": [
+          "Mở bài: Giới thiệu món ăn yêu thích (ví dụ: Phở bò truyền thống Việt Nam) và lý do món ăn đặc biệt. Thesis statement: phở hấp dẫn nhờ hương vị cân bằng, cách trình bày bắt mắt và giá trị gắn kết gia đình.",
+          "Thân bài 1 (Hương vị & nguyên liệu): Miêu tả nước dùng, bánh phở, thịt và rau thơm bằng tính từ cảm quan đa giác quan.",
+          "Thân bài 2 (Hình thức trình bày & ý nghĩa văn hóa): Miêu tả sự tương phản màu sắc trong bát sứ trắng và cảm giác ấm cúng mỗi dịp quây quần.",
+          "Kết bài: Khẳng định lại vị trí đặc biệt của món ăn trong ký ức và khẩu vị cá nhân."
+        ],
+        "sample": [
+          "Food is more than simple fuel for the body; it is an experience that engages all of our senses. Among the many meals I enjoy, nothing appeals to me more than a steaming bowl of traditional Vietnamese beef pho. Although its basic ingredients seem humble, the care behind every step turns it into an unforgettable meal. Pho is deeply attractive to me because of its balanced flavors, colorful presentation, and warm connection to my family.",
+          "First, the aroma and taste of pho immediately awaken the appetite. The clear golden broth simmers for hours with roasted ginger, star anise, and cinnamon, creating a rich, comforting fragrance that fills the entire kitchen. Inside the broth, tender thin beef slices rest over soft white rice noodles. When you squeeze fresh lime juice and add a few spicy red chili slices, the soup achieves a remarkable harmony of savory, sour, and mildly sweet notes that satisfy almost any taster.",
+          "Beyond taste, the visual arrangement makes every bowl look truly appetizing. My mother always serves pho in a large white ceramic bowl so that the vibrant green herbs, pale noodles, and dark beef stand out clearly against the bright background. This thoughtful contrast proves that we really do eat with our eyes before taking the first bite. Sharing this homemade dish on chilly Sunday mornings also brings my whole family together around the table, turning an ordinary breakfast into a cherished occasion.",
+          "Ultimately, pho remains my favorite dish because it delights both the palate and the heart. Its layered flavors, neat visual appeal, and comforting memories make it far superior to any fast-food meal. No matter where I travel in the future, the familiar scent of hot pho will always remind me of home."
+        ],
+        "tips": [
+          "Kiểm tra kỹ trật tự tính từ trước danh từ: 'large white ceramic bowl' (Size → Color → Material), 'spicy red chili slices' (Opinion/Taste → Color → Purpose/Noun).",
+          "Tránh nhồi quá 3 tính từ đứng liên tiếp trước một danh từ.",
+          "Lồng ghép từ vựng Unit 2: balanced, appetizing, arrangement, contrast, homemade, occasion, taster."
+        ]
+      },
+      "qs": [
+        {
+          "t": "mc",
+          "q": "Cụm danh từ nào sắp xếp ĐÚNG trật tự tính từ trong tiếng Anh?",
+          "o": [
+            "a beautiful small round ceramic bowl",
+            "a ceramic beautiful small round bowl",
+            "a round small beautiful ceramic bowl",
+            "a small ceramic beautiful round bowl"
+          ],
+          "a": 0,
+          "ex": "Trật tự chuẩn là Opinion (beautiful) → Size (small) → Shape (round) → Material (ceramic)."
+        },
+        {
+          "t": "mc",
+          "q": "Trong kỹ năng đọc hiểu, bước nào KHÔNG thuộc quy trình đọc trước (previewing)?",
+          "o": [
+            "Tra từ điển mọi từ mới trong toàn bộ bài đọc",
+            "Đọc tiêu đề và các đề mục phụ",
+            "Xem hình ảnh và chú thích minh họa",
+            "Đọc nhanh đoạn đầu và đoạn cuối"
+          ],
+          "a": 0,
+          "ex": "Previewing là đọc lướt nhanh để dự đoán chủ đề, không phải dừng lại tra từng từ mới."
+        },
+        {
+          "t": "mc",
+          "q": "Nếu một bài đọc nêu: 'Người siêu nhạy vị (supertasters) có lượng gai vị giác gấp 4–6 lần người ít nhạy vị và rất nhạy với vị đắng', ta có thể suy luận (infer) điều nào?",
+          "o": [
+            "Họ thường có xu hướng tránh các loại rau xanh có vị đắng như bông cải xanh.",
+            "Họ chắc chắn ăn nhiều đồ ăn nhanh hơn tất cả mọi người.",
+            "Họ có thể tự chọn trở thành supertaster bằng cách ăn ít muối.",
+            "Họ hoàn toàn không thể cảm nhận vị mặn."
+          ],
+          "a": 0,
+          "ex": "Dựa vào dữ kiện rất nhạy với vị đắng, ta suy luận hợp lý rằng họ thường tránh thực phẩm đắng."
+        },
+        {
+          "t": "fill",
+          "q": "The waiter served hot soup in an ___ (French / antique / elegant) silver pot. (Xếp lại 3 tính từ trong ngoặc theo đúng trật tự)",
+          "a": [
+            "elegant antique French"
+          ],
+          "ex": "Trật tự đúng là Opinion (elegant) → Age (antique) → Origin (French)."
+        },
+        {
+          "t": "fill",
+          "q": "Dark grilled foods look more appetizing when they are placed on a ___ (white / square / large) plate. (Xếp đúng trật tự 3 tính từ)",
+          "a": [
+            "large square white"
+          ],
+          "ex": "Trật tự đúng là Size (large) → Shape (square) → Color (white)."
+        },
+        {
+          "t": "fill",
+          "q": "Dựa vào ngữ cảnh: 'A balanced meal ___ (gồm có / tạo nên) fresh vegetables, whole grains, and lean protein.' Điền một động từ đồng nghĩa gần nhất với 'makes up' (gợi ý: bắt đầu bằng c).",
+          "a": [
+            "constitutes",
+            "contains",
+            "consists of"
+          ],
+          "ex": "Trong Unit 2, động từ constitutes mang nghĩa cấu thành/tạo nên (các đáp án tương đương ngữ cảnh như contains, consists of cũng hợp lý).",
+          "loose": true
+        },
+        {
+          "t": "rw",
+          "q": "She bought a cooking pan. It is heavy, Italian, and metal. (Gộp thành một câu có 3 tính từ đúng trật tự trước danh từ)",
+          "s": "She bought a",
+          "a": [
+            "She bought a heavy Italian metal cooking pan."
+          ],
+          "ex": "Trật tự chuẩn: Opinion/Quality (heavy) → Origin (Italian) → Material (metal) → Purpose (cooking).",
+          "loose": true
+        },
+        {
+          "t": "rw",
+          "q": "We dined at a restaurant downtown. It is cozy, new, and Korean. (Gộp thành một câu đúng trật tự tính từ)",
+          "s": "We dined at a",
+          "a": [
+            "We dined at a cozy new Korean restaurant downtown."
+          ],
+          "ex": "Trật tự chuẩn: Opinion (cozy) → Age (new) → Origin (Korean) trước danh từ restaurant.",
+          "loose": true
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Unit 3: Information Technology – Tech Impact",
+      "vi": "Tác động của công nghệ",
+      "sum": [
+        "<b>Parallel structure</b> (cấu trúc song song): các thành phần nối bằng <i>and, but, or</i> phải cùng từ loại hoặc cùng dạng ngữ pháp (<b>V – V, N – N, adv – adv, V-ing – V-ing</b>).",
+        "<b>Summary paragraph</b> (đoạn tóm tắt): nêu lại ý chính và chi tiết cần thiết bằng <b>từ ngữ của mình (paraphrase)</b>, tuyệt đối không chép nguyên văn và không chèn ý kiến cá nhân.",
+        "<b>Personal response paragraph</b> (phản hồi cá nhân): nêu rõ bạn đồng tình hay phản đối bài đọc kèm lý do cụ thể.",
+        "<b>Synonyms</b> (từ đồng nghĩa): phân biệt sắc thái khái quát (<i>follow, change, do</i>) với sắc thái cụ thể (<i>obey, revolutionize, complete</i>) để chọn từ chính xác.",
+        "Kỹ năng <b>Taking notes</b>: chỉ gạch chân từ mang nội dung (danh/động/tính từ) và tóm tắt ngắn bên lề, không viết câu dài dòng.",
+        "Bẫy hay gặp: lệch cấu trúc song song khi liệt kê (ví dụ nối <i>verb</i> với mệnh đề bị động hoặc nối cụm giới từ với trạng từ)."
+      ],
+      "essay": {
+        "prompt": "How has digital technology, such as tablets and smartphones, affected modern education and daily life?",
+        "type": "Advantages & Disadvantages / Response Essay (Mở rộng từ Summary & Personal Response)",
+        "outline": [
+          "Mở bài: Nêu sự phổ biến của thiết bị số trong học tập và đời sống. Thesis statement: công nghệ mang lại lợi ích lớn về tính sáng tạo và kết nối, nhưng cũng tạo ra thách thức về sự mất tập trung và bất bình đẳng truy cập.",
+          "Thân bài 1 (Lợi ích tích cực): Hỗ trợ học tập tương tác, tiếp cận nguồn tri thức toàn cầu và nhận phản hồi tức thì (áp dụng parallel structure).",
+          "Thân bài 2 (Hạn chế & góc nhìn cá nhân): Dễ gây xao nhãng bởi trò chơi/tin nhắn và bất lợi cho học sinh thiếu Internet ổn định; cần sự phối hợp quản lý.",
+          "Kết bài: Tóm tắt hai mặt của công nghệ và khẳng định cách sử dụng cân bằng sẽ quyết định hiệu quả."
+        ],
+        "sample": [
+          "Over the past two decades, digital devices have transformed nearly every part of human routine, from how we commute to how we study. In many schools, traditional notebooks are gradually sharing space with interactive tablets and online platforms. While these innovations clearly bring remarkable educational benefits, they also introduce serious limitations that cannot be ignored. Overall, technology improves learning when it is guided carefully, yet it requires clear boundaries to prevent distraction.",
+          "On the positive side, modern technology makes education more creative, interactive, and connected. Instead of relying solely on static textbooks, students can watch visual demonstrations, design digital models, and share projects with peers across the globe. Furthermore, online learning tools allow teachers to monitor progress and deliver instant feedback whenever a learner struggles. As a result, students stay more motivated and build essential computer skills for future careers in science and engineering.",
+          "However, relying heavily on digital screens also creates noticeable drawbacks. First, not every household has access to fast, reliable Internet, which puts some learners at an unfair disadvantage when completing assignments at home. Second, devices can easily distract students from their lessons. Once they finish a short task, many young users start playing games or messaging friends instead of listening to the instructor. In my view, technology should support human teaching rather than replace it completely.",
+          "In conclusion, digital tools have reshaped modern classrooms by expanding creativity and global communication, but they are not a perfect solution on their own. To maximize the benefits of technology, teachers need proper training, schools must filter distracting content, and parents should monitor screen habits at home. When everyone adapts responsibly, technology truly enriches our daily lives."
+        ],
+        "tips": [
+          "Kiểm tra ít nhất 3 câu có cấu trúc song song chuẩn (ví dụ: 'creative, interactive, and connected'; 'watch..., design..., and share...'; 'playing games or messaging friends').",
+          "Nếu đề yêu cầu Summary + Personal Response cho một bài đọc cụ thể, tách rạch ròi: phần Summary khách quan dùng paraphrase, phần Response nêu rõ quan điểm 'In my view / I agree that...'.",
+          "Dùng từ vựng Unit 3: interactive, digital, reliable, monitor, feedback, limitation, adapt, distract."
+        ]
+      },
+      "qs": [
+        {
+          "t": "mc",
+          "q": "Câu nào sử dụng ĐÚNG cấu trúc song song (parallel structure)?",
+          "o": [
+            "Modern tablets help students research topics, design models, and share ideas.",
+            "Modern tablets help students to research topics, designing models, and ideas are shared.",
+            "Modern tablets help students researching topics, design models, and to share ideas.",
+            "Modern tablets help students research topics, design models, and sharing ideas."
+          ],
+          "a": 0,
+          "ex": "Cả ba động từ sau help đều ở dạng nguyên mẫu không to (research, design, share)."
+        },
+        {
+          "t": "mc",
+          "q": "Trong cặp từ đồng nghĩa sau, từ nào mang sắc thái CỤ THỂ (specific) hơn: 'follow the rules' vs. 'obey the rules'?",
+          "o": [
+            "obey (ngụ ý bắt buộc phải tuân lệnh)",
+            "follow (ngụ ý bắt buộc phải tuân lệnh)",
+            "Cả hai từ có sắc thái hoàn toàn giống hệt nhau",
+            "Không từ nào dùng được với rules"
+          ],
+          "a": 0,
+          "ex": "Follow mang nghĩa chung là làm theo, còn obey cụ thể hơn vì hàm ý sự bắt buộc phải chấp hành."
+        },
+        {
+          "t": "mc",
+          "q": "Nguyên tắc quan trọng nhất khi viết đoạn văn tóm tắt (summary paragraph) là gì?",
+          "o": [
+            "Diễn đạt lại ý chính và chi tiết cốt lõi bằng từ ngữ của mình, không chèn ý kiến cá nhân",
+            "Chép lại nguyên văn các câu hay nhất trong bài đọc",
+            "Chỉ viết cảm xúc cá nhân của người đọc về bài viết",
+            "Liệt kê toàn bộ ví dụ nhỏ nhất trong bài gốc"
+          ],
+          "a": 0,
+          "ex": "Summary đòi hỏi tính khách quan và sử dụng từ đồng nghĩa/cấu trúc khác (paraphrase) để nêu lại ý chính."
+        },
+        {
+          "t": "fill",
+          "q": "The new software allows users to edit photos quickly and ___ (accurate). (Điền dạng từ đúng để đảm bảo cấu trúc song song)",
+          "a": [
+            "accurately"
+          ],
+          "ex": "Liên từ and nối hai trạng từ bổ nghĩa cho edit: quickly and accurately."
+        },
+        {
+          "t": "fill",
+          "q": "During class, some students stop focusing on the lesson and start texting friends or ___ (play) online games.",
+          "a": [
+            "playing"
+          ],
+          "ex": "Cấu trúc song song với texting đòi hỏi dạng V-ing là playing."
+        },
+        {
+          "t": "fill",
+          "q": "The robot can vacuum the carpet, mop the tiles, and ___ (wash) the dishes automatically.",
+          "a": [
+            "wash"
+          ],
+          "ex": "Sau động từ khuyết thiếu can, cả ba động từ phải song song ở dạng nguyên mẫu: vacuum, mop, and wash."
+        },
+        {
+          "t": "rw",
+          "q": "Teachers can monitor student progress. Teachers can give instant feedback. (Gộp thành một câu dùng cấu trúc song song với and)",
+          "s": "Teachers can",
+          "a": [
+            "Teachers can monitor student progress and give instant feedback."
+          ],
+          "ex": "Lược bỏ chủ ngữ và động từ khuyết thiếu lặp lại để nối song song hai cụm động từ nguyên mẫu.",
+          "loose": true
+        },
+        {
+          "t": "rw",
+          "q": "Smart devices are useful. Smart devices are affordable. Smart devices are portable. (Gộp thành một câu song song)",
+          "s": "Smart devices are",
+          "a": [
+            "Smart devices are useful, affordable, and portable.",
+            "Smart devices are useful, portable, and affordable.",
+            "Smart devices are affordable, useful, and portable.",
+            "Smart devices are affordable, portable, and useful.",
+            "Smart devices are portable, useful, and affordable.",
+            "Smart devices are portable, affordable, and useful."
+          ],
+          "ex": "Nối song song ba tính từ cùng bổ nghĩa cho chủ ngữ Smart devices.",
+          "loose": true
+        },
+        {
+          "t": "rw",
+          "q": "Drivers should drive with caution or aggressively. (Sửa lỗi cấu trúc song song bằng cách chuyển cụm giới từ thành trạng từ)",
+          "s": "Drivers should drive",
+          "a": [
+            "Drivers should drive cautiously or aggressively."
+          ],
+          "ex": "Chuyển with caution thành trạng từ cautiously để song song với aggressively.",
+          "loose": true
+        },
+        {
+          "t": "rw",
+          "q": "Students are not using paper notebooks. Students are not carrying heavy textbooks. (Gộp bằng or và cấu trúc song song)",
+          "s": "Students are not",
+          "a": [
+            "Students are not using paper notebooks or carrying heavy textbooks."
+          ],
+          "ex": "Trong câu phủ định, dùng or nối song song hai cụm V-ing (using ... or carrying ...).",
+          "loose": true
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Unit 4: Marketing – Advertising",
+      "vi": "Lợi và hại của quảng cáo",
+      "sum": [
+        "<b>Opinion Essay</b> (Bài luận nêu quan điểm): <b>Mở bài (bối cảnh + Thesis statement rõ lập trường) → 2–3 Thân bài (mỗi đoạn 1 lý do + ví dụ) → Kết bài (nhắc lại quan điểm + tóm tắt + dự đoán)</b>.",
+        "<b>Compound sentence</b> (Câu ghép): <b>Independent clause 1, + (and / but / so / or) + Independent clause 2</b>. Luôn có <b>dấu phẩy trước liên từ</b>.",
+        "Ý nghĩa liên từ câu ghép: <b>and</b> (ý liên quan), <b>but</b> (tương phản), <b>so</b> (kết quả), <b>or</b> (lựa chọn).",
+        "<b>Fact vs. Opinion</b>: Sự thật có thể kiểm chứng bằng dữ liệu/số liệu; ý kiến chứa đánh giá chủ quan, thường có tính từ cảm tính (<i>annoying, harmful, funny</i>).",
+        "<b>Suffixes</b> (Hậu tố nhận diện từ loại): Tính từ (<b>-ful, -able, -ial</b>), Danh từ (<b>-er, -ment, -tion, -ship, -ness</b>), Trạng từ (<b>-ly</b>).",
+        "Bẫy hay gặp: quên dấu phẩy trong câu ghép hoặc viết <i>Thesis statement</i> mơ hồ, không khớp với đoạn dẫn dắt mở bài."
+      ],
+      "essay": {
+        "prompt": "Does advertising help or harm us? Write an opinion essay stating your position with clear reasons and examples.",
+        "type": "Opinion Essay (4 đoạn chuẩn giáo trình Unit 4)",
+        "outline": [
+          "Mở bài: Mô tả sự xuất hiện dày đặc của quảng cáo trên TV, đường phố và Internet. Thesis statement: dù đôi khi gây phiền toái, quảng cáo nhìn chung giúp ích nhiều hơn là gây hại.",
+          "Thân bài 1 (Lý do 1 – Cung cấp thông tin & hỗ trợ dịch vụ miễn phí): Quảng cáo giúp người mua so sánh giá, đồng thời tài trợ cho báo mạng, chương trình TV và thể thao.",
+          "Thân bài 2 (Lý do 2 – Nâng cao nhận thức xã hội qua PSA): Các thông điệp dịch vụ công (PSAs) cảnh báo sức khỏe và an toàn cộng đồng một cách sáng tạo, dễ nhớ.",
+          "Kết bài: Nhắc lại quan điểm, tóm tắt 2 lợi ích chính và đưa ra dự đoán về vai trò của quảng cáo trong tương lai."
+        ],
+        "sample": [
+          "In modern society, advertising appears almost everywhere we turn, from highway billboards to pop-up banners on social media. Many people complain that commercials interrupt their favorite shows and encourage unnecessary spending. While excessive ads can certainly feel annoying, I believe that advertising helps consumers far more than it harms them. When used responsibly, advertising provides practical information, funds valuable free services, and promotes public well-being.",
+          "First, advertising saves shoppers time and supports the media we enjoy every day. When consumers plan to buy an expensive item like a laptop or a car, advertisements let them compare features and find seasonal discounts without visiting dozens of stores. Moreover, advertising revenue pays for free websites, online newspapers, and television broadcasting, so the public can access news and entertainment at little or no cost. Professional sports also rely heavily on sponsorships, and without that financial support, ticket prices would rise dramatically.",
+          "Second, advertising plays a meaningful social role through public service announcements (PSAs). Unlike commercial ads that focus purely on sales, PSAs educate citizens about serious issues such as road safety, vaccination, and environmental protection. Advertising agencies often make generous donations of their creative talent, so these messages become both informative and memorable. For instance, a short, colorful video reminding drivers not to text behind the wheel can influence behavior and even save lives.",
+          "In summary, although commercials may occasionally test our patience, their overall impact on society is largely positive. They keep buyers informed, finance essential entertainment and digital platforms, and spread life-saving public health messages. As technology evolves, advertising will likely become even more relevant to our daily needs, and our world would be much duller without it."
+        ],
+        "tips": [
+          "Sử dụng đầy đủ các câu ghép có dấu phẩy trước and, but, so (ví dụ: '..., so the public can access...'; '..., and without that financial support...').",
+          "Đặt Thesis Statement rõ ràng ở cuối đoạn mở bài để người chấm thấy ngay lập trường của bạn.",
+          "Dùng đúng hậu tố và từ vựng Unit 4: annoying, broadcasting, donation, memorable, colorful, relevant, impact, support."
+        ]
+      },
+      "qs": [
+        {
+          "t": "mc",
+          "q": "Câu nào sau đây là một SỰ THẬT (fact) chứ KHÔNG phải ý kiến (opinion)?",
+          "o": [
+            "During every 30-minute broadcast on this channel, there are 8 minutes of commercials.",
+            "Commercials during sports games are always the most entertaining ads on TV.",
+            "Online pop-up ads are extremely annoying and should be banned everywhere.",
+            "Advertisers know far too much personal information about modern shoppers."
+          ],
+          "a": 0,
+          "ex": "Câu đầu tiên nêu con số thời lượng cụ thể có thể kiểm chứng trực tiếp, không chứa từ đánh giá chủ quan."
+        },
+        {
+          "t": "mc",
+          "q": "Dựa vào hậu tố (suffix), từ nào sau đây là DANH TỪ (noun)?",
+          "o": [
+            "dissatisfaction",
+            "unpredictable",
+            "distrustful",
+            "certainly"
+          ],
+          "a": 0,
+          "ex": "Hậu tố -tion tạo danh từ (dissatisfaction); -able và -ful tạo tính từ; -ly tạo trạng từ."
+        },
+        {
+          "t": "mc",
+          "q": "Trong đoạn mở bài của Opinion Essay, câu nào thể hiện rõ lập trường cá nhân của người viết cho cả bài?",
+          "o": [
+            "Thesis statement",
+            "Supporting detail",
+            "Concluding prediction",
+            "Transition signal"
+          ],
+          "a": 0,
+          "ex": "Thesis statement là câu luận điểm nêu rõ ý kiến/lập trường trung tâm của bài luận."
+        },
+        {
+          "t": "mc",
+          "q": "Chọn câu ghép (compound sentence) đúng ngữ pháp và dấu câu:",
+          "o": [
+            "The ad was creative, but it failed to explain the product's price.",
+            "The ad was creative but, it failed to explain the product's price.",
+            "The ad was creative, so it failed to explain the product's price.",
+            "The ad was creative it failed to explain the product's price."
+          ],
+          "a": 0,
+          "ex": "Hai mệnh đề tương phản nối bằng dấu phẩy đứng trước liên từ but."
+        },
+        {
+          "t": "fill",
+          "q": "Many online newspapers offer free articles, ___ (and / but / so / or) they depend on banner ads to pay their writers.",
+          "a": [
+            "so",
+            "and"
+          ],
+          "ex": "Hai mệnh đề có quan hệ hệ quả (so) hoặc bổ sung ý liên quan (and) đều phù hợp ngữ nghĩa."
+        },
+        {
+          "t": "fill",
+          "q": "You can pay a monthly fee for an ad-free account, ___ (and / but / so / or) you can watch short commercials for free.",
+          "a": [
+            "or"
+          ],
+          "ex": "Dùng or để nối hai lựa chọn thay thế cho nhau."
+        },
+        {
+          "t": "rw",
+          "q": "Online ads can be distracting. They help fund free websites. (Gộp thành câu ghép dùng but)",
+          "s": "Online ads can be distracting,",
+          "a": [
+            "Online ads can be distracting, but they help fund free websites."
+          ],
+          "ex": "Dùng dấu phẩy trước but để nối hai mệnh đề độc lập có ý tương phản.",
+          "loose": true
+        },
+        {
+          "t": "rw",
+          "q": "The company wanted to reach young travelers. It placed targeted ads on social media. (Gộp thành câu ghép dùng so)",
+          "s": "The company wanted to reach young travelers,",
+          "a": [
+            "The company wanted to reach young travelers, so it placed targeted ads on social media."
+          ],
+          "ex": "Dùng dấu phẩy trước so khi mệnh đề thứ hai là kết quả của mệnh đề thứ nhất.",
+          "loose": true
+        },
+        {
+          "t": "rw",
+          "q": "Public service ads raise health awareness. They encourage people to stay safe. (Gộp thành câu ghép dùng and)",
+          "s": "Public service ads raise health awareness,",
+          "a": [
+            "Public service ads raise health awareness, and they encourage people to stay safe."
+          ],
+          "ex": "Dùng dấu phẩy trước and để kết nối hai mệnh đề độc lập có ý liên quan.",
+          "loose": true
+        },
+        {
+          "t": "rw",
+          "q": "Some viewers skip TV commercials. Others enjoy watching funny stories. (Gộp thành câu ghép dùng but)",
+          "s": "Some viewers skip TV commercials,",
+          "a": [
+            "Some viewers skip TV commercials, but others enjoy watching funny stories."
+          ],
+          "ex": "Nối hai mệnh đề độc lập đối lập nhau bằng dấu phẩy + but.",
+          "loose": true
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Unit 5: Psychology – Overcoming Obstacles",
+      "vi": "Vượt qua khó khăn",
+      "sum": [
+        "<b>Narrative Essay</b> (Bài luận tự sự): <b>Mở bài (bối cảnh + Thesis statement nêu lý do sự kiện đáng nhớ) → 2–3 Thân bài (diễn biến theo trình tự thời gian) → Kết bài (nhắc lại ý nghĩa & tác động hiện tại)</b>.",
+        "Chuyển đổi mốc thời gian (<i>time frames</i>): <b>Simple past (V2/ed)</b> để kể sự kiện chính; <b>Past perfect (had + V3/ed)</b> cho việc xảy ra TRƯỚC mốc quá khứ đó.",
+        "Dùng <b>Simple present</b> trong bài tự sự khi nêu sự thật hiển nhiên, miêu tả đặc điểm luôn đúng hoặc tình trạng ở hiện tại.",
+        "Từ quy chiếu chỉ sự tương phản (<i>referents</i>): <b>this / these</b> chỉ nhóm đang nhấn mạnh, đối lập với <b>some / other / others / another</b>.",
+        "Tra từ điển theo ngữ cảnh: nhiều từ đa nghĩa (<i>consume, role, face</i>) phải dựa vào cả câu để chọn đúng số nghĩa.",
+        "Bẫy hay gặp: chuyển thì lộn xộn giữa quá khứ và hiện tại không rõ lý do, hoặc chỉ kể chuyện như nhật ký mà thiếu bài học ở kết bài."
+      ],
+      "essay": {
+        "prompt": "Write a narrative essay about a significant obstacle you have faced and explain how you overcame it.",
+        "type": "Narrative Essay (4 đoạn chuẩn giáo trình Unit 5)",
+        "outline": [
+          "Mở bài: Đặt bối cảnh khi mới vào đại học và nỗi sợ thuyết trình trước đám đông (dùng quá khứ đơn + quá khứ hoàn thành). Thesis statement: thất bại trong bài thuyết trình đầu tiên đã dạy mình sự kiên cường và thay đổi cách mình nhìn nhận thử thách.",
+          "Thân bài 1 (Biến cố/Thử thách): Kể lại buổi thuyết trình đầu tiên bị quên lời, hoảng loạn và cảm giác thất vọng ngay sau đó.",
+          "Thân bài 2 (Quá trình vượt qua): Thay đổi góc nhìn (perceive) xem đó là cơ hội rèn luyện, đặt mục tiêu nhỏ và tập luyện mỗi ngày cùng bạn bè trong hai tháng tiếp theo.",
+          "Kết bài (Hiện tại & bài học): Chuyển về thì hiện tại đơn/hiện tại hoàn thành để nêu kết quả hôm nay và khẳng định ý nghĩa của câu chuyện."
+        ],
+        "sample": [
+          "During my first semester at university, I had to give a ten-minute presentation in front of fifty classmates. Before that day, I had always avoided speaking in public because the thought of being watched terrified me. When my turn arrived, my hands shook so badly that I dropped my note cards and forgot my opening sentences. Although that afternoon felt devastating at the time, it became a turning point that taught me how to build true resilience.",
+          "For several days after the presentation, I felt embarrassed and wanted to drop the course. I had never experienced such an uncomfortable failure in high school, and I kept replaying the mistake in my mind. However, my instructor pulled me aside after class and offered a different perspective. She reminded me that nervousness is a normal human reaction, not a permanent weakness. Her encouragement helped me realize that I could either let fear control me or perceive this obstacle as a chance to grow.",
+          "Over the next two months, I became determined to conquer my anxiety step by step. First, I set a realistic goal: instead of memorizing a long script, I practiced speaking naturally from short bullet points. Every evening, I recorded myself on my phone and rehearsed in front of two supportive friends. Gradually, my voice grew steadier, and I learned to focus on sharing helpful ideas rather than worrying about perfection. By the end of the semester, I delivered my final project calmly and earned one of the highest grades in the class.",
+          "Today, public speaking still makes my heart beat a little faster, yet it no longer holds me back. I now volunteer to lead group discussions and help younger students prepare for their talks. Looking back, that difficult first presentation was one of the most significant lessons of my life because it proved that determination and a positive mindset can turn any setback into strength."
+        ],
+        "tips": [
+          "Chú ý sự chuyển đổi mốc thời gian mượt mà: Past Perfect ('had always avoided', 'had never experienced') → Simple Past ('arrived', 'practiced', 'delivered') → Simple Present ('is a normal reaction', 'makes my heart beat', 'volunteer').",
+          "Dùng dấu hiệu thời gian rõ ràng để dẫn mạch truyện: 'During my first semester', 'For several days after', 'Over the next two months', 'Today'.",
+          "Lồng ghép từ vựng Unit 5: resilience, perceive, obstacle, determined, conquer, goal, significant, earn."
+        ]
+      },
+      "qs": [
+        {
+          "t": "mc",
+          "q": "Trong bài luận tự sự, thì Quá khứ hoàn thành (Past Perfect: had + V3/ed) được dùng để làm gì?",
+          "o": [
+            "Diễn tả hành động xảy ra trước một mốc sự kiện khác trong quá khứ",
+            "Diễn tả thói quen đang diễn ra ở hiện tại",
+            "Diễn tả dự đoán cho tương lai",
+            "Diễn tả một sự thật khoa học luôn đúng"
+          ],
+          "a": 0,
+          "ex": "Past perfect (had + past participle) dùng cho sự việc xảy ra trước các sự kiện chính trong câu chuyện quá khứ."
+        },
+        {
+          "t": "mc",
+          "q": "Trong câu: 'Some people feel defeated by sudden setbacks, while others treat these challenges as opportunities to learn', cụm từ 'these challenges' quy chiếu về từ nào?",
+          "o": [
+            "sudden setbacks",
+            "some people",
+            "opportunities",
+            "others"
+          ],
+          "a": 0,
+          "ex": "These challenges nhắc lại trực tiếp danh từ sudden setbacks đã xuất hiện ở vế trước."
+        },
+        {
+          "t": "mc",
+          "q": "Xác định khung thời gian (time frame) của đoạn sau: 'Three years ago, I broke my ankle while hiking. Now I run five kilometers every morning.'",
+          "o": [
+            "past/present",
+            "present",
+            "past",
+            "present/past"
+          ],
+          "a": 0,
+          "ex": "Câu đầu kể chuyện trong quá khứ (broke) rồi chuyển sang tình trạng hiện tại (Now I run)."
+        },
+        {
+          "t": "mc",
+          "q": "Để bảo vệ quan điểm (justify your opinion) về một nghiên cứu trong bài đọc, tiêu chí nào quan trọng nhất?",
+          "o": [
+            "Xem nghiên cứu có quy mô mẫu lớn, thời gian theo dõi đủ dài và số liệu rõ ràng không",
+            "Chỉ cần xem tiêu đề bài viết có hấp dẫn không",
+            "Dựa hoàn toàn vào cảm tính cá nhân mà không cần bằng chứng",
+            "Chọn đồng ý nếu bài viết có nhiều hình ảnh đẹp"
+          ],
+          "a": 0,
+          "ex": "Đánh giá độ tin cậy của bằng chứng (số lượng người tham gia, thời gian nghiên cứu, dữ liệu) giúp bảo vệ quan điểm chặt chẽ."
+        },
+        {
+          "t": "fill",
+          "q": "Before she climbed Half Dome, Kelly ___ (receive) a heart transplant ten months earlier.",
+          "a": [
+            "had received"
+          ],
+          "ex": "Hành động ghép tim xảy ra trước mốc leo núi trong quá khứ nên dùng quá khứ hoàn thành (had received)."
+        },
+        {
+          "t": "fill",
+          "q": "Last winter, the storm ___ (damage) many houses, but today the neighborhood ___ (be) safe again. (Điền 2 động từ cách nhau bằng dấu cách hoặc dấu phẩy)",
+          "a": [
+            "damaged, is",
+            "damaged is"
+          ],
+          "ex": "Mệnh đề đầu ở quá khứ đơn (Last winter → damaged), mệnh đề sau chuyển sang hiện tại đơn (today → is)."
+        },
+        {
+          "t": "fill",
+          "q": "Resilient people tend to ___ (nhìn nhận / cảm nhận) difficult events as chances to learn rather than permanent disasters. (Gợi ý: bắt đầu bằng p)",
+          "a": [
+            "perceive"
+          ],
+          "ex": "Động từ perceive mang nghĩa nhìn nhận/nhận thức một sự việc theo cách nào đó.",
+          "loose": true
+        },
+        {
+          "t": "rw",
+          "q": "I used to fear difficult exams. Now I prepare calmly. (Viết lại dùng but để thể hiện chuyển đổi thời gian quá khứ – hiện tại)",
+          "s": "I used to fear difficult exams,",
+          "a": [
+            "I used to fear difficult exams, but now I prepare calmly."
+          ],
+          "ex": "Dùng dấu phẩy + but now để tạo bước chuyển rõ ràng từ thói quen quá khứ sang hiện tại.",
+          "loose": true
+        },
+        {
+          "t": "rw",
+          "q": "First, I lost my job. Then, I decided to learn a new skill. (Viết lại bắt đầu bằng After dùng quá khứ hoàn thành)",
+          "s": "After I had lost my job,",
+          "a": [
+            "After I had lost my job, I decided to learn a new skill."
+          ],
+          "ex": "Sự việc xảy ra trước (lost my job) chia quá khứ hoàn thành (had lost), sự việc sau chia quá khứ đơn (decided).",
+          "loose": true
+        },
+        {
+          "t": "rw",
+          "q": "When he was a child, he lived in poverty. Today he runs a successful clinic. (Gộp thành một câu dùng but)",
+          "s": "When he was a child, he lived in poverty,",
+          "a": [
+            "When he was a child, he lived in poverty, but today he runs a successful clinic."
+          ],
+          "ex": "Giữ nguyên mốc quá khứ đơn ở vế đầu và nối sang hiện tại đơn ở vế sau bằng , but today.",
+          "loose": true
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Unit 6: Neurology – Decision Making",
+      "vi": "Kỹ năng ra quyết định",
+      "sum": [
+        "<b>Analysis Essay</b> (Bài luận phân tích): chia chủ đề lớn thành 2–3 khía cạnh/lý do rõ ràng, mỗi đoạn thân bài phân tích 1 lý do kèm ví dụ cụ thể (<i>For example, For instance</i>).",
+        "Quy tắc dấu phẩy với <b>because</b>: <b>Because + S1 + V1, S2 + V2</b> (CÓ dấu phẩy khi đứng đầu câu); <b>S1 + V1 because S2 + V2</b> (KHÔNG dấu phẩy khi đứng giữa câu).",
+        "<b>Gerund (V-ing) làm chủ ngữ</b> luôn đi với <b>động từ số ít</b>: <i>Making tough decisions <b>takes</b> time.</i>",
+        "Động từ + <b>V-ing</b>: <b>avoid, consider, discuss, enjoy, finish, go, dislike, practice, quit, suggest</b>.",
+        "Động từ + <b>to + V</b>: <b>agree, appear, decide, forget, hope, learn, plan, seem, wait, want</b>.",
+        "<b>Phrasal verbs</b> (Cụm động từ) mang nghĩa mới khác động từ gốc: <i>think through</i> (suy xét kỹ), <i>break down</i> (chia nhỏ), <i>figure out</i> (tìm ra), <i>deal with</i> (giải quyết), <i>run into</i> (gặp rắc rối), <i>end up</i> (rốt cuộc dẫn đến)."
+      ],
+      "essay": {
+        "prompt": "Are you a good decision maker? Write an analysis essay using clear reasons and specific examples.",
+        "type": "Analysis Essay with Reasons and Examples (4 đoạn chuẩn giáo trình Unit 6)",
+        "outline": [
+          "Mở bài: Giới thiệu vai trò của kỹ năng ra quyết định hằng ngày và phân loại tư duy (lazy thinking vs. hard thinking). Thesis statement: nhìn chung tôi là người ra quyết định khá tốt vì tôi thường phân tích chi tiết và biết cân nhắc hệ quả trước khi hành động.",
+          "Thân bài 1 (Lý do 1 – Thói quen phân tích kỹ như một 'Digger'): Chia nhỏ vấn đề phức tạp, tìm bằng chứng trước khi chọn lựa (kèm ví dụ chọn ngành học hoặc mua laptop).",
+          "Thân bài 2 (Lý do 2 – Hạn chế 'lazy thinking' bằng cách hỏi ý kiến và suy xét dài hạn): Tránh quyết định cảm tính, chịu khó tư duy sâu dù tốn thời gian (kèm ví dụ quản lý tài chính/dự án nhóm).",
+          "Kết bài: Thừa nhận nhược điểm nhỏ (đôi khi hơi chậm với việc nhỏ) nhưng khẳng định tổng thể cách ra quyết định này giúp tránh sai lầm lớn."
+        ],
+        "sample": [
+          "Every single day, people make hundreds of choices, ranging from simple routines to life-changing commitments. While our brains naturally prefer lazy thinking to save energy, important situations require slower, more careful analysis. Reflecting on my own habits at school and at home, I believe I am generally a good decision maker. I make reliable choices because I break down complex problems into clear facts and avoid acting purely on emotion.",
+          "One reason I make sound decisions is that I think like a careful Digger. Gathering accurate proof before choosing helps me feel confident about the final result. For example, when I needed to buy a new laptop for university last year, I did not pick the first attractive model I saw online. Instead, I listed my budget, compared battery life across five brands, and read independent reviews. Because I took the time to figure out which specifications truly mattered, I ended up purchasing a dependable machine that still functions smoothly today.",
+          "Another reason I am a thoughtful decision maker is that I actively fight lazy thinking during stressful moments. Rushing into an agreement without checking the details often leads to regret, so I prefer to think through the long-term consequences first. For instance, when my study group had to select a topic for a major research project, some teammates wanted to choose the easiest idea immediately. I suggested discussing the available data for each option before deciding, and our team eventually agreed to pick a stronger, more realistic topic.",
+          "All in all, analyzing my habits shows that patience and evidence guide most of my choices. Of course, spending extra energy on details occasionally makes me slow when dealing with minor tasks like ordering food at a restaurant. Nevertheless, relying on hard thinking for big decisions prevents costly mistakes and helps me stay on the right track."
+        ],
+        "tips": [
+          "Kiểm tra động từ số ít sau chủ ngữ V-ing: 'Gathering accurate proof ... helps', 'Rushing into an agreement ... leads', 'spending extra energy ... makes'.",
+          "Dùng đúng Gerund/Infinitive sau động từ: 'avoid acting', 'prefer to think', 'suggested discussing', 'agreed to pick'.",
+          "Đặt đúng dấu phẩy với because: có dấu phẩy ở 'Because I took the time..., I ended up...' và không dấu phẩy ở 'I make reliable choices because I break down...'."
+        ]
+      },
+      "qs": [
+        {
+          "t": "mc",
+          "q": "Câu nào chia động từ ĐÚNG khi có danh động từ (gerund) làm chủ ngữ?",
+          "o": [
+            "Solving complex math problems requires a lot of mental energy.",
+            "Solving complex math problems require a lot of mental energy.",
+            "Solve complex math problems requires a lot of mental energy.",
+            "Solving complex math problems are requiring a lot of mental energy."
+          ],
+          "a": 0,
+          "ex": "Cụm Gerund làm chủ ngữ (Solving complex math problems) luôn đi với động từ chia ở ngôi thứ ba số ít (requires)."
+        },
+        {
+          "t": "mc",
+          "q": "Câu nào đặt dấu phẩy ĐÚNG với liên từ 'because'?",
+          "o": [
+            "Because Diggers collect all the facts, they feel confident about their choices.",
+            "Because Diggers collect all the facts they feel confident about their choices.",
+            "Diggers feel confident about their choices, because they collect all the facts.",
+            "Diggers, because they collect all the facts, feel confident."
+          ],
+          "a": 0,
+          "ex": "Khi because đứng đầu câu phải có dấu phẩy ngăn cách hai mệnh đề; khi đứng giữa câu thì không dùng dấu phẩy."
+        },
+        {
+          "t": "mc",
+          "q": "Cụm động từ 'break down' trong ngữ cảnh giải quyết vấn đề mang nghĩa gì?",
+          "o": [
+            "Chia nhỏ một vấn đề phức tạp thành các phần để dễ phân tích",
+            "Bỏ cuộc giữa chừng khi gặp việc khó",
+            "Quyết định nhanh mà không cần suy nghĩ",
+            "Gây ra tranh cãi trong nhóm làm việc"
+          ],
+          "a": 0,
+          "ex": "Trong Unit 6, break down nghĩa là tách nhỏ vấn đề thành từng phần để phân tích và xử lý dễ hơn."
+        },
+        {
+          "t": "fill",
+          "q": "You should avoid ___ (make) major financial decisions when you feel exhausted.",
+          "a": [
+            "making"
+          ],
+          "ex": "Sau động từ avoid luôn dùng danh động từ (V-ing)."
+        },
+        {
+          "t": "fill",
+          "q": "After discussing all options, the committee decided ___ (adopt) the safer plan.",
+          "a": [
+            "to adopt"
+          ],
+          "ex": "Sau động từ decide luôn dùng động từ nguyên mẫu có to (to + V)."
+        },
+        {
+          "t": "fill",
+          "q": "My advisor suggested ___ (review) the survey data again before writing the report.",
+          "a": [
+            "reviewing"
+          ],
+          "ex": "Động từ suggest theo sau bởi danh động từ (V-ing)."
+        },
+        {
+          "t": "fill",
+          "q": "If you don't think ___ (through / down / on) the consequences, you might run into serious trouble later.",
+          "a": [
+            "through"
+          ],
+          "ex": "Cụm động từ think through nghĩa là suy xét thấu đáo mọi khía cạnh trước khi hành động."
+        },
+        {
+          "t": "rw",
+          "q": "He didn't check the facts, so he made a poor choice. (Viết lại bắt đầu bằng Because)",
+          "s": "Because he did not check the facts,",
+          "a": [
+            "Because he did not check the facts, he made a poor choice."
+          ],
+          "ex": "Khi đưa mệnh đề Because lên đầu câu, cần đặt dấu phẩy trước mệnh đề chính.",
+          "loose": true
+        },
+        {
+          "t": "rw",
+          "q": "It is helpful to compare several options before buying a house. (Viết lại dùng Gerund làm chủ ngữ)",
+          "s": "Comparing several options before buying a house",
+          "a": [
+            "Comparing several options before buying a house is helpful."
+          ],
+          "ex": "Đưa cụm V-ing lên làm chủ ngữ và chia động từ to be ở số ít (is).",
+          "loose": true
+        },
+        {
+          "t": "rw",
+          "q": "Because hard thinking demands extra energy, students feel tired after exams. (Chuyển mệnh đề because ra giữa câu, bỏ dấu phẩy)",
+          "s": "Students feel tired after exams",
+          "a": [
+            "Students feel tired after exams because hard thinking demands extra energy."
+          ],
+          "ex": "Khi because nằm ở giữa câu, không đặt dấu phẩy trước because.",
+          "loose": true
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Unit 7: Economics – Social Business",
+      "vi": "Doanh nghiệp xã hội",
+      "sum": [
+        "<b>Social enterprise</b> (doanh nghiệp xã hội) vẫn là doanh nghiệp kinh doanh kiếm lợi nhuận hợp pháp, nhưng tích hợp sẵn yếu tố <b>đóng góp xã hội (give back)</b> vào mô hình hoạt động.",
+        "Cụm động từ cố định (<i>collocations</i>) với <b>provide</b>: <b>provide a way / an alternative / a reason / meals / jobs</b>.",
+        "Cụm động từ cố định với <b>address</b>: <b>address an issue / a problem / climate change / hunger</b> (giải quyết/đối mặt vấn đề).",
+        "Kỹ thuật <b>Adding details</b>: sau mỗi câu nhận định chung, luôn thêm ít nhất 1 câu chi tiết (số liệu, định nghĩa hoặc ví dụ cụ thể) để chứng minh.",
+        "<b>Cause/Effect Essay</b>: mở bài nêu hiện tượng và <i>Thesis statement</i> (tập trung vào nguyên nhân, kết quả hoặc cả hai); thân bài phân tích từng nguyên nhân/kết quả kèm dẫn chứng.",
+        "<b>Complex sentences</b> (Câu phức): kết hợp 1 mệnh đề độc lập và ít nhất 1 mệnh đề phụ thuộc (bắt đầu bằng <i>because, although, when, since, if</i>); nhớ đặt dấu phẩy khi mệnh đề phụ thuộc đứng đầu câu."
+      ],
+      "essay": {
+        "prompt": "Can a business earn money while making a difference? Write a cause/effect essay explaining why social enterprises succeed and what effects they create.",
+        "type": "Cause/Effect Essay (4 đoạn chuẩn định hướng Unit 7)",
+        "outline": [
+          "Mở bài: Giới thiệu xu hướng kết hợp lợi nhuận và trách nhiệm cộng đồng (social entrepreneurship). Thesis statement: sự thay đổi trong tư duy của doanh nhân lẫn người tiêu dùng đã thúc đẩy doanh nghiệp xã hội phát triển và tạo ra những tác động bền vững.",
+          "Thân bài 1 (Nguyên nhân – Causes): Thế hệ doanh nhân trẻ muốn giải quyết vấn đề thực tế; đồng thời người tiêu dùng hiện đại sẵn sàng trả giá cao hơn cho sản phẩm giúp ích cộng đồng.",
+          "Thân bài 2 (Kết quả – Effects): Cung cấp bữa ăn, nước sạch, việc làm cho địa phương và giải quyết các vấn đề môi trường (dùng collocations address / provide và câu phức).",
+          "Kết bài: Khẳng định lợi nhuận và giá trị xã hội hoàn toàn có thể song hành, đồng thời dự đoán xu hướng kinh doanh nhân văn trong tương lai."
+        ],
+        "sample": [
+          "For decades, many people assumed that earning profits and helping society were two separate goals. Today, however, a growing movement of social enterprises proves that companies can do well financially while doing good for the world. Because both founders and shoppers have changed their expectations, social businesses are expanding rapidly and creating measurable benefits for communities in need.",
+          "Two major causes explain the rapid rise of this business model. First, young entrepreneurs increasingly want their careers to carry a deeper purpose beyond earning money. When they witness global challenges such as hunger or ocean pollution firsthand, they design creative products to address those problems directly. Second, modern consumers actively support ethical brands. Surveys show that a large majority of buyers are willing to pay slightly more for everyday items like bags, shoes, or eyeglasses if they know their purchase helps someone less fortunate.",
+          "As a result of this dual commitment, social enterprises produce powerful positive effects around the globe. On a human level, companies using the one-for-one model provide millions of children with nutritious school meals, vision care, and basic footwear. Because healthy, well-fed children perform better in class, these programs improve both education and long-term job prospects. On an environmental level, green startups provide safe alternatives to polluting fuels and fund massive cleanups of rivers and oceans, while also creating steady employment for local artisans.",
+          "In conclusion, businesses can certainly generate reliable revenue while making a meaningful difference. Driven by purposeful founders and socially conscious consumers, these ventures transform ordinary purchases into practical solutions for global challenges. Although social enterprises cannot solve every world problem overnight, they provide a clear way for everyday people to participate in positive change."
+        ],
+        "tips": [
+          "Kết hợp mượt mà các câu phức (Complex sentences) với Because, When, Although, If để tăng điểm ngữ pháp Unit 7.",
+          "Dùng chuẩn cụm động từ cố định: 'address those problems', 'provide safe alternatives', 'provide a clear way', 'provide millions of children with...'.",
+          "Luôn thêm câu chi tiết nối tiếp sau luận điểm (ví dụ nêu rõ tác động của bữa ăn học đường đến học tập và cơ hội việc làm)."
+        ]
+      },
+      "qs": [
+        {
+          "t": "mc",
+          "q": "Điểm khác biệt cốt lõi giữa doanh nghiệp xã hội (social enterprise) và doanh nghiệp thuần lợi nhuận truyền thống là gì?",
+          "o": [
+            "Yếu tố đóng góp cho xã hội được tích hợp sẵn ngay trong mô hình kinh doanh cốt lõi",
+            "Doanh nghiệp xã hội không bao giờ được phép thu lợi nhuận từ việc bán hàng",
+            "Doanh nghiệp xã hội chỉ hoạt động nhờ tiền quyên góp từ thiện, không bán sản phẩm",
+            "Doanh nghiệp xã hội chỉ bán hàng với giá rẻ hơn mọi đối thủ"
+          ],
+          "a": 0,
+          "ex": "Doanh nghiệp xã hội vẫn bán hàng hợp pháp để có lãi, nhưng sứ mệnh xã hội gắn liền vào cấu trúc mô hình kinh doanh."
+        },
+        {
+          "t": "mc",
+          "q": "Chọn câu dùng ĐÚNG cụm động từ cố định (collocation) của Unit 7:",
+          "o": [
+            "Solar lamps provide a safe alternative to kerosene and address the issue of indoor air pollution.",
+            "Solar lamps address a safe alternative to kerosene and provide the issue of air pollution.",
+            "Solar lamps provide the problem of air pollution and address local jobs.",
+            "Solar lamps make an alternative to kerosene and give the issue of hunger."
+          ],
+          "a": 0,
+          "ex": "Provide đi với a safe alternative (cung cấp giải pháp thay thế), còn address đi với the issue/problem (giải quyết vấn đề)."
+        },
+        {
+          "t": "mc",
+          "q": "Câu nào sau đây là CÂU PHỨC (complex sentence) đúng ngữ pháp?",
+          "o": [
+            "Although global hunger is a massive problem, social businesses are making steady progress.",
+            "Global hunger is a massive problem, and social businesses are making steady progress.",
+            "Although global hunger is a massive problem.",
+            "Social businesses earn profits, so they can distribute school meals."
+          ],
+          "a": 0,
+          "ex": "Câu phức gồm mệnh đề phụ thuộc (Although...) nối với mệnh đề độc lập; các phương án còn lại là câu ghép hoặc câu cụt."
+        },
+        {
+          "t": "fill",
+          "q": "The organization partnered with local schools to ___ (provide / address) the issue of child malnutrition.",
+          "a": [
+            "address"
+          ],
+          "ex": "Động từ address kết hợp chuẩn với danh từ the issue / the problem."
+        },
+        {
+          "t": "fill",
+          "q": "Selling handmade bags ___ (provides / addresses) local artisans with a reliable way to earn an income.",
+          "a": [
+            "provides"
+          ],
+          "ex": "Cụm collocation chuẩn là provide someone with a way (mang lại cho ai đó một phương cách)."
+        },
+        {
+          "t": "fill",
+          "q": "Reusable bottles ___ (provide / address) an eco-friendly alternative to single-use plastic.",
+          "a": [
+            "provide"
+          ],
+          "ex": "Cụm collocation chuẩn là provide an alternative to something."
+        },
+        {
+          "t": "rw",
+          "q": "Consumers care about ethical brands. Social enterprises can charge fair prices and stay profitable. (Gộp thành câu phức bắt đầu bằng Because)",
+          "s": "Because consumers care about ethical brands,",
+          "a": [
+            "Because consumers care about ethical brands, social enterprises can charge fair prices and stay profitable."
+          ],
+          "ex": "Mệnh đề phụ thuộc Because đứng đầu câu cần dấu phẩy ngăn cách với mệnh đề chính.",
+          "loose": true
+        },
+        {
+          "t": "rw",
+          "q": "One small company cannot end poverty alone. It can still improve thousands of lives. (Gộp thành câu phức bắt đầu bằng Although)",
+          "s": "Although one small company cannot end poverty alone,",
+          "a": [
+            "Although one small company cannot end poverty alone, it can still improve thousands of lives."
+          ],
+          "ex": "Dùng Although ở đầu câu phức chỉ sự nhượng bộ và đặt dấu phẩy trước mệnh đề độc lập.",
+          "loose": true
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Unit 8: Behavioral Studies – Success",
+      "vi": "Yếu tố dẫn đến thành công",
+      "sum": [
+        "<b>Argumentative Essay</b> (Bài luận nghị luận): bảo vệ lập trường bằng lý lẽ khách quan, bằng chứng cụ thể và <b>có phần phản biện quan điểm đối lập (Counter-argument & Refutation)</b>.",
+        "<b>Sentence fragment</b> (Lỗi câu thiếu thành phần): xảy ra khi thiếu chủ ngữ, thiếu động từ chính chia thì, hoặc để mệnh đề phụ thuộc (<i>Although, Because, Which...</i>) đứng tách thành câu riêng.",
+        "Điều kiện câu hoàn chỉnh: bắt buộc có ít nhất <b>1 Subject + 1 Main Verb</b> diễn đạt trọn vẹn một ý độc lập.",
+        "Cụm <b>tính từ + giới từ</b> hay dùng trong bài luận: <b>dedicated to, passionate about, capable of, responsible for, aware of, successful in</b>.",
+        "Kỹ năng <b>Scanning</b> (đọc quét): lia mắt nhanh tìm con số, năm tháng, tên riêng hoặc từ khóa cụ thể thay vì đọc từng chữ.",
+        "Bẫy hay gặp: dùng <i>V-ing</i> đứng một mình thay động từ chính (<i>Athletes training every day.</i> → sai), hoặc quên phản bác lại ý kiến trái chiều trong <i>Argumentative Essay</i>."
+      ],
+      "essay": {
+        "prompt": "What does it take to be successful? Write an argumentative essay arguing whether consistent effort or natural talent matters more.",
+        "type": "Argumentative Essay (4 đoạn có đoạn phản biện Counter-argument & Refutation)",
+        "outline": [
+          "Mở bài: Giới thiệu cuộc tranh luận quen thuộc giữa tài năng thiên bẩm và nỗ lực bền bỉ. Thesis statement: dù tài năng tạo lợi thế ban đầu, sự luyện tập kiên trì và kỷ luật mới là yếu tố quyết định thành công lâu dài.",
+          "Thân bài 1 (Luận điểm ủng hộ): Luyện tập có định hướng giúp nâng cao kỹ năng, rèn sức chịu đựng tinh thần và thích nghi với áp lực (dùng cụm tính từ + giới từ).",
+          "Thân bài 2 (Phản biện – Counter-argument & Refutation): Thừa nhận nhiều người cho rằng vận động viên hay nghệ sĩ đỉnh cao cần tố chất bẩm sinh; tuy nhiên phản bác lại rằng nếu thiếu rèn luyện kỷ luật và tránh kiệt sức hợp lý, tài năng sẽ sớm bị vượt qua.",
+          "Kết bài: Khẳng định lại lập trường trung tâm và nhấn mạnh thông điệp truyền cảm hứng về nỗ lực bền bỉ."
+        ],
+        "sample": [
+          "Whenever people admire champion athletes, brilliant scientists, or thriving entrepreneurs, they often wonder what truly drives extraordinary achievement. Some observers credit luck or rare genetic ability, while others point to years of unseen hard work. Although natural talent can certainly provide a helpful head start, consistent effort and disciplined practice are ultimately far more important for achieving lasting success.",
+          "First, deliberate practice transforms average ability into genuine mastery. Skills in sports, music, and academics do not develop overnight; they require daily repetition, honest feedback, and the willingness to learn from mistakes. Individuals who are dedicated to steady improvement gradually build both technical competence and mental toughness. When unexpected setbacks occur, people who rely on discipline stay focused on solutions because they are accustomed to working through difficulty rather than expecting effortless results.",
+          "Critics often argue that natural talent is the deciding factor at the highest levels of competition. They point out that some gifted performers appear capable of mastering complex techniques much faster than their peers. While this early advantage is undeniable, talent alone rarely guarantees long-term victory. Without structured training, smart recovery to prevent injury, and a strong work ethic, gifted individuals frequently fall behind more determined competitors who continue refining their craft year after year.",
+          "In the end, true success is earned through persistence rather than inherited by chance. Talent may open the first door, yet only sustained effort, adaptability, and patience keep a person moving forward. Anyone who remains committed to continuous growth is fully capable of reaching ambitious goals."
+        ],
+        "tips": [
+          "Rà soát toàn bài để đảm bảo 0 lỗi sentence fragment (mọi câu đều có chủ ngữ + động từ chính chia thì đầy đủ).",
+          "Thể hiện rõ cấu trúc phản biện ở đoạn Thân bài 2: nêu quan điểm đối lập ('Critics often argue that...') → nhượng bộ nhẹ ('While this early advantage is undeniable,') → phản bác ('talent alone rarely guarantees...').",
+          "Sử dụng chính xác các cụm tính từ + giới từ: dedicated to, accustomed to, capable of, committed to."
+        ]
+      },
+      "qs": [
+        {
+          "t": "mc",
+          "q": "Điểm khác biệt nổi bật của bài luận nghị luận (Argumentative Essay) so với bài luận nêu quan điểm cơ bản (Opinion Essay) là gì?",
+          "o": [
+            "Cần có phần nêu quan điểm trái chiều (counter-argument) rồi phản bác lại (refutation)",
+            "Không cần viết câu luận điểm (thesis statement) ở mở bài",
+            "Chỉ được phép kể lại một câu chuyện cá nhân trong quá khứ",
+            "Không được sử dụng dẫn chứng hay lý lẽ khách quan"
+          ],
+          "a": 0,
+          "ex": "Argumentative Essay đòi hỏi tính thuyết phục cao thông qua việc đối diện và phản bác quan điểm đối lập."
+        },
+        {
+          "t": "mc",
+          "q": "Câu nào sau đây mắc lỗi câu thiếu thành phần (sentence fragment)?",
+          "o": [
+            "Although the young runner trained every morning before sunrise.",
+            "The young runner trained every morning before sunrise.",
+            "Training every morning before sunrise requires strong discipline.",
+            "Because she trained every day, she improved her speed rapidly."
+          ],
+          "a": 0,
+          "ex": "Mệnh đề phụ thuộc bắt đầu bằng Although không thể đứng một mình làm câu hoàn chỉnh mà phải đi kèm mệnh đề chính."
+        },
+        {
+          "t": "mc",
+          "q": "Câu nào sau đây là một câu hoàn chỉnh (complete sentence), KHÔNG bị lỗi fragment?",
+          "o": [
+            "Athletes who are dedicated to their routines often achieve consistent results.",
+            "Athletes who are dedicated to their daily training routines.",
+            "Practicing for hours every single day without taking any rest.",
+            "Because high-level sports require both financial support and mental strength."
+          ],
+          "a": 0,
+          "ex": "Câu đầu tiên có đủ chủ ngữ (Athletes...) và động từ chính chia thì (achieve); ba câu còn lại đều thiếu động từ chính hoặc là mệnh đề phụ thuộc đứng lẻ."
+        },
+        {
+          "t": "fill",
+          "q": "Successful leaders are fully aware ___ (of / at / on) their own strengths and weaknesses.",
+          "a": [
+            "of"
+          ],
+          "ex": "Cụm tính từ + giới từ chuẩn là aware of (nhận thức rõ về)."
+        },
+        {
+          "t": "rw",
+          "q": "Because she was passionate about music. She practiced the violin daily. (Sửa lỗi sentence fragment bằng cách gộp thành một câu hoàn chỉnh)",
+          "s": "Because she was passionate about music,",
+          "a": [
+            "Because she was passionate about music, she practiced the violin daily."
+          ],
+          "ex": "Gộp mệnh đề phụ thuộc Because với mệnh đề chính bằng dấu phẩy thay vì tách thành hai câu bằng dấu chấm.",
+          "loose": true
+        },
+        {
+          "t": "rw",
+          "q": "Students working hard every semester. (Sửa lỗi fragment bằng cách thêm động từ chính 'often earn high grades')",
+          "s": "Students working hard every semester",
+          "a": [
+            "Students working hard every semester often earn high grades."
+          ],
+          "ex": "Thêm động từ chính chia thì (earn) để biến cụm danh từ có phân từ thành một câu hoàn chỉnh.",
+          "loose": true
+        }
+      ]
+    }
+  ]
+}
