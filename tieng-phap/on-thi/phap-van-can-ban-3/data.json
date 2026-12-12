@@ -1,0 +1,499 @@
+{
+  "chapters": [
+    {
+      "id": 1,
+      "title": "Le Passé composé",
+      "vi": "Quá khứ kép & Quá khứ phân từ",
+      "sum": [
+        "Dùng để diễn tả hành động đã xảy ra và kết thúc hoàn toàn tại một thời điểm xác định trong quá khứ.",
+        "Công thức chung: <b>S + avoir / être (hiện tại) + participe passé</b>. Phần lớn động từ chia với trợ động từ <b>avoir</b>.",
+        "Chia với <b>être</b> cho động từ phản thân (<i>se lever, se promener</i>) và nhóm động từ chuyển động hoặc trạng thái (<i>aller, venir, arriver, partir, entrer, sortir, monter, descendre, rester, tomber, naître, mourir...</i>).",
+        "Quy tắc hợp giống và số: khi chia với <b>être</b>, quá khứ phân từ phải hợp với chủ ngữ (<b>+e</b> giống cái, <b>+s</b> số nhiều, <b>+es</b> giống cái số nhiều).",
+        "Động từ nhóm 1 đuôi <b>-er</b> bỏ <i>-er</i> thêm <b>-é</b> (<i>parler → parlé</i>). Chú ý lược âm <b>J'ai</b> thay vì viết <i>Je ai</i>.",
+        "Học thuộc các quá khứ phân từ bất quy tắc thường gặp: <b>faire → fait, prendre → pris, lire → lu, voir → vu, boire → bu, mettre → mis, vivre → vécu, naître → né, avoir → eu, être → été, pouvoir → pu, savoir → su</b>."
+      ],
+      "qs": [
+        {
+          "t": "mc",
+          "q": "Hier soir, nous ___ un documentaire très intéressant.",
+          "o": ["avons regardé", "sommes regardé", "avons regarder", "ont regardé"],
+          "a": 0,
+          "ex": "Động từ regarder chia với trợ động từ avoir ở ngôi nous (avons) và bỏ -er thêm -é thành regardé."
+        },
+        {
+          "t": "mc",
+          "q": "Ma sœur ___ en avance à la gare ce matin.",
+          "o": ["est arrivé", "a arrivé", "est arrivée", "sont arrivées"],
+          "a": 2,
+          "ex": "Arriver chia với être nên phải hợp giống cái số ít với chủ ngữ ma sœur thành est arrivée."
+        },
+        {
+          "t": "mc",
+          "q": "Quel est le participe passé du verbe « vivre » ?",
+          "o": ["vivi", "vécu", "vivu", "vévé"],
+          "a": 1,
+          "ex": "Vivre là động từ bất quy tắc có quá khứ phân từ là vécu."
+        },
+        {
+          "t": "mc",
+          "q": "Mes collègues ___ le métro pour venir au bureau.",
+          "o": ["ont prendu", "sont pris", "ont pris", "a pris"],
+          "a": 2,
+          "ex": "Prendre chia với avoir và có quá khứ phân từ bất quy tắc là pris."
+        },
+        {
+          "t": "mc",
+          "q": "L'année dernière, elles ___ à Lyon pendant deux semaines.",
+          "o": ["ont resté", "sont restés", "sont restées", "sont resté"],
+          "a": 2,
+          "ex": "Rester chia với être và phải thêm -es để hợp giống cái số nhiều với chủ ngữ elles."
+        },
+        {
+          "t": "fill",
+          "q": "Hier, ___ (je / boire) deux tasses de thé vert.",
+          "a": ["j'ai bu"],
+          "ex": "Boire chia với avoir, quá khứ phân từ là bu và je lược âm thành j' trước ai."
+        },
+        {
+          "t": "fill",
+          "q": "Samedi dernier, tu ___ (lire) tout ce roman en une journée.",
+          "a": ["as lu"],
+          "ex": "Lire chia với avoir ở ngôi tu (as) và có quá khứ phân từ bất quy tắc là lu."
+        },
+        {
+          "t": "fill",
+          "q": "Ce matin, Paul et Marc ___ (partir) très tôt pour l'aéroport.",
+          "a": ["sont partis"],
+          "ex": "Partir chia với être và thêm -s cho chủ ngữ giống đực số nhiều Paul et Marc."
+        },
+        {
+          "t": "fill",
+          "q": "La semaine passée, nous ___ (ne pas pouvoir) finir le projet.",
+          "a": ["n'avons pas pu"],
+          "ex": "Ở thể phủ định Passé composé, ne... pas kẹp quanh trợ động từ avoir và pouvoir đổi thành pu."
+        },
+        {
+          "t": "rw",
+          "q": "Chuyển sang Passé composé: Je prends mon petit-déjeuner à 7 heures.",
+          "s": "Hier matin,",
+          "a": [
+            "Hier matin, j'ai pris mon petit-déjeuner à 7 heures",
+            "Hier matin, j'ai pris mon petit déjeuner à 7 heures"
+          ],
+          "ex": "Động từ prendre chuyển sang Passé composé ngôi je là j'ai pris."
+        },
+        {
+          "t": "rw",
+          "q": "Chuyển sang Passé composé: Claire descend au premier étage.",
+          "s": "Claire",
+          "a": ["Claire est descendue au premier étage"],
+          "ex": "Descendre không có tân ngữ trực tiếp chia với être và thêm -e cho chủ ngữ giống cái Claire."
+        },
+        {
+          "t": "rw",
+          "q": "Chuyển sang Passé composé: Nous ne mettons pas nos manteaux.",
+          "s": "Nous",
+          "a": ["Nous n'avons pas mis nos manteaux"],
+          "ex": "Mettre có quá khứ phân từ là mis, chia phủ định với avoir thành n'avons pas mis."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "L'Imparfait & Le Passé récent",
+      "vi": "Quá khứ chưa hoàn thành & Quá khứ gần",
+      "sum": [
+        "<b>L'imparfait</b> dùng để miêu tả bối cảnh, thời tiết, trạng thái hoặc thói quen lặp đi lặp lại trong quá khứ.",
+        "Cách chia Imparfait: lấy động từ ở ngôi <b>nous</b> thì hiện tại, bỏ <b>-ons</b> rồi thêm đuôi <b>-ais, -ais, -ait, -ions, -iez, -aient</b>.",
+        "Ngoại lệ duy nhất ở Imparfait là động từ <b>être</b> với gốc <b>ét-</b>: <b>j'étais, tu étais, il était, nous étions, vous étiez, ils étaient</b>.",
+        "Bẫy chính tả: động từ đuôi <i>-ger</i> giữ chữ <b>e</b> trước <i>a</i> (<i>je mangeais</i>); động từ đuôi <i>-cer</i> đổi <i>c → ç</i> trước <i>a</i> (<i>il commençait</i>).",
+        "<b>Le passé récent</b> diễn tả hành động vừa mới xảy ra: <b>S + venir (hiện tại) + de / d' + Infinitif</b>.",
+        "Phân biệt <i>venir de + Infinitif</i> (quá khứ gần) với <i>venir</i> ở hiện tại mang nghĩa di chuyển hoặc đến từ một địa điểm (<i>Je viens de Lyon</i>)."
+      ],
+      "qs": [
+        {
+          "t": "mc",
+          "q": "Quand j'étais enfant, je ___ tous les étés chez mes grands-parents.",
+          "o": ["passais", "passait", "passai", "passe"],
+          "a": 0,
+          "ex": "Thói quen trong quá khứ dùng Imparfait, ngôi je của passer là passais."
+        },
+        {
+          "t": "mc",
+          "q": "À cette époque-là, nous ___ dans un petit village calme.",
+          "o": ["étions", "étiez", "sommes", "étais"],
+          "a": 0,
+          "ex": "Động từ être ở Imparfait ngôi nous có gốc ét- cộng đuôi -ions thành étions."
+        },
+        {
+          "t": "mc",
+          "q": "Le train ___ de quitter la gare il y a deux minutes.",
+          "o": ["vient", "venait", "viens", "viennent"],
+          "a": 0,
+          "ex": "Passé récent chia venir ở hiện tại theo chủ ngữ ngôi thứ ba số ít le train là vient."
+        },
+        {
+          "t": "mc",
+          "q": "Quelle phrase est au passé récent ?",
+          "o": [
+            "Tu viens avec moi au marché ?",
+            "Ils viennent de terminer leur examen.",
+            "Nous venons de Bordeaux en voiture.",
+            "Vous venez souvent dans ce café ?"
+          ],
+          "a": 1,
+          "ex": "Chỉ câu B có cấu trúc venir (hiện tại) + de + động từ nguyên mẫu (terminer)."
+        },
+        {
+          "t": "mc",
+          "q": "Autrefois, elle ___ souvent des romans policiers le soir.",
+          "o": ["lisait", "lisais", "lisaient", "lit"],
+          "a": 0,
+          "ex": "Từ gốc nous lisons bỏ -ons còn lis-, thêm đuôi -ait cho ngôi elle thành lisait."
+        },
+        {
+          "t": "fill",
+          "q": "Avant, tu ___ (faire) de la natation chaque dimanche.",
+          "a": ["faisais"],
+          "ex": "Từ nous faisons bỏ -ons còn fais-, thêm đuôi -ais cho ngôi tu."
+        },
+        {
+          "t": "fill",
+          "q": "Attends une seconde, ils ___ (venir / arriver) devant la porte.",
+          "a": ["viennent d'arriver"],
+          "ex": "Passé récent ngôi ils là viennent và de lược âm thành d' trước nguyên âm của arriver."
+        },
+        {
+          "t": "fill",
+          "q": "Quand nous étions étudiants, nous ___ (manger) souvent à la cantine.",
+          "a": ["mangions"],
+          "ex": "Với ngôi nous ở Imparfait, động từ đuôi -ger không cần giữ e trước i nên viết là mangions."
+        },
+        {
+          "t": "fill",
+          "q": "Vous ___ (être) très timides au lycée ?",
+          "a": ["étiez"],
+          "ex": "Động từ être ở Imparfait ngôi vous là étiez."
+        },
+        {
+          "t": "rw",
+          "q": "Hoàn thành câu diễn tả thói quen quá khứ với « beaucoup »: Il ne joue plus au tennis.",
+          "s": "Il ne joue plus au tennis, mais avant,",
+          "a": [
+            "Il ne joue plus au tennis, mais avant, il jouait beaucoup",
+            "Il ne joue plus au tennis, mais avant, il jouait beaucoup au tennis",
+            "Il ne joue plus au tennis, mais avant il jouait beaucoup",
+            "Il ne joue plus au tennis, mais avant il jouait beaucoup au tennis"
+          ],
+          "ex": "Sau mais avant, động từ jouer chia ở Imparfait ngôi il là jouait để đối lập với hiện tại."
+        },
+        {
+          "t": "rw",
+          "q": "Chuyển sang Passé récent: Le professeur a expliqué la leçon.",
+          "s": "Le professeur",
+          "a": ["Le professeur vient d'expliquer la leçon"],
+          "ex": "Dùng vient + d' + động từ nguyên mẫu expliquer để diễn tả hành động vừa xảy ra."
+        },
+        {
+          "t": "rw",
+          "q": "Chuyển sang Passé récent: Nous avons fermé la boutique.",
+          "s": "Nous",
+          "a": ["Nous venons de fermer la boutique"],
+          "ex": "Passé récent ngôi nous dùng venons de kết hợp nguyên mẫu fermer."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Passé composé, Imparfait & Repères de temps",
+      "vi": "Phối hợp thì quá khứ & Mốc thời gian",
+      "sum": [
+        "Trong câu chuyện quá khứ, <b>Imparfait</b> miêu tả bối cảnh, thời tiết, trạng thái đang diễn ra; <b>Passé composé</b> kể hành động chính hoặc sự kiện đột ngột xen vào.",
+        "Mẫu câu phối hợp phổ biến: <b>Imparfait + quand + Passé composé</b> hoặc <b>Avant + Imparfait, et un jour + Passé composé</b>.",
+        "Diễn tả hành động vừa mới diễn ra ngay trước một sự kiện khác trong quá khứ: dùng <b>venir (Imparfait) + de + Infinitif</b> (<i>Je venais de sortir quand il a appelé</i>).",
+        "Mốc thời gian với năm dùng <b>en + năm</b> (<i>en 2018</i>), nhưng với ngày tháng cụ thể phải dùng <b>le + ngày tháng</b> (<i>le 14 juillet 2020</i>).",
+        "Khoảng thời gian có điểm đầu và điểm cuối dùng <b>de ... à ...</b> (<i>de 2015 à 2019</i>); kéo dài đến tận một năm dùng <b>jusqu'en + năm</b>.",
+        "Chỉ khoảng thời gian nối tiếp sau đó dùng <b>[thời lượng] + plus tard</b> (<i>Trois ans plus tard, ils ont déménagé</i>)."
+      ],
+      "qs": [
+        {
+          "t": "mc",
+          "q": "Il ___ très froid quand nous sommes arrivés à la montagne.",
+          "o": ["a fait", "faisait", "fait", "faisaient"],
+          "a": 1,
+          "ex": "Miêu tả thời tiết làm bối cảnh trong quá khứ luôn chia Imparfait (il faisait)."
+        },
+        {
+          "t": "mc",
+          "q": "Avant, elle ___ peur des chiens, mais un jour elle a adopté un chiot.",
+          "o": ["a eu", "avait", "est", "a"],
+          "a": 1,
+          "ex": "Avant diễn tả trạng thái kéo dài trong quá khứ nên dùng Imparfait của avoir là avait."
+        },
+        {
+          "t": "mc",
+          "q": "Mon grand-père est né ___ 1952 dans le nord de la France.",
+          "o": ["le", "au", "en", "à"],
+          "a": 2,
+          "ex": "Trước số năm đứng độc lập ta luôn dùng giới từ en."
+        },
+        {
+          "t": "mc",
+          "q": "Nous avons habité à Marseille ___ 2016 ___ 2021.",
+          "o": ["en ... à", "de ... à", "le ... jusqu'en", "de ... en"],
+          "a": 1,
+          "ex": "Cấu trúc chỉ khoảng thời gian từ mốc này đến mốc kia là de ... à ...."
+        },
+        {
+          "t": "mc",
+          "q": "Je ___ tranquillement dans le parc quand j'ai croisé mon ancien professeur.",
+          "o": ["me suis promené", "me promenais", "me promène", "me promenait"],
+          "a": 1,
+          "ex": "Hành động đang đi dạo làm nền cho sự kiện bất ngờ gặp thầy giáo nên chia Imparfait."
+        },
+        {
+          "t": "fill",
+          "q": "Le concert a eu lieu ___ 10 octobre 2024. (le / en)",
+          "a": ["le"],
+          "ex": "Trước ngày tháng cụ thể luôn dùng mạo từ xác định le."
+        },
+        {
+          "t": "fill",
+          "q": "Ils ont travaillé dans cette entreprise ___ 2020. (đến tận năm 2020)",
+          "a": ["jusqu'en"],
+          "ex": "Cụm từ diễn tả kéo dài cho đến tận một năm là jusqu'en."
+        },
+        {
+          "t": "fill",
+          "q": "Pendant que tu ___ (dormir), quelqu'un a frappé à la porte.",
+          "a": ["dormais"],
+          "ex": "Sau pendant que là hành động đang diễn ra nên chia Imparfait ngôi tu thành dormais."
+        },
+        {
+          "t": "fill",
+          "q": "Nous sommes arrivés à Paris en 2019. Deux ans ___, nous avons ouvert notre café. (sau đó)",
+          "a": ["plus tard"],
+          "ex": "Cụm từ chỉ thời gian về sau trong chuỗi sự kiện là plus tard."
+        },
+        {
+          "t": "rw",
+          "q": "Nối hai vế ở quá khứ với « quand »: Il pleuvait. L'orage éclate.",
+          "s": "Il pleuvait quand",
+          "a": ["Il pleuvait quand l'orage a éclaté"],
+          "ex": "Sự kiện đột ngột xen vào bối cảnh trời đang mưa phải chia Passé composé là a éclaté."
+        },
+        {
+          "t": "rw",
+          "q": "Nối hai vế bằng « quand »: Je voulais traverser. Un vélo est passé très vite.",
+          "s": "Je voulais",
+          "a": ["Je voulais traverser quand un vélo est passé très vite"],
+          "ex": "Giữ Imparfait cho ý định đang có và dùng quand nối với sự kiện bất ngờ ở Passé composé."
+        },
+        {
+          "t": "rw",
+          "q": "Hoàn thành câu với động từ « acheter » ở thì thích hợp: Avant, nous habitions en banlieue. Un jour, nous (acheter) un studio en ville.",
+          "s": "Avant, nous habitions en banlieue et, un jour,",
+          "a": [
+            "Avant, nous habitions en banlieue et, un jour, nous avons acheté un studio en ville",
+            "Avant, nous habitions en banlieue et un jour nous avons acheté un studio en ville"
+          ],
+          "ex": "Sau un jour là sự kiện tạo bước ngoặt nên chia Passé composé thành nous avons acheté."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Les pronoms EN / ÇA & Articles partitifs",
+      "vi": "Đại từ EN, ÇA & Mạo từ bộ phận",
+      "sum": [
+        "Mạo từ bộ phận dùng cho danh từ không đếm được hoặc môn thể thao sau <i>faire</i>: <b>du</b> (giống đực), <b>de la</b> (giống cái), <b>de l'</b> (trước nguyên âm/h câm), <b>des</b> (số nhiều).",
+        "Ở thể phủ định (<i>ne... pas, ne... plus</i>), các mạo từ <i>du, de la, de l', des</i> đều chuyển thành <b>de / d'</b> (<i>Je ne bois pas de café</i>).",
+        "Đại từ <b>en</b> thay thế cho danh từ đi với <i>du, de la, de l', des, un, une</i> hoặc các từ chỉ số lượng (<i>beaucoup de, un peu de, deux...</i>).",
+        "Vị trí của <b>en</b>: đứng ngay trước động từ đã chia. Khi câu khẳng định có từ chỉ số lượng, phải <b>giữ lại từ chỉ số lượng ở cuối câu</b> (<i>Oui, j'en ai deux</i>), còn câu phủ định thì bỏ.",
+        "Đại từ <b>ça</b> dùng sau động từ chỉ sở thích (<i>aimer, adorer, préférer, détester</i>) để thay cho danh từ có mạo từ xác định (<i>le, la, les</i>) hoặc một hoạt động chung.",
+        "Bẫy hay gặp: không dùng <i>en</i> với động từ chỉ sở thích (phải viết <b>J'aime ça</b>, không viết <i>J'en aime</i>). Mẫu từ chối: <b>Non, je n'en veux plus. J'en ai assez.</b>"
+      ],
+      "qs": [
+        {
+          "t": "mc",
+          "q": "– Est-ce que tu fais ___ guitare ? – Oui, j'en fais depuis trois ans.",
+          "o": ["du", "de la", "de l'", "des"],
+          "a": 1,
+          "ex": "Guitare là danh từ giống cái số ít bắt đầu bằng phụ âm nên dùng de la."
+        },
+        {
+          "t": "mc",
+          "q": "– Vous aimez le théâtre ? – Non, je n'aime pas ___.",
+          "o": ["en", "le", "ça", "du"],
+          "a": 2,
+          "ex": "Sau động từ chỉ sở thích aimer với danh từ xác định le théâtre ta dùng đại từ ça."
+        },
+        {
+          "t": "mc",
+          "q": "– Ils boivent beaucoup de café ? – Oui, ils ___ boivent beaucoup.",
+          "o": ["le", "ça", "en", "y"],
+          "a": 2,
+          "ex": "En thay thế cho danh từ có từ chỉ số lượng beaucoup de café và giữ lại beaucoup ở cuối câu."
+        },
+        {
+          "t": "mc",
+          "q": "– Tu fais ___ escalade le week-end ? – Non, je n'en fais pas.",
+          "o": ["de la", "du", "de l'", "des"],
+          "a": 2,
+          "ex": "Escalade bắt đầu bằng nguyên âm e nên mạo từ bộ phận là de l'."
+        },
+        {
+          "t": "mc",
+          "q": "– Elle veut encore des fraises ? – Non, elle ___ veut plus.",
+          "o": ["ne en", "n'en", "n'y", "ne la"],
+          "a": 1,
+          "ex": "Đại từ en thay cho des fraises và ne lược âm thành n' trước en."
+        },
+        {
+          "t": "fill",
+          "q": "Le dimanche matin, mon frère fait ___ vélo dans le parc. (du / de la / en)",
+          "a": ["du"],
+          "ex": "Vélo là danh từ giống đực số ít nên sau faire dùng mạo từ bộ phận du."
+        },
+        {
+          "t": "fill",
+          "q": "– Tu as des frères et sœurs ? – Oui, j'___ ai deux.",
+          "a": ["en"],
+          "ex": "Dùng đại từ en để thay cho des frères et sœurs khi có số đếm deux ở cuối câu."
+        },
+        {
+          "t": "fill",
+          "q": "– Vous détestez les embouteillages ? – Oui, je déteste ___.",
+          "a": ["ça"],
+          "ex": "Sau động từ détester ta dùng đại từ ça để thay cho danh từ có mạo từ xác định les."
+        },
+        {
+          "t": "fill",
+          "q": "– Elles font ___ danse classique ? – Non, elles n'en font plus. (du / de la / en)",
+          "a": ["de la"],
+          "ex": "Danse là danh từ giống cái số ít nên dùng mạo từ bộ phận de la."
+        },
+        {
+          "t": "rw",
+          "q": "Trả lời khẳng định với « un peu », dùng đại từ « en »: – Tu manges du chocolat ?",
+          "s": "Oui,",
+          "a": ["Oui, j'en mange un peu"],
+          "ex": "En thay cho du chocolat, đặt trước động từ mange và giữ lại từ chỉ số lượng un peu."
+        },
+        {
+          "t": "rw",
+          "q": "Trả lời phủ định, dùng đại từ « en »: – Vous lisez des bandes dessinées ?",
+          "s": "Non,",
+          "a": ["Non, je n'en lis pas", "Non, nous n'en lisons pas"],
+          "ex": "En thay cho des bandes dessinées và đặt giữa n' và động từ trong câu phủ định."
+        },
+        {
+          "t": "rw",
+          "q": "Trả lời từ chối theo mẫu « ne... plus » với « en »: – Tu veux du gâteau ?",
+          "s": "Non,",
+          "a": [
+            "Non, je n'en veux plus",
+            "Non, je n'en veux plus, j'en ai assez",
+            "Non, je n'en veux plus. J'en ai assez"
+          ],
+          "ex": "Cấu trúc từ chối không muốn thêm nữa dùng je n'en veux plus."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Pourquoi (Parce que / Pour) & Orthographe",
+      "vi": "Nguyên nhân, Mục đích & Chính tả",
+      "sum": [
+        "Trả lời câu hỏi <b>Pourquoi ... ?</b> về <b>nguyên nhân</b>: dùng <b>parce que + S + V</b> (lược âm thành <b>parce qu'</b> trước nguyên âm hoặc <i>h</i> câm).",
+        "Trả lời câu hỏi <b>Pourquoi ... ?</b> về <b>mục đích</b>: dùng <b>pour + Infinitif</b> (hoặc <b>pour + danh từ</b>).",
+        "Phân biệt đuôi đồng âm <b>-er / -ez / -é</b>: dùng <b>-er</b> cho động từ nguyên mẫu; dùng <b>-ez</b> cho ngôi <b>vous</b>; dùng <b>-é</b> cho quá khứ phân từ sau <i>avoir / être</i>.",
+        "Phân biệt <b>la</b> (mạo từ giống cái hoặc đại từ tân ngữ trực tiếp: <i>la rue, je la vois</i>) với <b>là</b> (trạng từ chỉ nơi chốn nghĩa là ở đó: <i>Il est là</i>).",
+        "Phân biệt <b>l'a</b> và <b>l'as</b>: đại từ <b>l'</b> đi cùng động từ <b>avoir</b>. Dùng <b>l'as</b> với chủ ngữ <b>tu</b> và <b>l'a</b> với chủ ngữ <b>il / elle / on</b>.",
+        "Mẹo kiểm tra nhanh: nếu đổi được sang <i>l'avait / l'avais</i> thì dùng <b>l'a / l'as</b>; nếu chỉ vị trí không gian thì luôn có dấu huyền <b>là</b>."
+      ],
+      "qs": [
+        {
+          "t": "mc",
+          "q": "J'apprends le français ___ travailler à Montréal.",
+          "o": ["parce que", "pour", "parce qu'", "quoi"],
+          "a": 1,
+          "ex": "Trước động từ nguyên mẫu travailler để chỉ mục đích ta dùng pour."
+        },
+        {
+          "t": "mc",
+          "q": "Il reste à la maison ___ il a de la fièvre.",
+          "o": ["pour", "parce que", "parce qu'", "donc"],
+          "a": 2,
+          "ex": "Giải thích nguyên nhân bằng mệnh đề bắt đầu với nguyên âm il nên parce que lược âm thành parce qu'."
+        },
+        {
+          "t": "mc",
+          "q": "Est-ce que vous ___ ___ votre valise avant de partir ?",
+          "o": ["pouvés / préparer", "pouvez / préparer", "pouvez / préparé", "pouver / préparez"],
+          "a": 1,
+          "ex": "Động từ thứ nhất chia theo ngôi vous có đuôi -ez (pouvez), động từ thứ hai giữ nguyên mẫu -er (préparer)."
+        },
+        {
+          "t": "mc",
+          "q": "Où est ma clé ? Est-ce que tu ___ vue sur la table ?",
+          "o": ["la", "là", "l'a", "l'as"],
+          "a": 3,
+          "ex": "Chủ ngữ là tu kết hợp đại từ l' và trợ động từ avoir ở hiện tại nên viết là l'as."
+        },
+        {
+          "t": "mc",
+          "q": "La boulangerie est juste ___, au coin de ___ place.",
+          "o": ["la / là", "là / la", "l'a / la", "là / l'a"],
+          "a": 1,
+          "ex": "Chỗ trống đầu chỉ vị trí (ở ngay đó) dùng là, chỗ trống sau là mạo từ trước danh từ giống cái place nên dùng la."
+        },
+        {
+          "t": "fill",
+          "q": "Nous sommes fatigués ___ nous avons marché toute la journée. (pour / parce que)",
+          "a": ["parce que"],
+          "ex": "Theo sau là một mệnh đề S + V giải thích nguyên nhân nên dùng parce que."
+        },
+        {
+          "t": "fill",
+          "q": "Hier soir, vous avez ___ (dîner) au restaurant avec vos amis ? (viết đúng đuôi -é / -ez / -er)",
+          "a": ["dîné"],
+          "ex": "Đứng sau trợ động từ avez trong thì Passé composé nên phải dùng quá khứ phân từ đuôi -é."
+        },
+        {
+          "t": "fill",
+          "q": "Son passeport ? Elle ___ mis dans son sac à main. (la / là / l'a / l'as)",
+          "a": ["l'a"],
+          "ex": "Chủ ngữ là elle đi cùng đại từ l' và trợ động từ avoir nên viết là l'a."
+        },
+        {
+          "t": "fill",
+          "q": "Tu connais cette chanson ? Moi, je ___ trouve magnifique ! (la / là / l'a / l'as)",
+          "a": ["la"],
+          "ex": "Đứng trước động từ trouve để thay cho danh từ giống cái cette chanson nên dùng đại từ la."
+        },
+        {
+          "t": "rw",
+          "q": "Trả lời chỉ mục đích bằng « pour »: Pourquoi vas-tu au supermarché ? (acheter des légumes)",
+          "s": "Je vais au supermarché",
+          "a": ["Je vais au supermarché pour acheter des légumes"],
+          "ex": "Dùng pour cộng trực tiếp động từ nguyên mẫu acheter để nêu mục đích."
+        },
+        {
+          "t": "rw",
+          "q": "Trả lời chỉ nguyên nhân bằng « parce que »: Pourquoi n'es-tu pas venu hier ? (j'étais malade)",
+          "s": "Je ne suis pas venu hier",
+          "a": ["Je ne suis pas venu hier parce que j'étais malade"],
+          "ex": "Dùng parce que nối với mệnh đề nguyên nhân j'étais malade."
+        },
+        {
+          "t": "rw",
+          "q": "Viết lại đầy đủ câu sau với đuôi -é, -ez hoặc -er đúng: Vous voul___ parl___ avec le directeur ?",
+          "s": "Vous",
+          "a": ["Vous voulez parler avec le directeur ?"],
+          "ex": "Vouloir chia ngôi vous là voulez, theo sau là động từ nguyên mẫu parler."
+        }
+      ]
+    }
+  ]
+}
