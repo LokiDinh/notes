@@ -1,5 +1,5 @@
 /* Nút "Hỏi AI" dùng chung cho mọi trang ôn thi trong /notes.
-   - "Hỏi AI": ai cũng thấy; mở Google AI Mode (Gemini) với câu hỏi điền + gửi sẵn; bản đầy đủ kèm tóm tắt được chép vào clipboard.
+   - "Sao chép & hỏi AI của bạn": ai cũng thấy; chép câu hỏi + tóm tắt chương, rồi hiện lựa chọn Gemini / ChatGPT / Claude để mở và dán.
    - "Hỏi notebook của tôi": chỉ hiện khi bật chế độ chủ trang (mở trang bất kỳ với #chu-trang; tắt bằng #khach).
    Link notebook theo từng trang nằm trong /notes/assets/ask-ai-config.json. */
 (() => {
@@ -26,7 +26,10 @@
 .askai button{min-height:40px;padding:8px 12px;border-radius:10px;border:1px solid #c9d3ee;background:transparent;color:#2453c4;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .askai button:hover{background:rgba(36,83,196,.08)}
 .askai button.nb{color:#0f6e56;border-color:#a7d8c6}
-@media (prefers-color-scheme:dark){.askai button{color:#8fb0ff;border-color:#33406a}.askai button.nb{color:#5fd3a6;border-color:#245446}}
+.askai-pick{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.askai-pick a{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border-radius:999px;background:rgba(36,83,196,.1);color:#2453c4;font-size:14px;font-weight:600;text-decoration:none}
+.askai-pick a:hover{background:rgba(36,83,196,.18)}
+@media (prefers-color-scheme:dark){.askai button{color:#8fb0ff;border-color:#33406a}.askai-pick a{color:#8fb0ff;background:rgba(143,176,255,.12)}.askai button.nb{color:#5fd3a6;border-color:#245446}}
 .askai-toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:min(92vw,520px);background:#1b2133;color:#fff;padding:12px 16px;border-radius:12px;font:14px/1.5 system-ui,sans-serif;z-index:9999;box-shadow:0 6px 20px rgba(0,0,0,.25)}`;
   document.head.appendChild(css);
 
@@ -49,7 +52,7 @@
     ta.remove();
   };
 
-  const clean = s => s.replace(/Hỏi AI ↗|✓ Đã gửi câu hỏi|Hỏi Gemini ↗|Hỏi notebook của tôi ↗|Kiểm tra/g, '').replace(/\n{3,}/g, '\n\n').trim();
+  const clean = s => s.replace(/Sao chép & hỏi AI của bạn ↗|✓ Đã chép — chọn AI rồi dán|Gemini ↗|ChatGPT ↗|Claude ↗|Hỏi AI ↗|Hỏi notebook của tôi ↗|Kiểm tra/g, '').replace(/\n{3,}/g, '\n\n').trim();
 
   function summaryText() {
     const d = document.querySelector('details.summary-box, details.sum, details.panel, details[open] ul, .summary-list');
@@ -76,27 +79,36 @@
     return p;
   }
 
-  // Câu ngắn cho Google AI Mode (điền và gửi tự động qua URL)
-  function buildShort(qText) {
-    const q = qText.replace(/\s+/g, ' ').trim().slice(0, 600);
-    const ch = chapterTitle();
-    return `Môn ${courseTitle()}${ch ? ' – ' + ch : ''}. Giải thích bằng tiếng Việt vì sao đáp án đúng, vì sao các lựa chọn khác sai, nêu quy tắc liên quan và cho 2 ví dụ tương tự. Câu hỏi: ${q}`;
-  }
-  const AIMODE = q => 'https://www.google.com/search?udm=50&q=' + encodeURIComponent(q);
+  const AIS = [
+    ['Gemini', 'https://gemini.google.com/app'],
+    ['ChatGPT', 'https://chatgpt.com/'],
+    ['Claude', 'https://claude.ai/new']
+  ];
+  const LABEL = 'Sao chép & hỏi AI của bạn ↗';
 
   function makeBar(getText) {
     const bar = document.createElement('div');
     bar.className = 'askai';
     const g = document.createElement('button');
-    g.type = 'button'; g.textContent = 'Hỏi AI ↗';
-    g.title = 'Mở Google AI (Gemini) với câu hỏi đã điền sẵn';
+    g.type = 'button'; g.textContent = LABEL;
+    g.title = 'Chép câu hỏi kèm tóm tắt chương, rồi chọn AI để dán vào';
     g.addEventListener('click', e => {
       e.stopPropagation();
-      const t = getText();
-      window.open(AIMODE(buildShort(t)), '_blank', 'noopener');
-      copy(buildPrompt(t));
-      g.textContent = '✓ Đã gửi câu hỏi';
-      setTimeout(() => { g.textContent = 'Hỏi AI ↗'; }, 2500);
+      copy(buildPrompt(getText()));
+      g.textContent = '✓ Đã chép — chọn AI rồi dán';
+      setTimeout(() => { g.textContent = LABEL; }, 4000);
+      toast('Đã chép câu hỏi. Chọn AI bên dưới nút, rồi bấm vào ô chat và dán (Ctrl+V / Cmd+V).');
+      if (bar.querySelector('.askai-pick')) return;
+      const pick = document.createElement('div');
+      pick.className = 'askai-pick';
+      for (const [name, url] of AIS) {
+        const a = document.createElement('a');
+        a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = name + ' ↗';
+        a.addEventListener('click', ev => { ev.stopPropagation(); setTimeout(() => pick.remove(), 300); });
+        pick.appendChild(a);
+      }
+      bar.appendChild(pick);
+      setTimeout(() => pick.remove(), 30000);
     });
     bar.appendChild(g);
     if (isOwner()) {
