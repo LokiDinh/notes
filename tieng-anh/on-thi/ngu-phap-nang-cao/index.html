@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ôn thi Ngữ pháp nâng cao</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm study companion. IDEA: a ruled grammar notebook with highlighter marks.
+   COLOUR: paper white, ink navy, one blue accent, yellow highlighter for formulas.
+   TYPE: Be Vietnam Pro. LAYOUT: sticky chapter rail, one reading column. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#14161c);--card:light-dark(#ffffff,#1c1f27);--ink:light-dark(#1b2133,#e8eaf0);--mute:light-dark(#5b6275,#a3a9b8);--line:light-dark(#e6e3da,#2c303b);--acc:light-dark(#2453c4,#7fa2ff);--accbg:light-dark(#eaf0fd,#1f2a48);--ok:light-dark(#127a4a,#5fd39a);--okbg:light-dark(#e7f6ee,#16302a);--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fdecea,#3a1d1d);--hl:light-dark(#fff1a8,#5a4f12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.top{max-width:1100px;margin:auto;padding:18px max(4vw,16px) 14px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.back{font-size:14px;color:var(--mute);text-decoration:none}.back:hover{color:var(--acc)}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:4px 0 0;text-wrap:balance}
+.stats{display:flex;gap:20px;font-size:14px;color:var(--mute)}.stats b{display:block;font-size:22px;color:var(--ink)}
+nav.tabs{max-width:1100px;margin:auto;padding:0 max(4vw,16px);display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+nav.tabs a{flex:none;padding:10px 14px;border-radius:10px 10px 0 0;text-decoration:none;color:var(--mute);font-size:15px;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+nav.tabs a.on{background:var(--bg);color:var(--ink);font-weight:600;border:1px solid var(--line);border-bottom-color:var(--bg);margin-bottom:-1px}
+</style>
+<header>
+  <div class="top">
+    <div>
+      <a class="back" href="/notes/tieng-anh/">‹ Tiếng Anh · Ghi chú học tập</a>
+      <h1>Ôn thi Ngữ pháp nâng cao</h1>
+    </div>
+    <div class="stats" aria-live="polite">
+      <div><b id="sDone">0</b>câu đã làm</div>
+      <div><b id="sRight">0</b>câu đúng</div>
+      <div><b id="sPct">–</b>tỷ lệ đúng</div>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Chương"></nav>
+</header>
+
+<style>
+main{max-width:820px;margin:auto;padding:28px max(4vw,16px) 64px}
+.note{font-size:13px;color:var(--mute);margin:0 0 18px}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 20px;margin-bottom:28px;background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);background-position:0 46px}
+.sum summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px;list-style-position:outside}
+.sum ul{margin:0 0 14px;padding-left:20px}.sum li{margin:6px 0}
+.sum b{background:linear-gradient(transparent 55%,var(--hl) 55%);font-weight:600}
+h2{font-size:24px;line-height:1.2;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 20px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:0 0 14px}
+.q.ok{border-color:var(--ok)}.q.bad{border-color:var(--bad)}
+.qn{font-size:13px;color:var(--mute);margin-bottom:4px}
+.qt{font-weight:500;margin:0 0 12px}
+.start{font-size:14px;color:var(--mute);margin:-6px 0 8px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;padding:10px 14px;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;cursor:pointer}
+.opt:hover{border-color:var(--acc)}
+.opt.pick{border-color:var(--acc);background:var(--accbg)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row input{flex:1 1 240px;padding:10px 12px;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.btn{padding:10px 16px;min-height:44px;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:#fff;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--acc)}
+.fb{margin-top:12px;padding:10px 14px;border-radius:10px;font-size:15px}
+.fb.ok{background:var(--okbg);color:var(--ok)}.fb.bad{background:var(--badbg);color:var(--bad)}
+.fb span{display:block;color:var(--ink);margin-top:4px}
+.err{color:var(--bad);font-size:13px;margin-top:6px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 22px}
+.score{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:20px;text-align:center}
+.score b{font-size:44px;line-height:1;display:block;color:var(--acc)}
+</style>
+<main id="app"><p>Đang tải bài ôn…</p></main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?;:"]/g,' ').replace(/\s+/g,' ').trim();
+let D=null,S={};
+const KEY='npnc-progress-v1';
+try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function stats(){const v=Object.values(S);const r=v.filter(x=>x).length;$('#sDone').textContent=v.length;$('#sRight').textContent=r;$('#sPct').textContent=v.length?Math.round(r/v.length*100)+'%':'–'}
+function check(q,val){if(q.t==='mc')return val===q.a;const n=norm(val);return q.a.some(a=>norm(a)===n)}
+function answerText(q){return q.t==='mc'?q.o[q.a]:q.a[0]}
+function qHTML(q,id,num,exam){
+  let h=`<div class="q" id="q-${id}" data-id="${id}"><div class="qn">Câu ${num}${q.t==='rw'?' · Viết lại câu':q.t==='fill'?' · Điền từ':''}</div><p class="qt">${esc(q.q)}</p>`;
+  if(q.t==='mc'){h+=`<div class="opts">`+q.o.map((o,i)=>`<button class="opt" data-i="${i}">${String.fromCharCode(65+i)}. ${esc(o)}</button>`).join('')+`</div>`;if(!exam)h+=`<div class="fbx"></div>`}
+  else{if(q.s)h+=`<p class="start">Bắt đầu bằng: <b>${esc(q.s)}…</b></p>`;h+=`<div class="row"><input type="text" aria-label="Câu trả lời câu ${num}" value="${q.s&&q.t==='rw'?esc(q.s)+' ':''}" autocomplete="off" spellcheck="false">${exam?'':'<button class="btn chk">Kiểm tra</button>'}</div><div class="fbx"></div>`}
+  return h+`</div>`;
+}
+function feedback(el,q,ok){
+  el.classList.remove('ok','bad');el.classList.add(ok?'ok':'bad');
+  const fb=el.querySelector('.fbx');
+  fb.innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?'Chính xác.':'Chưa đúng. Đáp án: <b>'+esc(answerText(q))+'</b>'}<span>${esc(q.ex)}</span></div>`;
+  if(q.t==='mc')el.querySelectorAll('.opt').forEach(b=>{const i=+b.dataset.i;if(i===q.a)b.classList.add('right');else if(b.classList.contains('pick'))b.classList.add('wrong')});
+}
+function find(id){const [c,i]=id.split('-').map(Number);return D.chapters[c].qs[i]}
+function chapterView(ci){
+  const c=D.chapters[ci];
+  let h=`<h2>Chương ${c.id}: ${esc(c.title)}</h2><p class="sub">${esc(c.vi)} · ${c.qs.length} câu luyện tập</p>`;
+  h+=`<details class="sum" open><summary>Tóm tắt kiến thức</summary><ul>${c.sum.map(s=>`<li>${s}</li>`).join('')}</ul></details>`;
+  h+=`<div class="bar"><button class="btn ghost" id="reset">Làm lại chương này</button></div>`;
+  h+=c.qs.map((q,i)=>qHTML(q,`${ci}-${i}`,i+1,false)).join('');
+  const nx=ci<D.chapters.length-1?`<a class="btn ghost" href="#ch${ci+2}" style="text-decoration:none;display:inline-flex;align-items:center">Chương ${ci+2} ›</a>`:`<a class="btn ghost" href="#thi-thu" style="text-decoration:none;display:inline-flex;align-items:center">Làm đề thi thử ›</a>`;
+  $('#app').innerHTML=h+`<div class="bar">${nx}</div><p class="note">Tóm tắt và câu hỏi do Claude tự soạn theo các chủ điểm của giáo trình Advanced Grammar, không chép nguyên văn sách.</p>`;
+  c.qs.forEach((q,i)=>{const id=`${ci}-${i}`;if(id in S){const el=$('#q-'+id);if(q.t==='mc'){} feedback(el,q,S[id])}});
+  $('#reset').onclick=()=>{c.qs.forEach((q,i)=>delete S[`${ci}-${i}`]);save();stats();chapterView(ci)};
+}
+function bindPractice(){
+  $('#app').addEventListener('click',e=>{
+    const el=e.target.closest('.q');if(!el||el.closest('.exam'))return;const id=el.dataset.id,q=find(id);
+    const opt=e.target.closest('.opt');
+    if(opt){el.querySelectorAll('.opt').forEach(b=>b.classList.remove('pick','right','wrong'));opt.classList.add('pick');const ok=check(q,+opt.dataset.i);S[id]=ok;save();stats();feedback(el,q,ok);return}
+    if(e.target.closest('.chk'))grade(el,q,id);
+  });
+  $('#app').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.q input')&&!e.target.closest('.exam')){const el=e.target.closest('.q');grade(el,find(el.dataset.id),el.dataset.id)}});
+}
+function grade(el,q,id){
+  const inp=el.querySelector('input');const v=inp.value.trim();
+  el.querySelector('.err')?.remove();
+  if(!v||(q.s&&norm(v)===norm(q.s))){inp.insertAdjacentHTML('afterend','');el.querySelector('.row').insertAdjacentHTML('afterend','<div class="err">Hãy nhập câu trả lời trước.</div>');return}
+  const ok=check(q,v);S[id]=ok;save();stats();feedback(el,q,ok);
+}
+let exam=null;
+function examView(){
+  const all=[];D.chapters.forEach((c,ci)=>c.qs.forEach((q,i)=>all.push(`${ci}-${i}`)));
+  for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]]}
+  exam={ids:all.slice(0,20),picks:{}};
+  let h=`<h2>Đề thi thử</h2><p class="sub">20 câu ngẫu nhiên từ cả 8 chương. Làm hết rồi bấm Nộp bài để xem điểm.</p><div class="exam">`;
+  h+=exam.ids.map((id,n)=>qHTML(find(id),id,n+1,true)).join('');
+  h+=`</div><div class="bar"><button class="btn" id="submit">Nộp bài</button><button class="btn ghost" id="again">Đổi đề khác</button></div><div id="examErr" class="err" role="alert"></div>`;
+  $('#app').innerHTML=h;
+  $('.exam').addEventListener('click',e=>{const opt=e.target.closest('.opt');if(!opt)return;const el=opt.closest('.q');el.querySelectorAll('.opt').forEach(b=>b.classList.remove('pick'));opt.classList.add('pick');exam.picks[el.dataset.id]=+opt.dataset.i});
+  $('#again').onclick=examView;
+  $('#submit').onclick=()=>{
+    let right=0,blank=0;
+    exam.ids.forEach(id=>{const q=find(id),el=$('#q-'+id);let v;if(q.t==='mc'){v=exam.picks[id];if(v===undefined)blank++}else{v=el.querySelector('input').value.trim();if(!v||(q.s&&norm(v)===norm(q.s)))blank++}});
+    if(blank&&!$('#submit').dataset.confirm){$('#examErr').textContent=`Bạn còn ${blank} câu chưa làm. Bấm Nộp bài lần nữa để nộp luôn.`;$('#submit').dataset.confirm='1';return}
+    exam.ids.forEach(id=>{const q=find(id),el=$('#q-'+id);let v=q.t==='mc'?exam.picks[id]:el.querySelector('input').value.trim();const ok=v!==undefined&&v!==''&&check(q,v);if(ok)right++;
+      if(q.t==='mc'){if(!el.querySelector('.fbx'))el.insertAdjacentHTML('beforeend','<div class="fbx"></div>')}feedback(el,q,ok)});
+    $('#examErr').textContent='';
+    $('#app').insertAdjacentHTML('afterbegin',`<div class="score"><b>${right}/20</b>${right>=16?'Rất tốt, bạn đã nắm chắc.':right>=12?'Khá ổn, xem lại các câu sai bên dưới.':'Nên ôn lại tóm tắt các chương có câu sai.'}</div>`);
+    $('#submit').remove();window.scrollTo({top:0});
+  };
+}
+function route(){
+  const h=location.hash.replace('#','')||'ch1';
+  document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
+  if(h==='thi-thu')examView();else{const n=Math.min(Math.max(parseInt(h.slice(2))||1,1),D.chapters.length);chapterView(n-1)}
+  window.scrollTo({top:0});
+}
+fetch('data.json').then(r=>r.json()).then(d=>{
+  D=d;
+  $('#tabs').innerHTML=D.chapters.map(c=>`<a href="#ch${c.id}">${c.id}. ${esc(c.vi)}</a>`).join('')+`<a href="#thi-thu">Thi thử 20 câu</a>`;
+  stats();bindPractice();route();window.addEventListener('hashchange',route);
+}).catch(()=>{$('#app').innerHTML='<p>Không tải được bài ôn. Hãy tải lại trang.</p>'});
+}
+</script>
+</body>
+</html>
