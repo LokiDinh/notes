@@ -1,0 +1,137 @@
+/* Nút "Hỏi AI" dùng chung cho mọi trang ôn thi trong /notes.
+   - "Hỏi Gemini": ai cũng thấy; chép câu hỏi + tóm tắt chương rồi mở Gemini.
+   - "Hỏi notebook của tôi": chỉ hiện khi bật chế độ chủ trang (mở trang bất kỳ với #chu-trang; tắt bằng #khach).
+   Link notebook theo từng trang nằm trong /notes/assets/ask-ai-config.json. */
+(() => {
+  const OWNER_KEY = 'askai-owner';
+  const CFG_URL = '/notes/assets/ask-ai-config.json';
+  const GEMINI_URL = 'https://gemini.google.com/app';
+  try {
+    if (location.hash === '#chu-trang') localStorage.setItem(OWNER_KEY, '1');
+    if (location.hash === '#khach') localStorage.removeItem(OWNER_KEY);
+  } catch (e) {}
+  const isOwner = () => { try { return localStorage.getItem(OWNER_KEY) === '1'; } catch (e) { return false; } };
+
+  let cfg = {};
+  fetch(CFG_URL, { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).then(j => { cfg = j || {}; scan(); }).catch(() => {});
+  const notebookUrl = () => {
+    const p = location.pathname;
+    let best = '';
+    for (const k of Object.keys(cfg)) if (cfg[k] && p.startsWith(k) && k.length > best.length) best = k;
+    return best ? cfg[best] : '';
+  };
+
+  const css = document.createElement('style');
+  css.textContent = `
+.askai{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.askai button{min-height:40px;padding:8px 12px;border-radius:10px;border:1px solid #c9d3ee;background:transparent;color:#2453c4;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.askai button:hover{background:rgba(36,83,196,.08)}
+.askai button.nb{color:#0f6e56;border-color:#a7d8c6}
+@media (prefers-color-scheme:dark){.askai button{color:#8fb0ff;border-color:#33406a}.askai button.nb{color:#5fd3a6;border-color:#245446}}
+.askai-toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:min(92vw,520px);background:#1b2133;color:#fff;padding:12px 16px;border-radius:12px;font:14px/1.5 system-ui,sans-serif;z-index:9999;box-shadow:0 6px 20px rgba(0,0,0,.25)}`;
+  document.head.appendChild(css);
+
+  const toast = msg => {
+    document.querySelector('.askai-toast')?.remove();
+    const t = document.createElement('div');
+    t.className = 'askai-toast'; t.setAttribute('role', 'status'); t.textContent = msg;
+    document.body.appendChild(t); setTimeout(() => t.remove(), 6000);
+  };
+
+  const copy = text => {
+    try { if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).catch(() => fallback(text)); return; } } catch (e) {}
+    fallback(text);
+  };
+  const fallback = text => {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+  };
+
+  const clean = s => s.replace(/Hỏi Gemini ↗|Hỏi notebook của tôi ↗|Kiểm tra/g, '').replace(/\n{3,}/g, '\n\n').trim();
+
+  function summaryText() {
+    const d = document.querySelector('details.summary-box, details.sum, details[open] ul, .summary-list');
+    const el = d ? (d.closest('details') || d) : null;
+    if (!el) return '';
+    return el.innerText.replace(/^Tóm tắt kiến thức\s*/i, '').trim().slice(0, 1800);
+  }
+  function chapterTitle() {
+    for (const s of ['.ch-head h2', 'main h2', '.page__title']) {
+      const h = document.querySelector(s);
+      if (h && h.innerText.trim()) return h.innerText.trim();
+    }
+    return '';
+  }
+  function courseTitle() {
+    return (document.querySelector('h1')?.innerText || document.title).replace(/\s+/g, ' ').trim();
+  }
+
+  function buildPrompt(qText) {
+    const sum = summaryText();
+    let p = `Mình đang ôn môn "${courseTitle()}"${chapterTitle() ? `, phần "${chapterTitle()}"` : ''}. Đây là một câu trong bài ôn:\n---\n${qText.slice(0, 2500)}\n---\n`;
+    if (sum) p += `Tóm tắt kiến thức của phần này (để bạn bám sát cách trình bày của môn học):\n${sum}\n\n`;
+    p += 'Hãy giải thích vì sao đáp án đúng là đúng và các lựa chọn còn lại sai, nêu quy tắc hoặc khái niệm liên quan, rồi cho thêm 2 ví dụ tương tự. Nếu câu hỏi hoặc đáp án có vẻ chưa chính xác, hãy chỉ ra và giải thích.';
+    return p;
+  }
+
+  function makeBar(getText) {
+    const bar = document.createElement('div');
+    bar.className = 'askai';
+    const g = document.createElement('button');
+    g.type = 'button'; g.textContent = 'Hỏi Gemini ↗';
+    g.addEventListener('click', e => {
+      e.stopPropagation();
+      const w = window.open(GEMINI_URL, '_blank', 'noopener');
+      copy(buildPrompt(getText()));
+      toast(w ? 'Đã chép câu hỏi. Trong Gemini, bấm vào ô chat rồi dán (Ctrl+V / Cmd+V).' : 'Đã chép câu hỏi. Hãy mở gemini.google.com và dán vào ô chat.');
+    });
+    bar.appendChild(g);
+    if (isOwner()) {
+      const n = document.createElement('button');
+      n.type = 'button'; n.className = 'nb'; n.textContent = 'Hỏi notebook của tôi ↗';
+      n.addEventListener('click', e => {
+        e.stopPropagation();
+        const url = notebookUrl();
+        if (!url) { toast('Môn này chưa có link notebook. Nhờ Claude thêm vào ask-ai-config.json.'); return; }
+        window.open(url, '_blank', 'noopener');
+        copy(buildPrompt(getText()));
+        toast('Đã chép câu hỏi. Trong notebook, dán vào ô hỏi (Ctrl+V / Cmd+V).');
+      });
+      bar.appendChild(n);
+    }
+    return bar;
+  }
+
+  const inExam = () => /thi-thu/.test(location.hash);
+  const answered = card => !!card.querySelector('.fb, .feedback, .fbx .fb, [class*="feedback"]:not(:empty)');
+
+  function scan() {
+    // Trang ôn thi tương tác: mỗi câu là một thẻ có nút hoặc ô nhập
+    document.querySelectorAll('.q, article.card, .card[id^="card-"]').forEach(card => {
+      if (!card.querySelector('button:not(.askai button), input')) return;
+      if (inExam() && !answered(card)) { card.querySelector('.askai')?.remove(); return; }
+      if (card.querySelector('.askai')) return;
+      card.appendChild(makeBar(() => clean(card.innerText)));
+    });
+    // Trang tĩnh (Jekyll), ví dụ 600 câu hạng B: mỗi câu bắt đầu bằng h3 id="cau-…"
+    document.querySelectorAll('h3[id^="cau-"]').forEach(h => {
+      let el = h.nextElementSibling, last = h, parts = [h.innerText];
+      while (el && el.tagName !== 'H3' && el.tagName !== 'HR') {
+        if (el.classList.contains('askai')) return;
+        if (el.tagName === 'DETAILS') parts.push('Đáp án: ' + el.innerText.replace(/^Xem đáp án\s*/, ''));
+        else parts.push(el.innerText);
+        last = el; el = el.nextElementSibling;
+      }
+      last.insertAdjacentElement('afterend', makeBar(() => clean(parts.join('\n'))));
+    });
+  }
+
+  let t = null;
+  const run = () => { clearTimeout(t); t = setTimeout(scan, 150); };
+  new MutationObserver(run).observe(document.documentElement, { childList: true, subtree: true });
+  window.addEventListener('hashchange', run);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scan); else scan();
+})();
