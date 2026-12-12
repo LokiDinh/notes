@@ -53,7 +53,7 @@
   const clean = s => s.replace(/Hỏi Gemini ↗|Hỏi notebook của tôi ↗|Kiểm tra/g, '').replace(/\n{3,}/g, '\n\n').trim();
 
   function summaryText() {
-    const d = document.querySelector('details.summary-box, details.sum, details[open] ul, .summary-list');
+    const d = document.querySelector('details.summary-box, details.sum, details.panel, details[open] ul, .summary-list');
     const el = d ? (d.closest('details') || d) : null;
     if (!el) return '';
     return el.innerText.replace(/^Tóm tắt kiến thức\s*/i, '').trim().slice(0, 1800);
@@ -110,7 +110,7 @@
 
   function scan() {
     // Trang ôn thi tương tác: mỗi câu là một thẻ có nút hoặc ô nhập
-    document.querySelectorAll('.q, article.card, .card[id^="card-"]').forEach(card => {
+    document.querySelectorAll('.q, article.card, .card[id^="card-"], .q-card, article[id^="card-"]').forEach(card => {
       if (!card.querySelector('button:not(.askai button), input')) return;
       if (inExam() && !answered(card)) { card.querySelector('.askai')?.remove(); return; }
       if (card.querySelector('.askai')) return;
