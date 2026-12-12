@@ -1,11 +1,10 @@
 /* Nút "Hỏi AI" dùng chung cho mọi trang ôn thi trong /notes.
-   - "Hỏi Gemini": ai cũng thấy; chép câu hỏi + tóm tắt chương rồi mở Gemini.
+   - "Hỏi AI": ai cũng thấy; mở Google AI Mode (Gemini) với câu hỏi điền + gửi sẵn; bản đầy đủ kèm tóm tắt được chép vào clipboard.
    - "Hỏi notebook của tôi": chỉ hiện khi bật chế độ chủ trang (mở trang bất kỳ với #chu-trang; tắt bằng #khach).
    Link notebook theo từng trang nằm trong /notes/assets/ask-ai-config.json. */
 (() => {
   const OWNER_KEY = 'askai-owner';
   const CFG_URL = '/notes/assets/ask-ai-config.json';
-  const GEMINI_URL = 'https://gemini.google.com/app';
   try {
     if (location.hash === '#chu-trang') localStorage.setItem(OWNER_KEY, '1');
     if (location.hash === '#khach') localStorage.removeItem(OWNER_KEY);
@@ -50,7 +49,7 @@
     ta.remove();
   };
 
-  const clean = s => s.replace(/Hỏi Gemini ↗|Hỏi notebook của tôi ↗|Kiểm tra/g, '').replace(/\n{3,}/g, '\n\n').trim();
+  const clean = s => s.replace(/Hỏi AI ↗|✓ Đã gửi câu hỏi|Hỏi Gemini ↗|Hỏi notebook của tôi ↗|Kiểm tra/g, '').replace(/\n{3,}/g, '\n\n').trim();
 
   function summaryText() {
     const d = document.querySelector('details.summary-box, details.sum, details.panel, details[open] ul, .summary-list');
@@ -77,16 +76,27 @@
     return p;
   }
 
+  // Câu ngắn cho Google AI Mode (điền và gửi tự động qua URL)
+  function buildShort(qText) {
+    const q = qText.replace(/\s+/g, ' ').trim().slice(0, 600);
+    const ch = chapterTitle();
+    return `Môn ${courseTitle()}${ch ? ' – ' + ch : ''}. Giải thích bằng tiếng Việt vì sao đáp án đúng, vì sao các lựa chọn khác sai, nêu quy tắc liên quan và cho 2 ví dụ tương tự. Câu hỏi: ${q}`;
+  }
+  const AIMODE = q => 'https://www.google.com/search?udm=50&q=' + encodeURIComponent(q);
+
   function makeBar(getText) {
     const bar = document.createElement('div');
     bar.className = 'askai';
     const g = document.createElement('button');
-    g.type = 'button'; g.textContent = 'Hỏi Gemini ↗';
+    g.type = 'button'; g.textContent = 'Hỏi AI ↗';
+    g.title = 'Mở Google AI (Gemini) với câu hỏi đã điền sẵn';
     g.addEventListener('click', e => {
       e.stopPropagation();
-      const w = window.open(GEMINI_URL, '_blank', 'noopener');
-      copy(buildPrompt(getText()));
-      toast(w ? 'Đã chép câu hỏi. Trong Gemini, bấm vào ô chat rồi dán (Ctrl+V / Cmd+V).' : 'Đã chép câu hỏi. Hãy mở gemini.google.com và dán vào ô chat.');
+      const t = getText();
+      window.open(AIMODE(buildShort(t)), '_blank', 'noopener');
+      copy(buildPrompt(t));
+      g.textContent = '✓ Đã gửi câu hỏi';
+      setTimeout(() => { g.textContent = 'Hỏi AI ↗'; }, 2500);
     });
     bar.appendChild(g);
     if (isOwner()) {
