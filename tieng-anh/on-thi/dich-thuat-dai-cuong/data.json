@@ -1,0 +1,633 @@
+{
+  "chapters": [
+    {
+      "id": 1,
+      "title": "What is Translation?",
+      "vi": "Bản chất và quy trình dịch thuật",
+      "sum": [
+        "Theo Larson (1984/1998), dịch thuật về cốt lõi là <b>thay đổi hình thức (form) nhưng giữ nguyên ý nghĩa (meaning)</b> khi chuyển từ ngôn ngữ nguồn (<b>SL</b>) sang ngôn ngữ đích (<b>RL / TL</b>).",
+        "<b>Form (Surface structure)</b> là những gì nghe thấy hoặc đọc thấy (từ vựng, cụm từ, câu, ngữ pháp); còn <b>Meaning (Deep structure)</b> là tầng ngữ nghĩa bất biến cần được chuyển tải.",
+        "Quy trình dịch 2 bước của Larson: <b>Phân tích văn bản nguồn để khám phá nghĩa (Discover the meaning) → Tái diễn đạt nghĩa đó bằng hình thức tự nhiên của ngôn ngữ đích (Re-express the meaning)</b>.",
+        "Bản dịch tốt nhất đáp ứng 3 tiêu chí: dùng hình thức tự nhiên của TL, truyền đạt trọn vẹn ý nghĩa gốc và giữ được <b>dynamics</b> (tạo ra phản ứng tương đương ở người tiếp nhận).",
+        "Bẫy thường gặp với câu phức: người dịch dễ bị ảnh hưởng bởi cấu trúc ngữ pháp tiếng mẹ đẻ (<i>mother-tongue interference</i>), khiến bản dịch nghe gượng gạo hoặc mang cảm giác ngoại lai.",
+        "Phân biệt các định nghĩa kinh điển: <b>Newmark (1988)</b> nhấn mạnh truyền tải nghĩa theo <i>ý định tác giả</i>; <b>Hatim & Munday (2004)</b> nhấn mạnh dịch là một <i>quá trình</i> chuyển văn bản viết; <b>Nida & Taber (1982)</b> nhấn mạnh tìm <i>tương đương tự nhiên gần nhất</i>."
+      ],
+      "qs": [
+        {
+          "t": "mc",
+          "q": "Theo quan điểm của Larson, yếu tố nào bắt buộc phải giữ nguyên không đổi trong quá trình dịch thuật?",
+          "o": ["Cấu trúc cú pháp câu", "Ý nghĩa của thông điệp", "Số lượng từ vựng", "Trật tự từ loại"],
+          "a": 1,
+          "ex": "Larson khẳng định trong dịch thuật chỉ có hình thức thay đổi, còn ý nghĩa phải được giữ nguyên."
+        },
+        {
+          "t": "mc",
+          "q": "Trong mô hình dịch thuật của Larson, khái niệm « surface structure » (cấu trúc bề mặt) chỉ yếu tố nào?",
+          "o": ["Ý nghĩa ẩn sâu của văn bản", "Bối cảnh văn hóa của người đọc", "Từ vựng và cấu trúc ngữ pháp nhìn thấy hoặc nghe thấy", "Thái độ cá nhân của dịch giả"],
+          "a": 2,
+          "ex": "Cấu trúc bề mặt chính là hình thức ngôn ngữ thể hiện trực tiếp qua chữ viết hoặc lời nói."
+        },
+        {
+          "t": "mc",
+          "q": "Tiêu chí « maintaining the dynamics of the original text » có nghĩa là bản dịch phải đạt được điều gì?",
+          "o": ["Giữ nguyên độ dài câu như bản gốc", "Gợi ra phản ứng nơi người đọc đích tương tự bản gốc", "Chỉ dịch các văn bản hiện đại", "Thay đổi hoàn toàn cốt truyện gốc"],
+          "a": 1,
+          "ex": "Giữ vững tính năng động (dynamics) nghĩa là tái tạo được hiệu ứng và phản ứng tương đương ở người tiếp nhận."
+        },
+        {
+          "t": "mc",
+          "q": "Học giả nào định nghĩa dịch thuật là quá trình chuyển đổi một văn bản viết từ SL sang TL mà không nêu tường minh đối tượng chuyển tải là nghĩa hay thông điệp?",
+          "o": ["Larson (1998)", "Nida & Taber (1982)", "Hatim & Munday (2004)", "Newmark (1988)"],
+          "a": 2,
+          "ex": "Hatim và Munday (2004) nhấn mạnh dịch thuật dưới góc độ một quá trình chuyển giao văn bản viết từ SL sang TL."
+        },
+        {
+          "t": "mc",
+          "q": "Khi dịch các câu dài và văn bản chuyên ngành lạ, lỗi phổ biến nhất khiến bản dịch nghe « tây hóa » là gì?",
+          "o": ["Dùng quá nhiều từ đồng nghĩa của ngôn ngữ đích", "Bị chi phối quá mức bởi hình thức ngữ pháp và từ vựng của ngôn ngữ nguồn", "Tóm tắt bớt ý phụ của văn bản nguồn", "Chuyển câu chủ động sang bị động"],
+          "a": 1,
+          "ex": "Sự can nhiễu từ hình thức ngôn ngữ nguồn làm câu dịch mất tự nhiên trong ngôn ngữ đích."
+        },
+        {
+          "t": "mc",
+          "q": "Cụm từ « the closest natural equivalent » là điểm nhấn nổi bật trong định nghĩa dịch thuật của ai?",
+          "o": ["Nida & Taber", "Hatim & Munday", "Vinay & Darbelnet", "Catford"],
+          "a": 0,
+          "ex": "Nida và Taber định nghĩa dịch thuật là tái tạo tương đương tự nhiên gần nhất với thông điệp ngôn ngữ nguồn."
+        },
+        {
+          "t": "fill",
+          "q": "Ngôn ngữ của văn bản gốc dùng để dịch ra được gọi bằng thuật ngữ tiếng Anh là ___ (2 từ).",
+          "a": ["source language"],
+          "ex": "Ngôn ngữ gốc trong lý thuyết dịch được gọi là source language (SL)."
+        },
+        {
+          "t": "fill",
+          "q": "Trong mô hình của Larson, nếu hình thức ngôn ngữ là surface structure thì ý nghĩa tương ứng với ___ (2 từ tiếng Anh).",
+          "a": ["deep structure"],
+          "ex": "Larson đối chiếu hình thức là cấu trúc bề mặt (surface structure) và ý nghĩa là cấu trúc sâu (deep structure)."
+        },
+        {
+          "t": "fill",
+          "q": "Ngôn ngữ mà bản dịch được chuyển sang gọi là target language hoặc ___ (2 từ tiếng Anh theo thuật ngữ của Larson).",
+          "a": ["receptor language"],
+          "ex": "Larson và Nida thường dùng thuật ngữ receptor language (ngôn ngữ tiếp nhận) tương đương với target language."
+        },
+        {
+          "t": "rw",
+          "q": "Sửa câu tiếng Anh bị ảnh hưởng từ tiếng Pháp (« J'ai faim » → « I have hunger ») sang hình thức tự nhiên của tiếng Anh.",
+          "s": "I",
+          "a": ["I am hungry", "I'm hungry"],
+          "ex": "Tiếng Anh diễn đạt trạng thái đói bằng động từ to be và tính từ hungry thay vì sao chép cấu trúc have + danh từ."
+        },
+        {
+          "t": "rw",
+          "q": "Sửa câu tiếng Anh bị dịch bám chữ từ tiếng Việt (« Today weather very cold ») thành câu tiếng Anh tự nhiên.",
+          "s": "It is",
+          "a": [
+            "It is very cold today",
+            "It is really cold today"
+          ],
+          "ex": "Tiếng Anh dùng chủ ngữ giả It cùng động từ to be để nói về thời tiết thay vì giữ nguyên trật tự từ tiếng Việt."
+        },
+        {
+          "t": "rw",
+          "q": "Dịch lại câu « This medicine helps reduce fever quickly » sang tiếng Việt tự nhiên thay vì dịch bám chữ « Thuốc này giúp giảm sốt một cách nhanh chóng ».",
+          "s": "Thuốc này",
+          "a": [
+            "Thuốc này giúp hạ sốt nhanh",
+            "Thuốc này hạ sốt nhanh",
+            "Thuốc này giúp hạ sốt nhanh chóng"
+          ],
+          "ex": "Trong tiếng Việt tự nhiên, người ta dùng cụm hạ sốt nhanh thay vì dịch sát từng từ reduce fever quickly."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Form, Meaning, Kinds of Translation & Communication Situation",
+      "vi": "Hình thức, ý nghĩa, loại hình dịch & bối cảnh giao tiếp",
+      "sum": [
+        "<b>Một ý nghĩa có thể biểu đạt bằng nhiều hình thức ngữ pháp khác nhau</b> (ví dụ chủ động/bị động, cụm danh từ/mệnh đề), ngược lại <b>một hình thức ngữ pháp có thể mã hóa nhiều quan hệ nghĩa khác nhau</b> (như cấu trúc sở hữu <i>X's Y</i> có thể chỉ sở hữu, bộ phận, quan hệ họ hàng hoặc tác giả).",
+        "Larson phân biệt 4 loại hình dịch: <b>Literal translation</b> (dịch từng từ/sao chép), <b>Modified literal translation</b> (chỉnh ngữ pháp nhưng từ vựng vẫn gượng), <b>Idiomatic translation</b> (dịch tự nhiên theo nghĩa) và <b>Unduly free translation</b> (dịch quá tự do).",
+        "Mục tiêu tối thượng của người dịch là <b>Idiomatic translation</b>: bản dịch tự nhiên về cả ngữ pháp lẫn từ vựng đến mức người đọc cảm thấy như văn bản vốn được viết bằng tiếng mẹ đẻ.",
+        "<b>Unduly free translation</b> không được chấp nhận trong dịch thuật thông thường vì nó <b>thêm thông tin ngoài văn bản gốc, làm đổi nghĩa hoặc bóp méo bối cảnh lịch sử–văn hóa</b>.",
+        "<b>Bối cảnh giao tiếp (Communication situation)</b> gồm người nói, người nghe, quan hệ xã hội và văn hóa chi phối cách chọn hình thức để truyền tải cả thông tin lẫn <b>sắc thái cảm xúc (emotive meaning)</b>.",
+        "Hiện tượng <b>skewing of form and meaning</b> (lệch pha giữa hình thức và nghĩa): ví dụ dùng hình thức <i>câu hỏi</i> để đưa ra <i>mệnh lệnh hoặc lời đề nghị</i>; người dịch phải truyền tải được cả ý lẫn cảm xúc gốc chứ không giữ máy móc hình thức câu hỏi.",
+        "Khi dịch văn bản cổ, cố tình <b>hiện đại hóa (modernize)</b> chi tiết lịch sử để dễ hiểu sẽ làm giảm tính trung thành với bản gốc."
+      ],
+      "qs": [
+        {
+          "t": "mc",
+          "q": "Cặp câu « A dog bit the postman » và « The postman was bitten by a dog » thể hiện sự thay đổi chủ yếu về mặt nào?",
+          "o": ["Thay đổi ý nghĩa", "Thay đổi hình thức", "Thay đổi bối cảnh văn hóa", "Thay đổi cả ý nghĩa lẫn đối tượng"],
+          "a": 1,
+          "ex": "Chuyển đổi giữa câu chủ động và bị động chỉ thay đổi hình thức ngữ pháp, còn nội dung sự việc giữ nguyên."
+        },
+        {
+          "t": "mc",
+          "q": "Trong cụm sở hữu « the author's novel », quan hệ ngữ nghĩa nào thường được biểu thị nhất?",
+          "o": ["Quan hệ bộ phận – toàn thể", "Quan hệ họ hàng", "Quan hệ tác giả – tác phẩm", "Quan hệ nơi làm việc"],
+          "a": 2,
+          "ex": "Cùng một cấu trúc sở hữu cách nhưng khi đi với author và novel, nó biểu thị quan hệ sáng tác (authorship)."
+        },
+        {
+          "t": "mc",
+          "q": "Loại hình dịch nào đã chỉnh sửa ngữ pháp cho đúng chuẩn ngôn ngữ đích nhưng vẫn giữ cách chọn từ gượng gạo của ngôn ngữ nguồn?",
+          "o": ["Literal translation", "Modified literal translation", "Idiomatic translation", "Unduly free translation"],
+          "a": 1,
+          "ex": "Modified literal translation khắc phục lỗi ngữ pháp để tránh vô nghĩa nhưng từ vựng vẫn thiếu tự nhiên."
+        },
+        {
+          "t": "mc",
+          "q": "Nếu người dịch chuyển câu « He was tired » thành « Anh ấy mệt rã rời sau một ngày làm việc vất vả ở công trường », đó là lỗi gì?",
+          "o": ["Literal translation", "Modified literal translation", "Idiomatic translation", "Unduly free translation"],
+          "a": 3,
+          "ex": "Việc tự ý thêm thông tin không có trong văn bản gốc thuộc dạng dịch quá tự do (unduly free translation)."
+        },
+        {
+          "t": "mc",
+          "q": "Khi sếp hỏi nhân viên « Could you send me the report before noon? », việc dùng câu hỏi để đưa ra yêu cầu là ví dụ cho hiện tượng nào?",
+          "o": ["Skewing of form and meaning", "Unduly free translation", "Lexical borrowing", "Modernization"],
+          "a": 0,
+          "ex": "Hình thức bề mặt là câu hỏi nhưng ý nghĩa giao tiếp là lời yêu cầu, gọi là sự lệch pha giữa hình thức và nghĩa."
+        },
+        {
+          "t": "mc",
+          "q": "Theo Larson, hành động « hiện đại hóa » các chi tiết lịch sử khi dịch một bản thảo cổ đại gây ra hệ quả gì?",
+          "o": ["Làm bản dịch chính xác hơn về mặt học thuật", "Làm bản dịch kém trung thành hơn với nguyên tác", "Là yêu cầu bắt buộc của idiomatic translation", "Giúp giữ nguyên cấu trúc bề mặt của SL"],
+          "a": 1,
+          "ex": "Tự ý cập nhật bối cảnh lịch sử làm sai lệch không gian văn hóa – lịch sử của văn bản nguồn nên làm giảm tính trung thành."
+        },
+        {
+          "t": "fill",
+          "q": "Theo Larson, mục tiêu mà người dịch giỏi luôn hướng tới là ___ (2 từ tiếng Anh).",
+          "a": ["idiomatic translation"],
+          "ex": "Idiomatic translation (dịch tự nhiên theo nghĩa) là đích đến chuẩn mực của người dịch."
+        },
+        {
+          "t": "fill",
+          "q": "Dịch bám từng từ một (word-for-word) theo cách gọi của Larson là ___ (2 từ tiếng Anh).",
+          "a": ["literal translation"],
+          "ex": "Literal translation sao chép trực tiếp cả ngữ pháp lẫn từ vựng của ngôn ngữ nguồn."
+        },
+        {
+          "t": "fill",
+          "q": "Ngoài thông tin sự việc, việc chọn hình thức ngôn ngữ trong tình huống giao tiếp còn giúp truyền tải sắc thái cảm xúc, gọi là ___ (2 từ tiếng Anh).",
+          "a": ["emotive meaning"],
+          "ex": "Emotive meaning là lớp nghĩa cảm xúc gắn với thái độ của người nói trong tình huống giao tiếp."
+        },
+        {
+          "t": "rw",
+          "q": "Viết lại cụm « the wooden box » bằng hình thức ngữ pháp khác (dùng mệnh đề quan hệ « that is made of ») mà vẫn giữ nguyên nghĩa.",
+          "s": "the box",
+          "a": [
+            "the box that is made of wood",
+            "the box which is made of wood"
+          ],
+          "ex": "Thay đổi từ tính từ đứng trước danh từ sang mệnh đề quan hệ chỉ đổi hình thức mà giữ nguyên ý nghĩa."
+        },
+        {
+          "t": "rw",
+          "q": "Chuyển bản dịch sao chép « Water pours head duck » (từ thành ngữ Nước đổ đầu vịt) sang thành ngữ tiếng Anh tự nhiên (idiomatic translation).",
+          "s": "Like water",
+          "a": [
+            "Like water off a duck's back",
+            "Like water off a ducks back"
+          ],
+          "ex": "Dịch tự nhiên theo nghĩa dùng thành ngữ tương đương trong tiếng Anh thay vì dịch từng từ một."
+        },
+        {
+          "t": "rw",
+          "q": "Diễn giải rõ quan hệ ngữ nghĩa của cụm sở hữu « the teacher's arm » theo cấu trúc « is part of ».",
+          "s": "The arm",
+          "a": [
+            "The arm is part of the teacher",
+            "The arm is part of the teacher's body"
+          ],
+          "ex": "Cụm the teacher's arm biểu thị quan hệ bộ phận – toàn thể giữa cánh tay và người giáo viên."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Equivalence and Equivalent Effect",
+      "vi": "Tương đương và hiệu ứng tương đương",
+      "sum": [
+        "<b>Roman Jakobson (1959)</b> chia 3 loại dịch: <b>intralingual</b> (diễn giải trong cùng ngôn ngữ), <b>interlingual</b> (dịch giữa hai ngôn ngữ – dịch thuật thực thụ) và <b>intersemiotic</b> (chuyển từ ngôn ngữ sang hệ thống ký hiệu phi ngôn ngữ như phim, nhạc).",
+        "Jakobson nêu nguyên lý <b>equivalence in difference</b>: hiếm khi có tương đương hoàn toàn giữa các từ đơn lẻ; các ngôn ngữ khác nhau chủ yếu ở những gì chúng <i>bắt buộc phải biểu đạt</i> ở 3 cấp độ: <b>giống (gender), thể (aspect) và trường ngữ nghĩa (semantic field)</b>.",
+        "<b>Eugene Nida (1964)</b> phân biệt <b>Formal equivalence</b> (chú trọng hình thức và nội dung bản gốc) với <b>Dynamic / Functional equivalence</b> (hướng về người nhận dựa trên <b>nguyên tắc hiệu ứng tương đương</b> với 4 tiêu chí: có nghĩa, giữ tinh thần gốc, diễn đạt tự nhiên, tạo phản ứng tương tự).",
+        "<b>Peter Newmark (1981)</b> đề xuất <b>Semantic translation</b> (trung thành với tác giả và văn hóa SL, chi tiết, dễ <i>dịch thừa</i>, hợp văn học nghiêm túc) và <b>Communicative translation</b> (hướng tới độc giả TL, mượt mà, dễ <i>dịch thiếu</i>, hợp báo chí, kỹ thuật, quảng cáo).",
+        "<b>Werner Koller (1995)</b> phân loại 5 kiểu tương đương: <b>Denotative</b> (nghĩa sở chỉ/thông tin thực tế), <b>Connotative</b> (sắc thái/cảm xúc), <b>Text-normative</b> (chuẩn mực thể loại văn bản), <b>Pragmatic</b> (hướng tới người đọc đích) và <b>Formal-aesthetic</b> (thẩm mỹ, vần điệu, chơi chữ).",
+        "<b>Anthony Pym (2007)</b> tách khái niệm tương đương thành <b>Natural equivalence</b> (tương đương hai chiều tồn tại sẵn trước khi dịch) và <b>Directional equivalence</b> (tương đương một chiều từ SL sang TL do dịch giả tạo ra trong ngữ cảnh đích)."
+      ],
+      "qs": [
+        {
+          "t": "mc",
+          "q": "Việc chuyển thể một cuốn tiểu thuyết văn học thành bộ phim điện ảnh thuộc loại hình dịch nào theo Roman Jakobson?",
+          "o": ["Intralingual translation", "Interlingual translation", "Intersemiotic translation", "Semantic translation"],
+          "a": 2,
+          "ex": "Intersemiotic translation (chuyển mã liên ký hiệu) là quá trình chuyển ký hiệu ngôn từ sang hệ thống ký hiệu phi ngôn từ."
+        },
+        {
+          "t": "mc",
+          "q": "Tiếng Việt phân biệt « chú, bác, cậu, dượng » trong khi tiếng Anh chỉ dùng một từ « uncle » là ví dụ cho sự khác biệt ở cấp độ nào của Jakobson?",
+          "o": ["Level of gender", "Level of aspect", "Level of semantic field", "Level of syntax"],
+          "a": 2,
+          "ex": "Hệ thống từ ngữ chỉ quan hệ thân tộc khác nhau giữa các ngôn ngữ thuộc cấp độ trường ngữ nghĩa (semantic field)."
+        },
+        {
+          "t": "mc",
+          "q": "Theo Nida, loại tương đương nào tập trung vào việc làm cho mối quan hệ giữa người đọc bản dịch và thông điệp giống với mối quan hệ giữa người đọc gốc và thông điệp gốc?",
+          "o": ["Formal equivalence", "Dynamic equivalence", "Text-normative equivalence", "Natural equivalence"],
+          "a": 1,
+          "ex": "Dynamic equivalence (tương đương động) đặt trọng tâm vào người nhận dựa trên nguyên tắc hiệu ứng tương đương."
+        },
+        {
+          "t": "mc",
+          "q": "Theo bảng so sánh của Peter Newmark, đặc điểm nào sau đây thuộc về « Communicative translation »?",
+          "o": ["Luôn kém hơn bản gốc và dễ bị mất nghĩa", "Giữ nguyên các yếu tố văn hóa của ngôn ngữ nguồn", "Mượt mà, trực tiếp, có xu hướng dịch thiếu (undertranslate)", "Chủ yếu dành cho văn học nghiêm túc và tự truyện"],
+          "a": 2,
+          "ex": "Dịch giao tiếp hướng tới độc giả đích nên thường mượt mà, rõ ràng, dễ hiểu và có xu hướng dịch thiếu."
+        },
+        {
+          "t": "mc",
+          "q": "Khi dịch một bức thư thương mại tiếng Anh sang tiếng Việt và chuyển « Dear Mr. Minh » thành « Kính gửi Ông Minh », « Sincerely » thành « Trân trọng », người dịch đang bảo đảm loại tương đương nào của Koller?",
+          "o": ["Denotative equivalence", "Text-normative equivalence", "Formal-aesthetic equivalence", "Natural equivalence"],
+          "a": 1,
+          "ex": "Text-normative equivalence yêu cầu bản dịch tuân thủ đúng quy chuẩn ngôn ngữ của thể loại văn bản trong ngôn ngữ đích."
+        },
+        {
+          "t": "mc",
+          "q": "Phân biệt từ « thrifty » (tiết kiệm – sắc thái tích cực) và « stingy » (keo kiệt – sắc thái tiêu cực) khi dịch liên quan trực tiếp đến loại tương đương nào của Koller?",
+          "o": ["Denotative equivalence", "Connotative equivalence", "Text-normative equivalence", "Formal equivalence"],
+          "a": 1,
+          "ex": "Connotative equivalence xử lý sắc thái biểu cảm, thái độ đánh giá và cảm xúc giữa các từ gần nghĩa."
+        },
+        {
+          "t": "fill",
+          "q": "Kỹ thuật phân tích từ vựng thành các nét nghĩa nhị phân (+ / -) mà Nida sử dụng được gọi là ___ (2 từ tiếng Anh).",
+          "a": ["componential analysis"],
+          "ex": "Componential analysis (phân tích thành tố nghĩa) giúp tách bạch các nét nghĩa tinh tế giữa những từ cùng trường nghĩa."
+        },
+        {
+          "t": "fill",
+          "q": "Theo Anthony Pym, loại tương đương mang tính hai chiều và tồn tại sẵn giữa hai ngôn ngữ trước hành động dịch gọi là ___ (2 từ tiếng Anh).",
+          "a": ["natural equivalence"],
+          "ex": "Natural equivalence cho phép chuyển đổi qua lại hai chiều giữa hai đơn vị ngôn ngữ đã có sự tương ứng sẵn."
+        },
+        {
+          "t": "fill",
+          "q": "Trong 5 loại tương đương của Koller, loại chú trọng gieo vần, nhịp điệu và chơi chữ trong thơ ca là ___ (1 hoặc 2 từ tiếng Anh, ví dụ: formal).",
+          "a": ["formal", "formal equivalence", "formal-aesthetic", "formal-aesthetic equivalence"],
+          "ex": "Formal (hay formal-aesthetic) equivalence của Koller tập trung vào tính thẩm mỹ và hình thức nghệ thuật của văn bản."
+        },
+        {
+          "t": "rw",
+          "q": "Chuyển bản dịch ngữ nghĩa « Cấm hút thuốc ở đây » sang một biển báo tiếng Anh theo lối dịch giao tiếp (communicative translation) ngắn gọn nhất.",
+          "s": "No",
+          "a": ["No smoking"],
+          "ex": "Biển báo tiếng Anh chuẩn mực theo dịch giao tiếp dùng công thức cố định ngắn gọn là No smoking."
+        },
+        {
+          "t": "rw",
+          "q": "Chuyển lời cảnh báo dịch sát « Wet floor, be careful not to fall » sang biển báo tiếng Anh theo hướng dịch giao tiếp tự nhiên (2 từ).",
+          "s": "Caution:",
+          "a": ["Caution: Wet floor", "Caution: Slippery floor"],
+          "ex": "Dịch giao tiếp ưu tiên cách diễn đạt quy ước quen thuộc với người đọc bản xứ trên biển báo thực tế."
+        },
+        {
+          "t": "rw",
+          "q": "Viết lại mệnh đề sau theo đúng quan điểm của Jakobson: « Các ngôn ngữ khác nhau chủ yếu ở những gì chúng có thể biểu đạt » (sửa lỗi sai).",
+          "s": "Các ngôn ngữ khác nhau chủ yếu ở",
+          "a": [
+            "Các ngôn ngữ khác nhau chủ yếu ở những gì chúng bắt buộc phải biểu đạt",
+            "Các ngôn ngữ khác nhau chủ yếu ở những gì chúng phải biểu đạt"
+          ],
+          "ex": "Jakobson khẳng định các ngôn ngữ khác nhau ở những gì chúng bắt buộc phải biểu đạt (must convey), không phải những gì chúng có thể biểu đạt."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Translation Strategies and Procedures",
+      "vi": "Chiến lược và 7 thủ pháp dịch của Vinay & Darbelnet",
+      "sum": [
+        "<b>Vinay & Darbelnet (1958/1995)</b> đề xuất 2 chiến lược tổng quát gồm 7 thủ pháp xếp theo mức độ can thiệp tăng dần: <b>Direct translation</b> (<i>Borrowing, Calque, Literal translation</i>) và <b>Oblique translation</b> (<i>Transposition, Modulation, Équivalence, Adaptation</i>).",
+        "<b>Borrowing (Vay mượn)</b> giữ nguyên từ của ngôn ngữ nguồn trong bản dịch để lấp khoảng trống ngữ nghĩa hoặc tạo màu sắc địa phương (<i>sushi, podcast, phở</i>).",
+        "<b>Calque (Dịch vay mượn / Sao chép)</b> là dạng vay mượn đặc biệt về mặt khái niệm bằng cách dịch sát từng thành tố của từ hoặc cụm từ nguồn (<i>black market → chợ đen, honeymoon → tuần trăng mật</i>).",
+        "<b>Literal translation (Dịch sát)</b> là dịch từ đối từ khi ngữ pháp và nghĩa vẫn tự nhiên trong ngôn ngữ đích; phổ biến nhất giữa các ngôn ngữ cùng ngữ hệ.",
+        "<b>Transposition (Chuyển loại)</b> thay đổi <b>từ loại hoặc cấu trúc ngữ pháp</b> (như danh từ → động từ) mà <b>không đổi nghĩa</b>; có dạng bắt buộc (<i>obligatory</i>) và tùy chọn (<i>optional</i>).",
+        "<b>Modulation (Chuyển đổi góc nhìn)</b> thay đổi <b>góc nhìn hoặc cách khái niệm hóa</b> (như phủ định của từ trái nghĩa, chủ động ↔ bị động, nguyên nhân ↔ kết quả) để câu tự nhiên hơn; được xem là thước đo của người dịch giỏi.",
+        "<b>Équivalence (Tương đương thành ngữ)</b> dùng thành ngữ/tục ngữ khác hình ảnh nhưng cùng hiệu quả giao tiếp; còn <b>Adaptation (Thích nghi)</b> thay thế yếu tố hoặc tình huống văn hóa nguồn không tồn tại ở văn hóa đích bằng yếu tố quen thuộc hơn."
+      ],
+      "qs": [
+        {
+          "t": "mc",
+          "q": "Thủ pháp nào sau đây KHÔNG thuộc nhóm Dịch trực tiếp (Direct translation) của Vinay & Darbelnet?",
+          "o": ["Borrowing", "Calque", "Literal translation", "Transposition"],
+          "a": 3,
+          "ex": "Transposition là thủ pháp đầu tiên của nhóm Dịch gián tiếp (Oblique translation)."
+        },
+        {
+          "t": "mc",
+          "q": "Giữ nguyên từ « bánh mì » hoặc « áo dài » trong một bài giới thiệu du lịch viết bằng tiếng Anh là ví dụ của thủ pháp nào?",
+          "o": ["Borrowing", "Calque", "Modulation", "Adaptation"],
+          "a": 0,
+          "ex": "Đưa trực tiếp từ vựng ngôn ngữ nguồn vào văn bản đích để giữ màu sắc văn hóa bản địa là Borrowing."
+        },
+        {
+          "t": "mc",
+          "q": "Dịch cụm « brain drain » thành « chảy máu chất xám » hoặc « black market » thành « chợ đen » thuộc thủ pháp nào?",
+          "o": ["Borrowing", "Calque", "Transposition", "Adaptation"],
+          "a": 1,
+          "ex": "Calque vay mượn khái niệm từ ngôn ngữ nguồn bằng cách dịch sát từng thành tố cấu tạo nên cụm từ đó."
+        },
+        {
+          "t": "mc",
+          "q": "Chuyển câu « Before his departure, he called his parents » thành « Trước khi anh ấy rời đi, anh đã gọi cho bố mẹ » sử dụng thủ pháp gì ở cụm in đầu?",
+          "o": ["Calque", "Transposition", "Équivalence", "Adaptation"],
+          "a": 1,
+          "ex": "Danh từ departure được chuyển thành động từ rời đi mà không đổi nghĩa nên đây là Transposition."
+        },
+        {
+          "t": "mc",
+          "q": "Dịch « It is not cheap » thành « Món này khá đắt » hoặc « Don't forget your umbrella » thành « Nhớ mang theo ô » là ví dụ điển hình của thủ pháp nào?",
+          "o": ["Literal translation", "Transposition", "Modulation", "Borrowing"],
+          "a": 2,
+          "ex": "Thay đổi góc nhìn khẳng định – phủ định (negation of opposite) mà vẫn giữ nguyên thông điệp là Modulation."
+        },
+        {
+          "t": "mc",
+          "q": "Dịch câu tục ngữ « Better late than never » thành « Muộn còn hơn không » hay « No pain, no gain » thành « Có công mài sắt, có ngày nên kim » áp dụng thủ pháp nào?",
+          "o": ["Calque", "Literal translation", "Équivalence", "Borrowing"],
+          "a": 2,
+          "ex": "Équivalence (dịch tương đương thành ngữ) dùng cách diễn đạt cố định của ngôn ngữ đích để tạo cùng hiệu quả giao tiếp."
+        },
+        {
+          "t": "fill",
+          "q": "Trong 7 thủ pháp của Vinay & Darbelnet, thủ pháp có mức độ can thiệp cao nhất (thay đổi yếu tố văn hóa cho phù hợp độc giả đích) là ___ (1 từ tiếng Anh).",
+          "a": ["adaptation"],
+          "ex": "Adaptation nằm ở cuối thang mức độ thay đổi vì nó thay thế cả tình huống hoặc quy chiếu văn hóa của văn bản nguồn."
+        },
+        {
+          "t": "fill",
+          "q": "Nhóm 4 thủ pháp Transposition, Modulation, Équivalence và Adaptation thuộc chiến lược dịch gián tiếp gọi là ___ (2 từ tiếng Anh).",
+          "a": ["oblique translation", "indirect translation"],
+          "ex": "Vinay và Darbelnet gọi chiến lược dịch gián tiếp là oblique translation (hay indirect translation)."
+        },
+        {
+          "t": "fill",
+          "q": "Theo Vinay & Darbelnet, thủ pháp ___ (1 từ tiếng Anh) được coi là « thước đo » (touchstone) phân biệt một người dịch giỏi.",
+          "a": ["modulation"],
+          "ex": "Vinay và Darbelnet xem Modulation là thước đo đánh giá dịch giả giỏi vì đòi hỏi tư duy chuyển đổi góc nhìn linh hoạt."
+        },
+        {
+          "t": "rw",
+          "q": "Áp dụng Transposition (chuyển danh từ « runner » thành động từ) để dịch sang tiếng Việt: « She is a very fast runner. »",
+          "s": "Cô ấy",
+          "a": [
+            "Cô ấy chạy rất nhanh",
+            "Cô ấy chạy nhanh lắm"
+          ],
+          "ex": "Chuyển cụm danh từ a very fast runner thành cụm động từ chạy rất nhanh giúp câu tiếng Việt tự nhiên hơn."
+        },
+        {
+          "t": "rw",
+          "q": "Áp dụng Modulation (đổi từ phủ định sang khẳng định) để dịch sang tiếng Việt: « Do not forget to turn off the lights. »",
+          "s": "Hãy nhớ",
+          "a": [
+            "Hãy nhớ tắt đèn",
+            "Hãy nhớ tắt hết đèn"
+          ],
+          "ex": "Chuyển mệnh lệnh phủ định Do not forget thành khẳng định Hãy nhớ là một dạng Modulation phổ biến."
+        },
+        {
+          "t": "rw",
+          "q": "Áp dụng Modulation (đổi góc nhìn từ « not difficult » sang « dễ ») để dịch sang tiếng Anh: « Bài tập này không hề khó. »",
+          "s": "This exercise",
+          "a": [
+            "This exercise is quite easy",
+            "This exercise is very easy",
+            "This exercise is easy"
+          ],
+          "ex": "Chuyển từ phủ định không khó sang khẳng định easy là thủ pháp Modulation dạng phủ định của từ trái nghĩa."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Functional Approaches in Translation",
+      "vi": "Các hướng tiếp cận chức năng trong dịch thuật",
+      "sum": [
+        "Trường phái chức năng Đức (thập niên 1970–1980) coi dịch thuật là <b>hành động giao tiếp liên văn hóa có mục đích</b>, đánh giá bản dịch bằng <b>mức độ đáp ứng chức năng (functional adequacy)</b> thay vì chỉ đối chiếu tương đương ngôn ngữ.",
+        "<b>Katharina Reiss (1971)</b> gắn 3 loại văn bản với 3 phương pháp dịch: <b>Informative</b> (truyền thông tin → văn xuôi giản dị, hiển ngôn hóa), <b>Expressive</b> (biểu cảm/văn học → phương pháp đồng cảm theo góc nhìn tác giả), <b>Operative</b> (kêu gọi hành động/quảng cáo → phương pháp thích nghi tạo hiệu ứng tương đương).",
+        "<b>Justa Holz-Mänttäri (1984)</b> đề xuất thuyết <b>Hành vi dịch thuật (Translatorial action)</b> xem dịch là giao dịch chuyên nghiệp gồm 6 vai trò: <i>initiator, commissioner, ST producer, TT producer, TT user, TT receiver</i>.",
+        "<b>Hans J. Vermeer (1989)</b> xây dựng <b>Thuyết Skopos</b> (<i>skopos = mục đích</i>): mục đích của bản dịch ở văn hóa đích quyết định chiến lược dịch; trong 6 quy tắc xếp theo thứ bậc, <b>quy tắc Skopos đứng cao nhất</b>.",
+        "Trong thuyết Skopos, bản dịch thành công phải đạt 2 quy tắc: <b>Coherence rule</b> (mạch lạc nội tại, hợp lý với kiến thức và nhu cầu người đọc đích) và <b>Fidelity rule</b> (tương hợp liên văn bản với văn bản gốc ST).",
+        "<b>Christiane Nord (1988/1997/2005)</b> phân biệt <b>Documentary translation</b> (hướng về nguồn, người đọc biết mình đang đọc bản dịch: <i>interlinear, literal, philological, exoticizing</i>) và <b>Instrumental translation</b> (hướng về đích, hoạt động như văn bản độc lập: <i>equifunctional, heterofunctional, homologous</i>).",
+        "Mô hình đào tạo của Nord nhấn mạnh 3 trụ cột: phân tích <b>yêu cầu dịch (translation commission / extratextual factors)</b>, phân tích <b>văn bản nguồn (intratextual factors)</b> và giải quyết vấn đề dịch theo <b>thứ bậc từ trên xuống (top-down)</b>."
+      ],
+      "qs": [
+        {
+          "t": "mc",
+          "q": "Theo mô hình loại hình văn bản của Katharina Reiss, phương pháp dịch nào phù hợp nhất với một mẫu quảng cáo sản phẩm (Operative text)?",
+          "o": ["Plain prose (văn xuôi giản dị)", "Identifying method (đồng cảm với tác giả)", "Adaptive method (thích nghi tạo hiệu ứng tương đương)", "Interlinear translation (dịch kẽ dòng)"],
+          "a": 2,
+          "ex": "Văn bản tác động (operative) cần phương pháp thích nghi để thuyết phục và tạo ra phản ứng hành vi ở người đọc đích."
+        },
+        {
+          "t": "mc",
+          "q": "Trong mô hình Translatorial action của Holz-Mänttäri, giảng viên sử dụng một cuốn giáo trình đã dịch để dạy trên lớp đóng vai trò gì?",
+          "o": ["The initiator", "The TT producer", "The TT user", "The ST producer"],
+          "a": 2,
+          "ex": "TT user là người trực tiếp sử dụng bản dịch làm công cụ (như giáo viên dùng sách dịch), còn sinh viên là TT receiver."
+        },
+        {
+          "t": "mc",
+          "q": "Thuật ngữ tiếng Hy Lạp « Skopos » trong lý thuyết của Hans Vermeer có nghĩa là gì?",
+          "o": ["Tương đương", "Mục đích / Mục tiêu", "Trung thành", "Bối cảnh"],
+          "a": 1,
+          "ex": "Skopos nghĩa là mục đích hoặc mục tiêu của hành động dịch, yếu tố tối thượng quyết định chiến lược dịch."
+        },
+        {
+          "t": "mc",
+          "q": "Quy tắc « Coherence rule » trong thuyết Skopos yêu cầu điều gì?",
+          "o": ["Bản dịch phải giữ nguyên số câu như bản gốc", "Bản dịch phải có nghĩa và mạch lạc với hoàn cảnh, tri thức của người nhận đích", "Bản dịch phải luôn giữ nguyên chức năng của văn bản nguồn", "Bản dịch phải có chú thích cuối trang"],
+          "a": 1,
+          "ex": "Coherence rule (tính mạch lạc nội tại) đòi hỏi văn bản đích phải dễ hiểu và phù hợp với người đọc đích."
+        },
+        {
+          "t": "mc",
+          "q": "Một bản dịch tác phẩm văn học cổ có bổ sung nhiều chú thích cuối trang và bảng chú giải văn hóa thuộc tiểu loại nào của Christiane Nord?",
+          "o": ["Interlinear translation", "Philological translation", "Equifunctional translation", "Homologous translation"],
+          "a": 1,
+          "ex": "Philological translation (dịch ngữ văn học) là dạng documentary translation kèm chú thích và chú giải về văn hóa gốc."
+        },
+        {
+          "t": "mc",
+          "q": "Khi một cuốn tiểu thuyết châm biếm chính trị thế kỷ 18 được dịch rút gọn thành truyện phiêu lưu giải trí cho thiếu nhi hiện đại, Nord gọi đây là dạng dịch nào?",
+          "o": ["Equifunctional translation", "Heterofunctional translation", "Exoticizing translation", "Literal translation"],
+          "a": 1,
+          "ex": "Heterofunctional translation (dịch khác chức năng) xảy ra khi chức năng bản đích thay đổi so với chức năng bản gốc do khoảng cách thời gian hoặc văn hóa."
+        },
+        {
+          "t": "fill",
+          "q": "Theo Katharina Reiss, các báo cáo khoa học, bách khoa toàn thư và sách hướng dẫn kỹ thuật thuộc loại văn bản ___ (1 từ tiếng Anh).",
+          "a": ["informative", "informative text"],
+          "ex": "Văn bản tập trung truyền tải dữ kiện và tri thức khách quan thuộc loại Informative text."
+        },
+        {
+          "t": "fill",
+          "q": "Trong mô hình của Christiane Nord, loại bản dịch hoạt động như một công cụ giao tiếp độc lập khiến người đọc không nhận ra mình đang đọc bản dịch gọi là ___ (2 từ tiếng Anh).",
+          "a": ["instrumental translation"],
+          "ex": "Instrumental translation hướng về văn hóa đích và vận hành như một văn bản gốc đối với người đọc đích."
+        },
+        {
+          "t": "fill",
+          "q": "Trong thuyết Skopos, bản yêu cầu chi tiết do khách hàng cung cấp về mục đích, độc giả và kênh phát hành của bản dịch gọi là ___ (2 từ tiếng Anh).",
+          "a": ["translation brief", "translation commission"],
+          "ex": "Translation brief (hoặc translation commission) cung cấp thông tin định hướng để dịch giả chọn chiến lược phù hợp."
+        },
+        {
+          "t": "rw",
+          "q": "Hoàn thành nguyên tắc đánh giá cốt lõi của thuyết Skopos: Trong mô hình chức năng, bản dịch không được đánh giá bằng tương đương nghĩa tuyệt đối mà bằng ___ (tiếng Anh: functional adequacy).",
+          "s": "Bản dịch được đánh giá bằng",
+          "a": [
+            "Bản dịch được đánh giá bằng mức độ đáp ứng chức năng",
+            "Bản dịch được đánh giá bằng tính thích hợp về chức năng",
+            "Bản dịch được đánh giá bằng functional adequacy"
+          ],
+          "ex": "Các nhà chức năng luận thay tiêu chuẩn tương đương cứng nhắc bằng mức độ đáp ứng chức năng (functional adequacy)."
+        },
+        {
+          "t": "rw",
+          "q": "Phân loại các yếu tố « người gửi, người nhận, thời gian, địa điểm tiếp nhận, phương tiện » trong mô hình phân tích của Nord thuộc nhóm yếu tố nào?",
+          "s": "Đây là nhóm",
+          "a": [
+            "Đây là nhóm yếu tố ngoài văn bản",
+            "Đây là nhóm extratextual factors",
+            "Đây là nhóm các yếu tố ngoài văn bản"
+          ],
+          "ex": "Nord chia khung phân tích thành extratextual factors (ngoài văn bản – vĩ mô) và intratextual factors (trong văn bản – vi mô)."
+        },
+        {
+          "t": "rw",
+          "q": "Viết lại ngắn gọn mối quan hệ thứ bậc giữa 3 quy tắc trong thuyết Skopos: Skopos rule, Coherence rule và Fidelity rule.",
+          "s": "Skopos rule đứng cao nhất,",
+          "a": [
+            "Skopos rule đứng cao nhất, tiếp theo là Coherence rule và cuối cùng là Fidelity rule",
+            "Skopos rule đứng cao nhất, sau đó đến Coherence rule và Fidelity rule"
+          ],
+          "ex": "Trong thuyết Skopos, quy tắc mục đích chi phối cao nhất, sau đó là mạch lạc nội tại và cuối cùng là tương hợp với bản gốc."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Types of Interpreting & Code of Ethics",
+      "vi": "Các loại hình phiên dịch & Đạo đức nghề nghiệp",
+      "sum": [
+        "Phiên dịch (<b>Interpreting</b>) là chuyển giao bằng lời nói; phân loại theo 2 phương thức (<b>modes</b>): <b>Simultaneous interpreting</b> (dịch song song trong cabin, làm theo cặp, độ trễ 5–10 giây) và <b>Consecutive interpreting</b> (dịch đuổi sau khi diễn giả dừng đoạn, kỹ năng cốt lõi là <b>note-taking</b>).",
+        "Theo <b>Nguyễn Quốc Hùng (2007)</b>, có 5 loại hình theo bối cảnh: <i>Whole speech</i> (dịch toàn bài), <i>Community</i> (dịch cộng đồng – giữ nguyên tắc trung tính), <i>Lecture</i> (dịch bài giảng – được khuyến khích hỏi lại khi chưa rõ), <i>Escort</i> (dịch theo đoàn / <i>cultural interpreter</i>) và <i>Sight interpreting</i> (nhìn văn bản dịch – cần đọc nhanh và khắc phục tật phát âm thầm <b>vocalising</b>).",
+        "Theo <b>Holly Mikkelson (1999)</b>, có 11 loại hình gồm: <i>Whispered (chuchotage), Conference, Seminar, Escort, Media, Court, Business, Medical, Educational, Over-the-Phone (OPI)</i> và <i>Community / Liaison</i>. Cần phân biệt phiên dịch chuyên nghiệp với <b>Ad-hoc interpreter</b> (người dịch nghiệp dư không qua đào tạo).",
+        "Đạo đức phiên dịch theo <b>Nguyễn Quốc Hùng</b> chia 3 giai đoạn: <b>Trước khi dịch</b> (chuẩn bị tài liệu SL–TL, « ám ảnh tích cực », nói rõ ràng, « nói không với quà cáp »), <b>Trong khi dịch</b> (đến sớm 10–30 phút, giới thiệu ngắn gọn, vô tư, hợp tác/« làm bia đỡ đạn », giữ bí mật) và <b>Sau khi dịch</b> (tự phê và tự đánh giá).",
+        "Nguyên tắc <b>3 không (Three No's)</b> bảo đảm độ chính xác khi phiên dịch: <b>không thêm (no addition), không bớt (no omission) và không thay đổi (no alteration)</b>.",
+        "<b>Bộ Quy tắc Đạo đức AUSIT</b> (ban hành 1996, cập nhật tháng 12/2012) gồm 2 phần (<i>Code of Ethics</i> & <i>Code of Conduct</i>) với <b>9 nguyên tắc chung</b>: <i>Professional Conduct, Confidentiality, Competence, Impartiality, Accuracy, Clarity of Role Boundaries, Maintaining Professional Relationships, Professional Development, Professional Solidarity</i>."
+      ],
+      "qs": [
+        {
+          "t": "mc",
+          "q": "Kỹ năng nào được xem là then chốt nhất giúp phiên dịch viên dịch đuổi (Consecutive interpreting) không bị sót ý khi diễn giả nói từng đoạn 1–5 phút?",
+          "o": ["Đọc lướt nhanh văn bản in", "Ghi chép tốc ký (Note-taking)", "Ngồi trong cabin cách âm", "Thì thầm vào tai người nghe"],
+          "a": 1,
+          "ex": "Trong dịch đuổi, rất ít người nhớ trọn vẹn cả đoạn dài chỉ sau một lần nghe nên kỹ năng ghi chép (note-taking) là cốt lõi."
+        },
+        {
+          "t": "mc",
+          "q": "Hình thức phiên dịch thì thầm (Whispered interpreting / Chuchotage) phù hợp tối đa cho bao nhiêu người nghe?",
+          "o": ["Từ 1 đến 2 người (không hiệu quả nếu trên 4 người)", "Từ 10 đến 15 người trong phòng họp", "Cả hội trường lớn trên 100 người", "Chỉ áp dụng qua điện thoại"],
+          "a": 0,
+          "ex": "Chuchotage dùng khi không có thiết bị cabin, phiên dịch viên thì thầm cho 1–2 người ngồi cạnh và sẽ kém hiệu quả nếu quá 4 người."
+        },
+        {
+          "t": "mc",
+          "q": "Theo Nguyễn Quốc Hùng, loại hình phiên dịch nào còn được gọi là « phiên dịch văn hóa » (cultural interpreter) vì đòi hỏi am hiểu sâu phong tục tập quán địa phương?",
+          "o": ["Whole speech interpreting", "Sight interpreting", "Escort interpreting", "Lecture interpreting"],
+          "a": 2,
+          "ex": "Escort interpreting (dịch theo đoàn đi thực địa) đòi hỏi hiểu rõ văn hóa hai bên và điều chỉnh ngôn từ phù hợp với người nghe địa phương."
+        },
+        {
+          "t": "mc",
+          "q": "Một người thân biết ngoại ngữ tình nguyện đi cùng bệnh nhân vào bệnh viện để dịch cho bác sĩ mà chưa từng qua đào tạo phiên dịch được gọi là gì?",
+          "o": ["Conference interpreter", "Ad-hoc interpreter", "Judicial interpreter", "Liaison professional"],
+          "a": 1,
+          "ex": "Ad-hoc interpreter (còn gọi là amateur/lay interpreter) là người không được đào tạo bài bản nhưng được nhờ phiên dịch đột xuất."
+        },
+        {
+          "t": "mc",
+          "q": "Theo Nguyễn Quốc Hùng, trong trường hợp hội nghị lớn hoặc cần chuẩn bị kỹ thuật và làm quen diễn giả, phiên dịch viên cần đến sớm trước giờ khai mạc bao lâu?",
+          "o": ["Đúng giờ khai mạc", "Sớm 5 phút", "Sớm 15–30 phút", "Sớm 2 tiếng"],
+          "a": 2,
+          "ex": "Quy tắc đúng giờ yêu cầu đến sớm ít nhất 10 phút với buổi thường và 15–30 phút với hội nghị lớn hoặc cần chuẩn bị kỹ thuật."
+        },
+        {
+          "t": "mc",
+          "q": "Trong 9 nguyên tắc của Bộ Quy tắc Đạo đức AUSIT (2012), nguyên tắc nào quy định phiên dịch viên không được kiêm thêm vai trò tư vấn, vận động hay cho lời khuyên cá nhân trong lúc dịch?",
+          "o": ["Professional Solidarity", "Clarity of Role Boundaries", "Professional Development", "Confidentiality"],
+          "a": 1,
+          "ex": "Clarity of Role Boundaries (rõ ràng về ranh giới vai trò) giới hạn nhiệm vụ của người dịch ở việc chuyển tải thông điệp."
+        },
+        {
+          "t": "fill",
+          "q": "Hiện tượng mấp máy môi hoặc phát âm thầm trong cổ họng làm chậm tốc độ đọc khi thực hiện Sight interpreting được gọi bằng từ tiếng Anh là ___ (1 từ).",
+          "a": ["vocalising", "vocalizing"],
+          "ex": "Nguyễn Quốc Hùng lưu ý cần vượt qua thói quen vocalising bằng cách luyện đọc nhanh theo cụm 2–3 từ một lúc."
+        },
+        {
+          "t": "fill",
+          "q": "Hình thức phiên dịch từ xa qua đường dây điện thoại (đôi khi kèm video) được viết tắt trong tiếng Anh là ___ (3 chữ cái).",
+          "a": ["opi", "over-the-phone interpreting"],
+          "ex": "OPI là viết tắt của Over-the-Phone Interpreting (phiên dịch qua điện thoại)."
+        },
+        {
+          "t": "fill",
+          "q": "Phiên bản hiện hành của Bộ Quy tắc Đạo đức AUSIT (AUSIT Code of Ethics) được công bố vào tháng 12 năm ___ (4 chữ số).",
+          "a": ["2012"],
+          "ex": "Sau bản đầu tiên năm 1996, Bộ Quy tắc Đạo đức AUSIT sửa đổi được ban hành chính thức vào tháng 12 năm 2012."
+        },
+        {
+          "t": "rw",
+          "q": "Liệt kê đủ 3 yếu tố của nguyên tắc « 3 không » (Three No's) trong phiên dịch bằng tiếng Việt.",
+          "s": "Không thêm,",
+          "a": [
+            "Không thêm, không bớt, không thay đổi",
+            "Không thêm, không bớt và không thay đổi"
+          ],
+          "ex": "Tính chính xác trong phiên dịch đòi hỏi tuyệt đối tuân thủ 3 không: không thêm, không bớt, không thay đổi nội dung."
+        },
+        {
+          "t": "rw",
+          "q": "Nếu giữa buổi dịch bạn phát hiện chủ đề chuyên môn vượt quá năng lực của mình, theo nguyên tắc Competence của AUSIT bạn phải làm gì?",
+          "s": "Thông báo ngay cho khách hàng",
+          "a": [
+            "Thông báo ngay cho khách hàng và rút lui hoặc tìm giải pháp thích hợp",
+            "Thông báo ngay cho khách hàng và tìm hướng giải quyết phù hợp",
+            "Thông báo ngay cho khách hàng để rút lui hoặc áp dụng chiến lược chấp nhận được"
+          ],
+          "ex": "Nguyên tắc Competence yêu cầu báo ngay cho khách hàng nếu công việc vượt quá năng lực để cùng xử lý hoặc rút lui."
+        },
+        {
+          "t": "rw",
+          "q": "Viết lại câu khẳng định đúng về vai trò của giai đoạn « Sau khi dịch » theo Nguyễn Quốc Hùng (dùng hai thuật ngữ: tự phê và tự đánh giá).",
+          "s": "Sau khi dịch, phiên dịch viên cần",
+          "a": [
+            "Sau khi dịch, phiên dịch viên cần tự phê và tự đánh giá",
+            "Sau khi dịch, phiên dịch viên cần thực hiện quy trình tự phê và tự đánh giá"
+          ],
+          "ex": "Tự phê (self-criticism) và tự đánh giá (self-evaluation) sau mỗi buổi dịch giúp người dịch rút kinh nghiệm và hoàn thiện nghiệp vụ."
+        }
+      ]
+    }
+  ]
+}
