@@ -1,0 +1,74 @@
+# Danh sách môn học. Các trang môn, trang Thống kê kinh tế và trang prompt ghi bài đều đọc từ file này.
+# Thêm môn mới: chép một khối bên dưới, sửa nội dung, rồi tạo thong-ke-kinh-te/<slug>/index.md theo mẫu của môn khác.
+# ma: tiền tố đặt tên file ghi âm. chuyen_muc (tùy chọn): tên chuyên mục của bài ghi, mặc định bằng ten.
+
+- stt: 1
+  hoc_ky: 1
+  slug: toan-ung-dung
+  ma: TUD
+  ten: "Toán ứng dụng cho thống kê"
+  dac_thu: "Viết công thức bằng $$...$$ và giải thích từng ký hiệu. Nêu ý nghĩa hình học trước khi vào công thức; trình bày từng bước biến đổi và nói vì sao làm bước đó; có một ví dụ số nhỏ tính tay được."
+
+- stt: 2
+  hoc_ky: 1
+  slug: phuong-phap-nghien-cuu
+  ma: PPNC
+  ten: "Phương pháp nghiên cứu khoa học"
+  dac_thu: "Với mỗi phương pháp, nêu: dùng khi nào, vì sao chọn nó thay vì cách khác, hạn chế. Minh họa bằng một câu hỏi nghiên cứu cụ thể do bạn tự đặt."
+
+- stt: 3
+  hoc_ky: 1
+  slug: triet-hoc
+  ma: TRIET
+  ten: "Triết học"
+  dac_thu: "Không cần mục Công thức. Với mỗi luận điểm, nêu: khái niệm, lập luận, phản biện hoặc quan điểm đối lập, ý nghĩa thực tiễn. Phân biệt rõ đâu là quan điểm trong giáo trình, đâu là ý bạn bổ sung."
+
+- stt: 4
+  hoc_ky: 1
+  slug: tinh-toan-thong-ke
+  ma: TTTK
+  ten: "Nhập môn tính toán thống kê"
+  dac_thu: "Viết công thức bằng $$...$$ và giải thích từng ký hiệu. Kèm đoạn code ngắn chạy được, đúng ngôn ngữ dùng trong lớp; nói rõ mô phỏng dùng để trả lời câu hỏi gì và sai số đến từ đâu."
+
+- stt: 5
+  hoc_ky: 1
+  slug: ly-thuyet-xac-suat
+  ma: LTXS
+  ten: "Lý thuyết xác suất"
+  dac_thu: "Viết công thức bằng $$...$$ và giải thích từng ký hiệu. Nêu đủ điều kiện áp dụng của định lý; phân biệt các phân phối dễ nhầm; có một ví dụ giải từng bước."
+
+- stt: 6
+  hoc_ky: 1
+  slug: kinh-te-luong
+  ma: KTL
+  ten: "Kinh tế lượng ứng dụng"
+  dac_thu: "Viết công thức bằng $$...$$ và giải thích từng ký hiệu. Với mỗi mô hình, nêu: giả định, hậu quả khi giả định bị vi phạm, cách kiểm định, cách đọc hệ số bằng lời."
+
+- stt: 7
+  hoc_ky: 1
+  slug: hoc-may-thong-ke
+  ma: HMTK
+  ten: "Học máy thống kê"
+  dac_thu: "Viết công thức bằng $$...$$ và giải thích từng ký hiệu. Với mỗi thuật toán, nêu: trực giác, hàm mục tiêu, siêu tham số chính, khi nào nên dùng và không nên dùng."
+
+- stt: 8
+  hoc_ky: 2
+  slug: heqtcsdl
+  ma: HQTCSDL
+  ten: "Hệ quản trị cơ sở dữ liệu"
+  dac_thu: "Không cần mục Công thức. Kèm câu lệnh T-SQL ngắn chạy được trên SQL Server với bảng ví dụ do bạn tự đặt; nói rõ ràng buộc hay trigger đó bảo vệ điều gì."
+
+- stt: 9
+  hoc_ky: 2
+  slug: kinh-te-hoc-quan-ly
+  ma: KTHQL
+  ten: "Kinh tế học quản lý"
+  dac_thu: "Viết công thức bằng $$...$$ và giải thích từng ký hiệu. Nối mỗi mô hình với một quyết định của nhà quản lý (giá, sản lượng, chi phí); mô tả đồ thị bằng lời: trục nào, đường nào, dịch chuyển khi nào."
+
+- stt: 10
+  hoc_ky: 2
+  slug: khoa-hoc-du-lieu
+  ma: KHDL
+  ten: "Khoa học dữ liệu ứng dụng"
+  chuyen_muc: "Khoa học dữ liệu"
+  dac_thu: "Viết công thức bằng $$...$$ và giải thích từng ký hiệu. Nối mỗi chỉ số kỹ thuật với quyết định thực tế; code Python chỉ đưa đoạn ngắn cần để hiểu ý."
