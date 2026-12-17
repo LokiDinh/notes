@@ -1,24 +1,24 @@
 window.PROJECT_DATA = {
   title: "Ứng dụng các thuật toán Machine Learning trong dự báo rủi ro không hoàn trả khoản vay đúng hạn của khách hàng cá nhân",
-  subtitle: "Tiếp cận theo chi phí của quyết định duyệt vay, dữ liệu Home Credit — Nhóm 6 (Khoa học dữ liệu ứng dụng, UEH)",
+  subtitle: "Câu hỏi chính: Mô hình nào tốt nhất để hỗ trợ quyết định duyệt vay, khi duyệt nhầm và từ chối nhầm gây thiệt hại khác nhau? (“Tốt nhất” = tổng chi phí hai loại sai lầm thấp nhất, không chỉ AUC cao nhất.) Dữ liệu Home Credit — Nhóm 6, Khoa học dữ liệu ứng dụng, UEH",
   questions: [
     {
       id: "CH1",
-      noiDung: "XGBoost và FT-Transformer có xếp hạng rủi ro tốt hơn Logistic Regression một cách ổn định không?",
-      phanTich: "ROC-AUC (chính) và PR-AUC: 5 phần kiểm định chéo để xem tính nhất quán; tập Test để kết luận bằng khoảng tin cậy 95% bootstrap theo cặp (2.000 lần lấy mẫu lại).",
-      mucDich: "Chọn mô hình xếp hạng hồ sơ"
+      noiDung: "Dự báo: mô hình nào xếp hạng rủi ro tốt nhất?",
+      phanTich: "ROC-AUC (chính) và PR-AUC: 5 phần xác thực chéo để xem tính nhất quán; kiểm định DeLong trên tập Test để kết luận (p-value hiệu chỉnh Holm).",
+      mucDich: "Nhận ra hồ sơ rủi ro cao"
     },
     {
       id: "CH2",
-      noiDung: "Mô hình và ngưỡng nào cho tổng chi phí thấp nhất? Kết luận có đổi khi giả định chi phí thay đổi không?",
+      noiDung: "Quyết định: mô hình nào, ở ngưỡng nào, có tổng chi phí thấp nhất? Kết luận có đổi khi giả định chi phí thay đổi không?",
       phanTich: "Đường chi phí theo ngưỡng; precision, recall và tỷ lệ từ chối tại ngưỡng đã chọn; biểu đồ hiệu chỉnh, Brier score; phân tích độ nhạy theo tỷ lệ chi phí.",
       mucDich: "Đặt ngưỡng từ chối"
     },
     {
       id: "CH3",
-      noiDung: "Phần chi phí giảm được có đáng với thời gian tính toán và việc khó giải thích hơn không?",
-      phanTich: "Mức giảm chi phí Δ so với Logistic Regression, đối chiếu ngưỡng tối thiểu đặt trước (2%), thời gian huấn luyện/dự báo và khả năng giải thích.",
-      mucDich: "Quyết định có nên thay mô hình đơn giản hay không"
+      noiDung: "Đánh đổi: mô hình phức tạp có đáng dùng hơn Logistic Regression không?",
+      phanTich: "Mức giảm chi phí Δ so với Logistic Regression: kiểm định bootstrap theo cặp (hiệu chỉnh Holm) và mức tối thiểu đặt trước 2%; thời gian chạy; khả năng giải thích.",
+      mucDich: "Chọn mô hình để triển khai"
     }
   ],
   phases: [
@@ -55,7 +55,7 @@ window.PROJECT_DATA = {
     {
       id: "P7",
       ten: "So sánh thống kê và giải thích",
-      moTa: "Kiểm định bootstrap trên tập Test, áp dụng quy tắc quyết định cho CH1–CH3 và giải thích mô hình bằng hệ số/SHAP."
+      moTa: "Kiểm định DeLong (AUC) và bootstrap theo cặp (chi phí) trên tập Test, hiệu chỉnh Holm, áp dụng quy tắc quyết định cho CH1–CH3; diễn giải bằng kiểm định Wald (kèm VIF) và SHAP."
     },
     {
       id: "P8",
@@ -191,7 +191,7 @@ window.PROJECT_DATA = {
       tacVu: [
         "Khám phá dữ liệu (EDA) và kiểm tra giá trị bất thường (ví dụ DAYS_EMPLOYED dương)",
         "Chia tách dữ liệu thành Development (80%) và khóa tập Test (20%, ~61.503 hồ sơ ở bản thử)",
-        "Thiết lập 5 phần kiểm định chéo (5-fold CV) trên Development, giữ nguyên tỷ lệ lớp (~8%)",
+        "Thiết lập 5 phần xác thực chéo (5-fold CV) trên Development, giữ nguyên tỷ lệ lớp (~8%)",
         "Cấu hình pipeline: điền trung vị + biến cờ báo thiếu, chuẩn hóa và mã hóa chỉ học trên tập huấn luyện của mỗi fold (cho Logistic Regression và FT-Transformer); XGBoost xử lý trực tiếp giá trị thiếu"
       ],
       dauVao: "Bảng dữ liệu phẳng từ S6",
@@ -228,7 +228,7 @@ window.PROJECT_DATA = {
       ten: "Huấn luyện và dò tham số Logistic Regression",
       tomTat: "Xây dựng mô hình mốc dễ giải thích bằng hợp lý cực đại có phạt L2 (hoặc L1).",
       tacVu: [
-        "Huấn luyện Logistic Regression trên 5 phần kiểm định chéo (cùng số lần thử tham số tối đa với hai mô hình kia)",
+        "Huấn luyện Logistic Regression trên 5 phần xác thực chéo (cùng số lần thử tham số tối đa với hai mô hình kia)",
         "Dò siêu tham số: C và kiểu phạt (L1/L2)",
         "Lưu dự báo ngoài mẫu (out-of-fold) trên Development",
         "Đo thời gian huấn luyện, thời gian dự báo và ghi nhận phần cứng (CPU/GPU)"
@@ -247,7 +247,7 @@ window.PROJECT_DATA = {
       ten: "Huấn luyện và dò tham số XGBoost",
       tomTat: "Huấn luyện mô hình tăng cường cây quyết định để bắt quan hệ phi tuyến và tương tác.",
       tacVu: [
-        "Huấn luyện XGBoost trên 5 phần kiểm định chéo (cùng cách chia và số lần thử tham số tối đa)",
+        "Huấn luyện XGBoost trên 5 phần xác thực chéo (cùng cách chia và số lần thử tham số tối đa)",
         "Dò siêu tham số: số cây, độ sâu, tốc độ học, tỷ lệ lấy mẫu",
         "Lưu dự báo ngoài mẫu (out-of-fold) trên Development",
         "Đo thời gian huấn luyện, thời gian dự báo và ghi nhận phần cứng (CPU/GPU)"
@@ -267,7 +267,7 @@ window.PROJECT_DATA = {
       tomTat: "Huấn luyện kiến trúc học sâu cho dữ liệu bảng dựa trên cơ chế attention và token CLS.",
       tacVu: [
         "Chuyển đặc trưng số và phân loại thành token (bảng nhúng cho biến phân loại)",
-        "Huấn luyện FT-Transformer trên 5 phần kiểm định chéo",
+        "Huấn luyện FT-Transformer trên 5 phần xác thực chéo",
         "Dò siêu tham số: số khối, kích thước nhúng, dropout, tốc độ học",
         "Lưu dự báo ngoài mẫu (out-of-fold) và đo thời gian chạy trên GPU"
       ],
@@ -323,12 +323,14 @@ window.PROJECT_DATA = {
     {
       id: "S14",
       phase: "P7",
-      ten: "So sánh mô hình bằng kiểm định bootstrap và chốt kết luận",
-      tomTat: "Chấm một lần trên tập Test, chạy bootstrap theo cặp 2.000 lần và áp dụng quy tắc quyết định cho CH1–CH3.",
+      ten: "Kiểm định DeLong, bootstrap theo cặp và chốt kết luận",
+      tomTat: "Chấm một lần trên tập Test; so sánh AUC bằng DeLong, chi phí bằng bootstrap theo cặp 2.000 lần, hiệu chỉnh Holm và áp dụng quy tắc quyết định đặt trước cho CH1–CH3.",
       tacVu: [
-        "CH1: so sánh chênh lệch ROC-AUC và PR-AUC qua 5 fold CV; kết luận bằng khoảng tin cậy 95% bootstrap (2.000 lần) trên tập Test",
-        "CH3: tính mức giảm chi phí Δ của XGBoost và FT-Transformer so với Logistic Regression kèm khoảng tin cậy 95%",
-        "Kiểm tra 3 điều kiện chốt mô hình phức tạp: có ý nghĩa thống kê (cận dưới CI > 0), thực tiễn (Δ ≥ 2%), vững qua phần lớn kịch bản Bảng 10",
+        "CH1: so sánh ROC-AUC từng cặp mô hình bằng kiểm định DeLong trên Test (H₀: hai AUC bằng nhau); chênh lệch qua 5 phần xác thực chéo chỉ là bằng chứng hỗ trợ",
+        "CH2, CH3: bootstrap theo cặp 2.000 lần trên hồ sơ Test cho chênh lệch tổng chi phí và mức giảm Δ so với Logistic Regression (H₀: chênh lệch bằng 0)",
+        "Hiệu chỉnh Holm cho p-value của DeLong và bootstrap vì mỗi câu hỏi so sánh ba cặp mô hình",
+        "Chốt mô hình phức tạp khi đạt cả 3 điều kiện: có ý nghĩa thống kê (bác bỏ H₀ ở mức 5% sau Holm), thực tiễn (Δ ≥ 2%), vững qua phần lớn kịch bản Bảng 10; nếu không, giữ Logistic Regression",
+        "Nếu tài nguyên cho phép: chạy XGBoost và FT-Transformer với 3 seed và báo cáo cả ba kết quả",
         "Đối chiếu thời gian huấn luyện, thời gian dự báo và phần cứng giữa 3 mô hình"
       ],
       dauVao: "Kết quả xếp hạng từ S9–S11 và kết quả chi phí/ngưỡng từ S13",
@@ -346,6 +348,7 @@ window.PROJECT_DATA = {
       tomTat: "Dùng hệ số hồi quy và SHAP để diễn giải các yếu tố quan trọng và đối chiếu với khung 5C.",
       tacVu: [
         "Giải thích Logistic Regression bằng hệ số hồi quy (odds ratio exp(β))",
+        "Kiểm định Wald trên một Logistic Regression riêng, không phạt, gồm các biến tiêu biểu ở Bảng 6 (H₀: β = 0); tính VIF trước, biến có VIF > 10 được xem xét bỏ hoặc gộp",
         "Giải thích XGBoost và FT-Transformer bằng SHAP (Lundberg & Lee, 2017)",
         "Đối chiếu thuộc tính quan trọng nhất với khung 5C (Bảng 3) và kỳ vọng dấu (Bảng 6)",
         "Rà soát lại nguy cơ rò rỉ dữ liệu nếu có biến quan trọng bất thường không có căn cứ lý thuyết"
