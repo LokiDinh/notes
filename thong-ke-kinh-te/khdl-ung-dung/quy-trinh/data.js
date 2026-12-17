@@ -30,7 +30,7 @@ window.PROJECT_DATA = {
     {
       id: "P2",
       ten: "Tổng quan nghiên cứu",
-      moTa: "Hệ thống hóa cơ sở lý thuyết (5C, cost-sensitive learning) và 7 nghiên cứu cốt lõi để xác định khoảng trống."
+      moTa: "Hệ thống hóa cơ sở lý thuyết (5C, cost-sensitive learning) và 6 nghiên cứu cốt lõi để xác định khoảng trống."
     },
     {
       id: "P3",
@@ -45,7 +45,7 @@ window.PROJECT_DATA = {
     {
       id: "P5",
       ten: "Mô hình hóa",
-      moTa: "Huấn luyện song song ba mô hình (Logistic Regression, XGBoost, FT-Transformer) cùng hai quy tắc mốc trên cùng điều kiện."
+      moTa: "Huấn luyện song song ba mô hình (Logistic Regression, Random Forest, XGBoost) cùng hai quy tắc mốc trên cùng điều kiện."
     },
     {
       id: "P6",
@@ -125,16 +125,16 @@ window.PROJECT_DATA = {
     {
       id: "S4",
       phase: "P2",
-      ten: "Tổng quan 7 nghiên cứu cốt lõi và tìm khoảng trống",
-      tomTat: "Phân tích 7 nghiên cứu theo 4 chủ đề để định vị đóng góp của đề án.",
+      ten: "Tổng quan 6 nghiên cứu cốt lõi và tìm khoảng trống",
+      tomTat: "Phân tích 6 nghiên cứu theo 4 chủ đề để định vị đóng góp của đề án.",
       tacVu: [
         "Khảo sát so sánh thuật toán tín dụng (Lessmann et al., 2015; Gunnarsson et al., 2021)",
         "Khảo sát đánh giá theo chi phí/lợi nhuận (Verbraken et al., 2014; Bahnsen et al., 2014)",
-        "Khảo sát học sâu dữ liệu bảng (Gorishniy et al., 2021; Grinsztajn et al., 2022)",
-        "Đối chiếu nghiên cứu gần nhất trên Home Credit (Oliveira & Sergio, 2026) và chốt 3 điểm khác biệt"
+        "Lựa chọn họ mô hình cho dữ liệu bảng: mô hình cây như Random Forest, XGBoost vẫn dẫn đầu so với học sâu (Grinsztajn et al., 2022)",
+        "Đối chiếu nghiên cứu gần nhất trên Home Credit (Oliveira & Sergio, 2026; luận văn Truong, 2026 với Logistic, Random Forest, XGBoost, LightGBM) và chốt 3 điểm khác biệt"
       ],
-      dauVao: "7 bài báo/nghiên cứu cốt lõi và luận văn Truong (2026)",
-      dauRa: "Bảng 2. Bảy nghiên cứu cốt lõi và khoảng trống nghiên cứu (Mục 2.3)",
+      dauVao: "6 nghiên cứu cốt lõi và luận văn Truong (2026)",
+      dauRa: "Bảng 2. Sáu nghiên cứu cốt lõi và khoảng trống nghiên cứu (Mục 2.3)",
       congCu: "(cần nhóm xác nhận)",
       cauHoi: ["CH1", "CH2", "CH3"],
       truoc: ["S2"],
@@ -192,7 +192,7 @@ window.PROJECT_DATA = {
         "Khám phá dữ liệu (EDA) và kiểm tra giá trị bất thường (ví dụ DAYS_EMPLOYED dương)",
         "Chia tách dữ liệu thành Development (80%) và khóa tập Test (20%, ~61.503 hồ sơ ở bản thử)",
         "Thiết lập 5 phần xác thực chéo (5-fold CV) trên Development, giữ nguyên tỷ lệ lớp (~8%)",
-        "Cấu hình pipeline: điền trung vị + biến cờ báo thiếu, chuẩn hóa và mã hóa chỉ học trên tập huấn luyện của mỗi fold (cho Logistic Regression và FT-Transformer); XGBoost xử lý trực tiếp giá trị thiếu"
+        "Cấu hình pipeline: điền trung vị + biến cờ báo thiếu, chuẩn hóa và mã hóa chỉ học trên tập huấn luyện của mỗi fold (cho Logistic Regression và Random Forest); XGBoost xử lý trực tiếp giá trị thiếu"
       ],
       dauVao: "Bảng dữ liệu phẳng từ S6",
       dauRa: "Báo cáo EDA, tập Development/Test đã khóa và pipeline tiền xử lý sạch rò rỉ",
@@ -263,17 +263,17 @@ window.PROJECT_DATA = {
     {
       id: "S11",
       phase: "P5",
-      ten: "Huấn luyện và dò tham số FT-Transformer",
-      tomTat: "Huấn luyện kiến trúc học sâu cho dữ liệu bảng dựa trên cơ chế attention và token CLS.",
+      ten: "Huấn luyện và dò tham số Random Forest",
+      tomTat: "Huấn luyện tổ hợp nhiều cây quyết định, mỗi cây học trên một mẫu bootstrap và chỉ xét một tập con đặc trưng khi tách nhánh (Breiman, 2001).",
       tacVu: [
-        "Chuyển đặc trưng số và phân loại thành token (bảng nhúng cho biến phân loại)",
-        "Huấn luyện FT-Transformer trên 5 phần xác thực chéo",
-        "Dò siêu tham số: số khối, kích thước nhúng, dropout, tốc độ học",
-        "Lưu dự báo ngoài mẫu (out-of-fold) và đo thời gian chạy trên GPU"
+        "Điền trung vị kèm biến cờ báo thiếu trong pipeline (chỉ học từ phần huấn luyện của mỗi lượt)",
+        "Huấn luyện Random Forest trên 5 phần xác thực chéo (cùng cách chia và số lần thử tham số tối đa)",
+        "Dò siêu tham số: số cây, độ sâu, số đặc trưng mỗi lần tách, cỡ lá tối thiểu",
+        "Lưu dự báo ngoài mẫu (out-of-fold); đo thời gian huấn luyện và thời gian dự báo (mô hình lớn, dự báo chậm hơn)"
       ],
       dauVao: "Pipeline và dữ liệu Development từ S7",
-      dauRa: "Mô hình FT-Transformer, dự báo out-of-fold trên Development và dự báo Test",
-      congCu: "GPU (thư viện cụ thể cần nhóm xác nhận)",
+      dauRa: "Mô hình Random Forest, dự báo out-of-fold trên Development và dự báo Test",
+      congCu: "Random Forest (thư viện cụ thể cần nhóm xác nhận)",
       cauHoi: ["CH1", "CH2", "CH3"],
       truoc: ["S7"],
       songSongVoi: ["S8", "S9", "S10"],
@@ -330,7 +330,7 @@ window.PROJECT_DATA = {
         "CH2, CH3: bootstrap theo cặp 2.000 lần trên hồ sơ Test cho chênh lệch tổng chi phí và mức giảm Δ so với Logistic Regression (H₀: chênh lệch bằng 0)",
         "Hiệu chỉnh Holm cho p-value của DeLong và bootstrap vì mỗi câu hỏi so sánh ba cặp mô hình",
         "Chốt mô hình phức tạp khi đạt cả 3 điều kiện: có ý nghĩa thống kê (bác bỏ H₀ ở mức 5% sau Holm), thực tiễn (Δ ≥ 2%), vững qua phần lớn kịch bản Bảng 10; nếu không, giữ Logistic Regression",
-        "Nếu tài nguyên cho phép: chạy XGBoost và FT-Transformer với 3 seed và báo cáo cả ba kết quả",
+        "Nếu tài nguyên cho phép: chạy Random Forest và XGBoost với 3 seed và báo cáo cả ba kết quả",
         "Đối chiếu thời gian huấn luyện, thời gian dự báo và phần cứng giữa 3 mô hình"
       ],
       dauVao: "Kết quả xếp hạng từ S9–S11 và kết quả chi phí/ngưỡng từ S13",
@@ -349,7 +349,7 @@ window.PROJECT_DATA = {
       tacVu: [
         "Giải thích Logistic Regression bằng hệ số hồi quy (odds ratio exp(β))",
         "Kiểm định Wald trên một Logistic Regression riêng, không phạt, gồm các biến tiêu biểu ở Bảng 6 (H₀: β = 0); tính VIF trước, biến có VIF > 10 được xem xét bỏ hoặc gộp",
-        "Giải thích XGBoost và FT-Transformer bằng SHAP (Lundberg & Lee, 2017)",
+        "Giải thích Random Forest và XGBoost bằng SHAP (Lundberg & Lee, 2017)",
         "Đối chiếu thuộc tính quan trọng nhất với khung 5C (Bảng 3) và kỳ vọng dấu (Bảng 6)",
         "Rà soát lại nguy cơ rò rỉ dữ liệu nếu có biến quan trọng bất thường không có căn cứ lý thuyết"
       ],
