@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quy trình đề án — Nhóm 6</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ĐẦU TRANG -->
+    <header class="top-header">
+      <div class="header-main">
+        <div class="title-block">
+          <h1 id="project-title"></h1>
+          <p id="project-subtitle" class="subtitle"></p>
+        </div>
+
+        <div class="status-panel">
+          <div class="progress-row">
+            <span class="progress-label">Tiến độ thực hiện</span>
+            <strong id="progress-text">0/0 bước đã xong</strong>
+          </div>
+          <div class="progress-bar-track" aria-hidden="true">
+            <div id="progress-bar-fill" class="progress-bar-fill"></div>
+          </div>
+          <div class="legend" aria-label="Chú thích trạng thái">
+            <span class="legend-item"><span class="dot dot-xong"></span>Xong</span>
+            <span class="legend-item"><span class="dot dot-dang-lam"></span>Đang làm</span>
+            <span class="legend-item"><span class="dot dot-chua"></span>Chưa</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CÂU HỎI NGHIÊN CỨU -->
+      <section class="questions-section" aria-label="Câu hỏi nghiên cứu">
+        <div class="questions-header">
+          <span class="section-eyebrow">Câu hỏi nghiên cứu (bấm vào thẻ để lọc bước liên quan)</span>
+          <button id="clear-ch-btn" class="text-btn hidden" type="button">Bỏ chọn lọc</button>
+        </div>
+        <div id="questions-grid" class="questions-grid"></div>
+      </section>
+
+      <!-- THANH ĐIỀU KHIỂN -->
+      <div class="toolbar">
+        <div class="view-switcher" role="tablist" aria-label="Chế độ xem">
+          <button id="btn-view-flow" class="tab-btn active" type="button" role="tab" aria-selected="true">
+            Sơ đồ luồng
+          </button>
+          <button id="btn-view-sitemap" class="tab-btn" type="button" role="tab" aria-selected="false">
+            Sitemap
+          </button>
+        </div>
+
+        <div id="sitemap-controls" class="sitemap-controls hidden">
+          <button id="btn-expand-all" class="outline-btn" type="button">Mở tất cả</button>
+          <button id="btn-collapse-all" class="outline-btn" type="button">Đóng tất cả</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- KHU VỰC HIỂN THỊ CHÍNH -->
+    <main class="main-content">
+      <!-- CHẾ ĐỘ 1: SƠ ĐỒ LUỒNG -->
+      <section id="view-flow" class="view-panel active" aria-label="Sơ đồ luồng quy trình">
+        <div class="flow-scroll-wrapper" id="flow-scroll-wrapper">
+          <div class="flow-canvas" id="flow-canvas">
+            <svg id="flow-arrows" class="flow-arrows" aria-hidden="true"></svg>
+            <div id="flow-columns" class="flow-columns"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHẾ ĐỘ 2: SITEMAP -->
+      <section id="view-sitemap" class="view-panel" aria-label="Cây sitemap quy trình">
+        <div id="sitemap-tree" class="sitemap-tree"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- KHUNG CHI TIẾT BƯỚC (DRAWER) -->
+  <div id="detail-overlay" class="detail-overlay hidden" aria-hidden="true"></div>
+  <aside id="detail-drawer" class="detail-drawer hidden" aria-label="Chi tiết bước" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <div id="drawer-meta" class="drawer-meta"></div>
+        <h2 id="drawer-title" class="drawer-title"></h2>
+      </div>
+      <button id="drawer-close" class="icon-close-btn" type="button" aria-label="Đóng khung chi tiết">×</button>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
