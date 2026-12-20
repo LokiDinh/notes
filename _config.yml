@@ -9,6 +9,7 @@ baseurl: "/notes"
 repository: "LokiDinh/notes"
 timezone: Asia/Ho_Chi_Minh
 search: true
+search_full_content: true
 
 markdown: kramdown
 kramdown:

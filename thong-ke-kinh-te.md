@@ -14,6 +14,6 @@ Kiến thức đã chỉnh sửa, sắp theo chủ đề: hồi quy, dữ liệu
 
 ## Kiến thức học thuật tự tìm hiểu
 
-Những chủ đề mình tự tìm đọc ngoài chương trình học, ghi lại theo cách mình hiểu.
+Những chủ đề mình tự tìm đọc ngoài chương trình học, ghi lại theo cách mình hiểu. Mỗi bài đều gắn thẻ từ khóa: bấm vào thẻ ở cuối bài, hoặc gõ từ khóa vào ô tìm kiếm (biểu tượng kính lúp trên thanh menu) để tìm các bài liên quan.
 
-- Các nhóm mô hình trong thống kê và kinh tế _(sắp có)_
+- [Bản đồ các nhóm mô hình trong Kinh tế và Thống kê kinh tế]({{ '/thong-ke-kinh-te/kien-thuc/cac-nhom-mo-hinh/' | relative_url }}): từ OLS, dữ liệu bảng, chuỗi thời gian, suy luận nhân quả đến machine learning, SEM và deep learning, kèm giả định và kiểm định của từng nhóm
