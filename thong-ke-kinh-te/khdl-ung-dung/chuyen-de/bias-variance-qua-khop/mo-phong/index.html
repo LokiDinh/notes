@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mô phỏng Bias–Variance và Quá khớp</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8fafc;color:#0f172a;font:13px/1.38 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:8px 10px;display:flex;flex-direction:column;gap:7px}
+.bar,.kpi,.panel{background:#fff;border:1px solid #dbe3ee;border-radius:8px}
+.bar{padding:7px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.badge{background:#1d4ed8;color:#fff;padding:1px 6px;border-radius:5px;font-weight:700;min-width:24px;text-align:center;display:inline-block}
+input[type=range]{width:128px;accent-color:#1d4ed8;vertical-align:middle;cursor:pointer}
+button{border:1px solid #cbd5e1;background:#fff;color:#0f172a;font:600 12px inherit;padding:4px 9px;border-radius:6px;cursor:pointer}
+button:hover{border-color:#1d4ed8;background:#eff6ff;color:#1d4ed8}
+label{display:inline-flex;align-items:center;gap:5px;font-weight:600;cursor:pointer}
+.seed{font-size:12px;color:#475569;font-variant-numeric:tabular-nums}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.kpi{padding:5px 9px}
+.kpi span{display:block;font-size:11.5px;color:#475569;font-weight:600}
+.kpi b{font-size:15px;font-variant-numeric:tabular-nums}
+.c-tr{color:#1d4ed8}.c-va{color:#dc2626}.c-bi{color:#b45309}.c-vr{color:#7c3aed}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.panel{padding:8px 10px;display:flex;flex-direction:column;gap:5px}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.phead h2{margin:0;font-size:13px}.phead small{color:#475569;font-size:11.5px}
+canvas{width:100%;height:265px;display:block;cursor:default}
+#cv-curve{cursor:pointer}
+.leg{display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:#475569}
+.leg i{display:inline-block;width:12px;height:0;border-top:2px solid;vertical-align:middle;margin-right:3px}
+.leg .dash{border-top-style:dashed}
+.leg .dot{width:7px;height:7px;border:0;border-radius:50%;background:currentColor}
+.msg{padding:6px 10px;border-radius:7px;border:1px solid #cbd5e1;border-left:4px solid #1d4ed8;background:#eff6ff;font-size:12.5px}
+.msg.under{background:#fffbeb;border-color:#fde68a;border-left-color:#d97706;color:#78350f}
+.msg.good{background:#f0fdfa;border-color:#99f6e4;border-left-color:#0f766e;color:#134e4a}
+.msg.over{background:#fef2f2;border-color:#fecaca;border-left-color:#dc2626;color:#7f1d1d}
+.box{padding:7px 10px;border-radius:7px;background:#f0f9ff;border:1px solid #bae6fd;border-left:4px solid #0284c7;color:#0c4a6e;font-size:12px}
+@media(max-width:740px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <div class="row">
+      <label>Bậc d = <span id="deg-v" class="badge">3</span><input id="deg" type="range" min="1" max="15" value="3"></label>
+      <button id="btn-sample" type="button">Lấy mẫu train mới</button>
+      <label><input id="chk-ens" type="checkbox">Hiện 20 lần lấy mẫu</label>
+    </div>
+    <div class="row">
+      <span id="seed-txt" class="seed">Seed: 42</span>
+      <button id="btn-seed" type="button">Đổi seed</button>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><span>MSE train (n = 20)</span><b id="k-tr" class="c-tr">—</b></div>
+    <div class="kpi"><span>MSE validation (n = 200)</span><b id="k-va" class="c-va">—</b></div>
+    <div class="kpi"><span>Bias² (20 mẫu)</span><b id="k-bi" class="c-bi">—</b></div>
+    <div class="kpi"><span>Variance (20 mẫu)</span><b id="k-vr" class="c-vr">—</b></div>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <div class="phead"><h2>Đường khớp đa thức bậc <span id="ldeg">3</span></h2><small>f(x) = sin(2πx), σ = 0,3</small></div>
+      <canvas id="cv-fit"></canvas>
+      <div class="leg">
+        <span style="color:#0f766e"><i class="dash"></i>Đường thật</span>
+        <span style="color:#1d4ed8"><i></i>Đa thức bậc d</span>
+        <span style="color:#0f172a"><i class="dot"></i>Điểm train</span>
+        <span id="leg-ens" style="color:#7c3aed;display:none"><i></i>20 lần lấy mẫu</span>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="phead"><h2>MSE train &amp; validation (thang log)</h2><small id="best-txt">Bậc tốt nhất: —</small></div>
+      <canvas id="cv-curve"></canvas>
+      <div class="leg">
+        <span style="color:#1d4ed8"><i></i>MSE train</span>
+        <span style="color:#dc2626"><i></i>MSE validation</span>
+        <span style="color:#0f766e"><i class="dot"></i>Bậc tốt nhất</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="msg" class="msg"></div>
+
+  <div class="box">
+    <b>Điều cần thấy:</b> Sai số dự báo gồm <b>chệch (bias)</b> khi mô hình quá đơn giản và <b>phương sai (variance)</b> khi mô hình quá nhạy với tập mẫu (bật <i>Hiện 20 lần lấy mẫu</i> để thấy các đường dao động mạnh ở bậc cao). Khi tăng bậc, <b>lỗi train giảm dần</b> còn <b>lỗi validation tạo hình chữ U</b>. Nếu quá khớp, cần <b>thêm dữ liệu huấn luyện</b> hoặc <b>giảm độ phức tạp</b> (hạ bậc đa thức, tăng điều chuẩn).
+  </div>
+</div>
+
+<script>
+(() => {
+  const N_TR = 20, N_VA = 200, N_ENS = 20, SD = 0.3, MAX_D = 15, REG = 1e-8;
+  const st = { seed: 42, step: 0, deg: 3, ens: false, val: [], tr: [], sets: [], curves: [], bv: {} };
+  const $ = id => document.getElementById(id);
+  const fTrue = x => Math.sin(2 * Math.PI * x);
+
+  function mulberry32(a) {
+    return () => {
+      let t = a += 0x6D2B79F5;
+      t = Math.imul(t ^ t >>> 15, t | 1);
+      t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  const randn = rng => Math.sqrt(-2 * Math.log(Math.max(1e-12, rng()))) * Math.cos(2 * Math.PI * rng());
+  const gen = (n, rng) => Array.from({ length: n }, () => { const x = rng(); return { x, y: fTrue(x) + SD * randn(rng) }; });
+
+  function solve(A, b) {
+    const m = b.length, M = A.map((r, i) => [...r, b[i]]);
+    for (let c = 0; c < m; c++) {
+      let p = c, mx = Math.abs(M[c][c]);
+      for (let r = c + 1; r < m; r++) if (Math.abs(M[r][c]) > mx) { mx = Math.abs(M[r][c]); p = r; }
+      if (!Number.isFinite(mx) || mx < 1e-14) return null;
+      if (p !== c) [M[c], M[p]] = [M[p], M[c]];
+      const piv = M[c][c];
+      for (let r = c + 1; r < m; r++) {
+        const f = M[r][c] / piv;
+        for (let k = c + 1; k <= m; k++) M[r][k] -= f * M[c][k];
+      }
+    }
+    const w = Array(m).fill(0);
+    for (let r = m - 1; r >= 0; r--) {
+      let s = M[r][m];
+      for (let c = r + 1; c < m; c++) s -= M[r][c] * w[c];
+      const v = s / M[r][r];
+      if (!Number.isFinite(v)) return null;
+      w[r] = v;
+    }
+    return w;
+  }
+
+  function fitPoly(pts, d) {
+    const m = d + 1, XtX = Array.from({ length: m }, () => Array(m).fill(0)), Xty = Array(m).fill(0);
+    for (const pt of pts) {
+      const u = 2 * pt.x - 1, pw = [1];
+      for (let j = 1; j < m; j++) pw[j] = pw[j - 1] * u;
+      for (let r = 0; r < m; r++) {
+        Xty[r] += pw[r] * pt.y;
+        for (let c = r; c < m; c++) XtX[r][c] += pw[r] * pw[c];
+      }
+    }
+    for (let r = 0; r < m; r++) for (let c = 0; c < r; c++) XtX[r][c] = XtX[c][r];
+    for (const lam of [REG, 1e-6, 1e-4, 1e-2]) {
+      const w = solve(XtX.map((row, r) => row.map((v, c) => r === c ? v + lam : v)), Xty);
+      if (w) return w;
+    }
+    const fb = Array(m).fill(0);
+    fb[0] = pts.reduce((s, p) => s + p.y, 0) / Math.max(1, pts.length) || 0;
+    return fb;
+  }
+
+  function evalPoly(w, x) {
+    let u = 2 * x - 1, s = 0;
+    for (let j = w.length - 1; j >= 0; j--) s = s * u + w[j];
+    return Number.isFinite(s) ? Math.max(-1e5, Math.min(1e5, s)) : 0;
+  }
+
+  function mse(w, pts) {
+    let s = 0;
+    for (const p of pts) { const e = evalPoly(w, p.x) - p.y; s += e * e; }
+    const v = s / Math.max(1, pts.length);
+    return Number.isFinite(v) ? Math.max(1e-7, v) : 1e5;
+  }
+
+  function buildSeed() {
+    st.val = gen(N_VA, mulberry32(st.seed * 7919 + 13));
+    st.sets = Array.from({ length: N_ENS }, (_, k) => gen(N_TR, mulberry32(st.seed * 104729 + (k + 1) * 997)));
+    st.step = 0;
+    st.tr = st.sets[0];
+    st.bv = {};
+    calcCurves();
+  }
+
+  function calcCurves() {
+    st.curves = Array.from({ length: MAX_D }, (_, i) => {
+      const d = i + 1, w = fitPoly(st.tr, d);
+      return { d, w, tr: mse(w, st.tr), va: mse(w, st.val) };
+    });
+  }
+
+  function getBV(d) {
+    if (st.bv[d]) return st.bv[d];
+    const models = st.sets.map(ds => fitPoly(ds, d));
+    let b2 = 0, vr = 0;
+    for (const p of st.val) {
+      const preds = models.map(w => evalPoly(w, p.x));
+      const mean = preds.reduce((a, b) => a + b, 0) / N_ENS;
+      b2 += (mean - fTrue(p.x)) ** 2;
+      vr += preds.reduce((a, v) => a + (v - mean) ** 2, 0) / N_ENS;
+    }
+    return (st.bv[d] = { models, b2: b2 / N_VA, vr: vr / N_VA });
+  }
+
+  function fmt(v) {
+    if (!Number.isFinite(v)) return '—';
+    if (v >= 100) return v.toExponential(1).replace('.', ',');
+    if (v >= 10) return v.toFixed(2).replace('.', ',');
+    if (v >= 0.01) return v.toFixed(3).replace('.', ',');
+    return v.toExponential(1).replace('.', ',');
+  }
+
+  function setupCanvas(cv) {
+    const dpr = window.devicePixelRatio || 1, W = cv.clientWidth || 420, H = cv.clientHeight || 265;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    const ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    return { ctx, W, H };
+  }
+
+  // Hàm vẽ khung trục dùng chung cho cả hai biểu đồ
+  function drawAxes(ctx, W, H, pad, cfg) {
+    const pW = W - pad.l - pad.r, pH = H - pad.t - pad.b;
+    const sx = x => pad.l + (x - cfg.xMin) / (cfg.xMax - cfg.xMin) * pW;
+    const sy = y => pad.t + pH - (y - cfg.yMin) / (cfg.yMax - cfg.yMin) * pH;
+
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(pad.l, pad.t, pW, pH);
+    ctx.font = '10.5px system-ui,sans-serif';
+
+    for (const t of cfg.yTicks) {
+      const py = sy(t.v);
+      ctx.strokeStyle = t.v === 0 && !cfg.isLog ? '#cbd5e1' : '#f1f5f9';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(pad.l + pW, py); ctx.stroke();
+      ctx.fillStyle = '#475569'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      ctx.fillText(t.lbl, pad.l - 6, py);
+    }
+    for (const t of cfg.xTicks) {
+      const px = sx(t.v);
+      ctx.strokeStyle = '#f1f5f9';
+      ctx.beginPath(); ctx.moveTo(px, pad.t); ctx.lineTo(px, pad.t + pH); ctx.stroke();
+      ctx.fillStyle = '#475569'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      ctx.fillText(t.lbl, px, pad.t + pH + 5);
+    }
+    ctx.strokeStyle = '#cbd5e1'; ctx.strokeRect(pad.l, pad.t, pW, pH);
+    ctx.fillStyle = '#334155'; ctx.font = '600 11px system-ui,sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+    ctx.fillText(cfg.xTitle, pad.l + pW / 2, H - 2);
+    ctx.save(); ctx.translate(12, pad.t + pH / 2); ctx.rotate(-Math.PI / 2);
+    ctx.textBaseline = 'top'; ctx.fillText(cfg.yTitle, 0, 0); ctx.restore();
+    return { sx, sy, pW, pH };
+  }
+
+  function renderFit(cur, bv) {
+    const { ctx, W, H } = setupCanvas($('cv-fit'));
+    const pad = { t: 10, r: 12, b: 32, l: 38 };
+    const { sx, sy, pW, pH } = drawAxes(ctx, W, H, pad, {
+      xMin: 0, xMax: 1, yMin: -2, yMax: 2, xTitle: 'x ∈ [0, 1]', yTitle: 'y',
+      xTicks: [0, .25, .5, .75, 1].map(v => ({ v, lbl: String(v).replace('.', ',') })),
+      yTicks: [-2, -1, 0, 1, 2].map(v => ({ v, lbl: String(v) }))
+    });
+
+    ctx.save();
+    ctx.beginPath(); ctx.rect(pad.l, pad.t, pW, pH); ctx.clip();
+    const trace = (fn, col, lw, dash = []) => {
+      ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.setLineDash(dash);
+      ctx.beginPath();
+      for (let i = 0; i <= 120; i++) {
+        const x = i / 120, y = Math.max(-5, Math.min(5, fn(x)));
+        i ? ctx.lineTo(sx(x), sy(y)) : ctx.moveTo(sx(x), sy(y));
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+    };
+
+    if (st.ens) bv.models.forEach(w => trace(x => evalPoly(w, x), 'rgba(124,58,237,0.22)', 1.2));
+    trace(fTrue, '#0f766e', 2, [5, 4]);
+    trace(x => evalPoly(cur.w, x), '#1d4ed8', 2.4);
+
+    for (const p of st.tr) {
+      ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(sx(p.x), sy(p.y), 3.6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  let curveGeo = null;
+  function renderCurve(best) {
+    const { ctx, W, H } = setupCanvas($('cv-curve'));
+    const pad = { t: 10, r: 12, b: 32, l: 44 };
+    const logs = st.curves.flatMap(c => [Math.log10(c.tr), Math.log10(c.va)]);
+    const yMin = Math.max(-4, Math.floor(Math.min(...logs) - 0.15));
+    const yMax = Math.min(4, Math.ceil(Math.max(...logs) + 0.15));
+    const yTicks = [];
+    for (let e = yMin; e <= yMax; e++) yTicks.push({ v: e, lbl: e === 0 ? '1' : e === -1 ? '0,1' : e === -2 ? '0,01' : `10^${e}` });
+
+    const { sx, sy, pW, pH } = drawAxes(ctx, W, H, pad, {
+      xMin: 1, xMax: MAX_D, yMin, yMax, isLog: true, xTitle: 'Bậc đa thức d', yTitle: 'MSE (log)',
+      xTicks: [1, 3, 5, 7, 9, 11, 13, 15].map(v => ({ v, lbl: String(v) })),
+      yTicks
+    });
+    curveGeo = { pad, pW };
+
+    const cl = v => Math.max(yMin, Math.min(yMax, Math.log10(v)));
+    // Đường đánh dấu bậc đang chọn
+    const xSel = sx(st.deg);
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.2; ctx.setLineDash([4, 3]);
+    ctx.beginPath(); ctx.moveTo(xSel, pad.t); ctx.lineTo(xSel, pad.t + pH); ctx.stroke();
+    ctx.setLineDash([]);
+
+    const drawSeries = (key, col) => {
+      ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath();
+      st.curves.forEach((c, i) => { const x = sx(c.d), y = sy(cl(c[key])); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+      ctx.stroke();
+      st.curves.forEach(c => {
+        const sel = c.d === st.deg;
+        ctx.fillStyle = col; ctx.strokeStyle = '#fff'; ctx.lineWidth = sel ? 2 : 1;
+        ctx.beginPath(); ctx.arc(sx(c.d), sy(cl(c[key])), sel ? 5 : 2.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      });
+    };
+    drawSeries('tr', '#1d4ed8');
+    drawSeries('va', '#dc2626');
+
+    // Đánh dấu bậc tốt nhất trên đường validation
+    const bx = sx(best.d), by = sy(cl(best.va));
+    ctx.strokeStyle = '#0f766e'; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.arc(bx, by, 7, 0, Math.PI * 2); ctx.stroke();
+  }
+
+  function render() {
+    const cur = st.curves[st.deg - 1];
+    const best = st.curves.reduce((a, b) => (b.va < a.va ? b : a));
+    const bv = getBV(st.deg);
+
+    $('deg-v').textContent = $('ldeg').textContent = st.deg;
+    $('deg').value = st.deg;
+    $('seed-txt').textContent = `Seed: ${st.seed}`;
+    $('best-txt').textContent = `Bậc tốt nhất: d = ${best.d} (MSE = ${fmt(best.va)})`;
+    $('leg-ens').style.display = st.ens ? 'inline' : 'none';
+    $('k-tr').textContent = fmt(cur.tr);
+    $('k-va').textContent = fmt(cur.va);
+    $('k-bi').textContent = fmt(bv.b2);
+    $('k-vr').textContent = fmt(bv.vr);
+
+    const m = $('msg');
+    if (st.deg <= 2) {
+      m.className = 'msg under';
+      m.textContent = `Thiếu khớp (bậc ${st.deg} ≤ 2): mô hình quá đơn giản nên chệch (bias²) cao; cả MSE train và validation đều lớn.`;
+    } else if (st.deg >= 9) {
+      m.className = 'msg over';
+      m.textContent = `Quá khớp (bậc ${st.deg} ≥ 9): đường đa thức bám sát nhiễu làm MSE train rất nhỏ nhưng phương sai và MSE validation vọt mạnh.`;
+    } else if (Math.abs(st.deg - best.d) <= 1) {
+      m.className = 'msg good';
+      m.textContent = `Cân bằng (gần bậc tốt nhất d = ${best.d}): chệch và phương sai hài hòa, đường khớp bám sát sin(2πx) và MSE validation ở vùng đáy chữ U.`;
+    } else {
+      m.className = 'msg';
+      m.textContent = `Vùng chuyển tiếp (bậc ${st.deg}, bậc tốt nhất hiện tại là ${best.d}): độ phức tạp đang tăng, phương sai bắt đầu lớn dần khi rời xa đáy chữ U.`;
+    }
+
+    renderFit(cur, bv);
+    renderCurve(best);
+  }
+
+  $('deg').addEventListener('input', e => { st.deg = +e.target.value; render(); });
+  $('chk-ens').addEventListener('change', e => { st.ens = e.target.checked; render(); });
+  $('btn-sample').addEventListener('click', () => {
+    st.step++;
+    st.tr = gen(N_TR, mulberry32(st.seed * 31337 + st.step * 6151 + 97));
+    calcCurves(); render();
+  });
+  $('btn-seed').addEventListener('click', () => { st.seed = (st.seed + 17) % 997 + 1; buildSeed(); render(); });
+  $('cv-curve').addEventListener('click', e => {
+    if (!curveGeo) return;
+    const rect = e.target.getBoundingClientRect();
+    const ratio = (e.clientX - rect.left - curveGeo.pad.l) / curveGeo.pW;
+    const d = Math.round(1 + ratio * (MAX_D - 1));
+    if (d >= 1 && d <= MAX_D) { st.deg = d; render(); }
+  });
+  window.addEventListener('resize', render);
+
+  buildSeed();
+  render();
+})();
+</script>
+</body>
+</html>
