@@ -4,7 +4,7 @@
 > Khi cấu trúc, quy ước hay quy trình thay đổi, Claude cập nhật file này qua kết nối GitHub (repo `LokiDinh/notes`, nhánh `main`, đường dẫn `_claude/HUONG-DAN-CLAUDE.md`) và ghi ngày vào mục "Nhật ký thay đổi" cuối file.
 > Thư mục `_claude/` bắt đầu bằng dấu gạch dưới nên Jekyll bỏ qua, file không xuất hiện trên website.
 
-Cập nhật lần cuối: 21/12/2026 (tổng quát hóa cho nhiều môn)
+Cập nhật lần cuối: 21/12/2026 (mô phỏng làm ở cuộc trò chuyện riêng)
 
 ---
 
@@ -70,6 +70,10 @@ Cập nhật lần cuối: 21/12/2026 (tổng quát hóa cho nhiều môn)
 - Gõ prompt **trên một dòng** (Enter là gửi).
 - Prompt quá dài hoặc quá nhiều chữ in hoa có thể bị từ chối ("không được thiết kế để trợ giúp"): gửi lại bản ngắn gọn hơn.
 - Kẹt ở "Đang kết nối với Gemini Notebook" quá lâu: tải lại trang và gửi lại.
+- Câu trả lời dài (mô phỏng, nhiều SVG) có thể "suy nghĩ" 3–8 phút và giao diện ngừng cập nhật giữa chừng dù vẫn đang chạy: chờ khoảng 1 phút rồi tải lại trang để xem bản đã lưu; đừng tải lại liên tục. Nếu bản lưu dừng hẳn mà không có `</html>` hay `</svg>`, bấm "Ngừng tạo câu trả lời" rồi yêu cầu viết lại gọn hơn (HTML dưới 12.000 ký tự, mỗi SVG dưới 5.000 ký tự) hoặc chỉ phần bị thiếu.
+- Cấp độ tư duy có thể tự trở về "Thấp" sau khi tải lại trang: kiểm tra nhãn nút chọn chế độ là "Neon Trung bình" trước khi gửi.
+- Dùng trình duyệt Chrome của người dùng (Claude in Chrome), không dùng trình duyệt tích hợp của app Claude: trình duyệt tích hợp chưa đăng nhập Google và Google yêu cầu xác minh video selfie.
+- Lưu kết quả đã lấy vào `localStorage` của tab Gemini (ví dụ `__cd3_bai`, `__cd3_sim`) để không mất khi tải lại trang.
 - Lấy code: `model-response` cuối → `code-block code` → `textContent`. Câu trả lời dài vẫn có thể đang chạy dù trông như xong: kiểm tra độ dài hai lần cách nhau 10 giây, và với HTML phải kết thúc bằng `</html>`.
 - SVG: Gemini hiển thị thành hình xem trước (iframe), không có khối code. Lấy mã bằng cách ghi đè `navigator.clipboard.writeText` để bắt nội dung, rồi gọi `.click()` các nút "Sao chép tệp SVG".
 - Trang Gemini bật Trusted Types: `DOMParser`, `innerHTML` bị chặn. Phân tích hoặc kiểm tra SVG/HTML ở tab GitHub hoặc trên trang thật.
@@ -158,7 +162,7 @@ _Đang chuẩn bị._
 | Thẻ nhận diện `<THE>` | `chuyên đề KHDL` |
 | Kiểu trang tương tác | mô phỏng thuật toán (mục 5.4, kiểu A) |
 | Code mẫu | Python, scikit-learn (`~~~python`) |
-| Tiến độ | chuyên đề 1–2 xong (1 đã có lược đồ và 5 hình; 2 chưa có hình) |
+| Tiến độ | chuyên đề 1–3 xong (1 có lược đồ và 5 hình; 2 chưa có hình; 3 có 3 hình) |
 
 Thêm môn mới: thêm một cột vào bảng này (mục 5.2).
 
@@ -179,10 +183,10 @@ Người dùng sẽ mở một cuộc trò chuyện mới trong project và cho 
 ### 5.3. Làm một chuyên đề
 
 1. Đọc `_data/<MA>-chuyen-de.yml`, lấy chủ đề `chua` có `stt` nhỏ nhất (hoặc chủ đề người dùng chỉ định).
-2. Mở sổ Gemini của môn (Neon, Trung bình), **cuộc trò chuyện mới** cho mỗi chủ đề.
+2. Mở sổ Gemini của môn (Neon, Trung bình), **cuộc trò chuyện mới** cho mỗi chủ đề (dùng cho Prompt 1 và Prompt 3).
 3. **Prompt 1, bài viết** (một dòng): nêu "bài chuyên đề số N cho sổ tay học tập môn <Tên môn>: <tên chủ đề>", buổi liên quan, tài liệu cần bỏ qua, giọng văn học thuật dễ hiểu và giải thích "vì sao" trước "làm thế nào", bố cục `##` (mở đầu; các mục nội dung riêng của chủ đề, trong đó có một mục quy trình hoặc các bước nếu chủ đề có; `## Đoạn code mẫu` nếu môn có code, hoặc `## Ví dụ tính toán` nếu không; `## Mô phỏng` chỉ có dòng `[MO_PHONG]`; `## Câu hỏi tự kiểm tra` 3 câu; `## Tóm lại`). Kèm các yêu cầu định dạng ở mục 4: một khối ```markdown duy nhất, không front matter, không tiêu đề cấp 1, code dùng `~~~<ngôn ngữ>`, công thức `$...$` với `\vert`, notice, ô câu hỏi nhiều dòng, không `[cite]`, độ dài 1.500–2.200 từ.
 4. Kiểm tra bằng script: các mục `##` đủ; đúng 1 dòng `[MO_PHONG]`; số `<details markdown="1">` = số `</details>` = 3, mỗi thẻ nằm riêng dòng; 0 ```; 0 `[cite`; 0 `{{` / `{%`; không có `|` trong công thức; số `$` trên mỗi dòng là số chẵn. Đọc thử một đoạn để xem có bám tài liệu không.
-5. **Prompt 2, trang tương tác** (một dòng), theo kiểu của môn (mục 5.4). Yêu cầu chung: một file index.html tự chứa (JS thuần, SVG/canvas, không thư viện hay link ngoài), tiếng Việt, nền sáng, cao khoảng 620px, co giãn ngang; mô tả cụ thể người học thao tác gì, thấy gì thay đổi (lấy từ `mo_phong`); một dòng nhận xét tự đổi theo trạng thái; hộp "Điều cần thấy" (lấy từ `rut_ra`); trả về đúng một khối ```html.
+5. **Prompt 2, trang tương tác** (một dòng), theo kiểu của môn (mục 5.4). **Luôn gửi ở một cuộc trò chuyện mới khác trong cùng sổ Gemini của môn** (không gửi tiếp trong cuộc trò chuyện của bài viết: ngữ cảnh bài dài làm Gemini chạy rất lâu và cắt ngang câu trả lời); prompt tự đủ thông tin, nêu tên chủ đề. Có thể gửi ngay sau Prompt 1 và để chạy song song với Prompt 3. Yêu cầu chung: code gọn, tổng dưới 12.000 ký tự; một file index.html tự chứa (JS thuần, SVG/canvas, không thư viện hay link ngoài), tiếng Việt, nền sáng, cao khoảng 620px, co giãn ngang; mô tả cụ thể người học thao tác gì, thấy gì thay đổi (lấy từ `mo_phong`); một dòng nhận xét tự đổi theo trạng thái; hộp "Điều cần thấy" (lấy từ `rut_ra`); trả về đúng một khối ```html.
 6. **Prompt 3, hình minh họa SVG** (một dòng): các hình SVG tĩnh, mỗi hình một khối ```svg, theo yêu cầu ở mục 4. Luôn có: (a) lược đồ quy trình hoặc các bước nếu bài có quy trình; (b) một hình cho mỗi khái niệm trực quan (loại biểu đồ, cơ chế, đồ thị, công thức có hình học). Yêu cầu chữ không đè nhau, không tràn khung. Lấy mã bằng cách bắt clipboard (mục 3).
 7. Ghép bài trong tab Gemini: phần đầu (mục 4) + thân bài (đổi dấu phẩy thập phân, thay `[MO_PHONG]`, chèn hình dưới tiêu đề tương ứng) + `{% endraw %}`.
 8. Chuyển sang GitHub (mục 2.3): bài vào `_posts`, trang tương tác vào `<TRANG_MON>chuyen-de/<slug>/mo-phong/` (bỏ dấu `/` đầu khi làm đường dẫn upload), SVG vào `assets/img/<MA>/`. Trước khi đưa SVG lên, kiểm tra trong tab GitHub: phân tích không lỗi, không script hay link ngoài, chữ không tràn viewBox và không đè nhau (so getBoundingClientRect).
@@ -228,10 +232,12 @@ Người dùng sẽ mở một cuộc trò chuyện mới trong project và cho 
 | Chữ trong SVG tràn khung hoặc đè mũi tên | Kiểm tra bằng script và xem ảnh trước khi báo xong |
 | File > 64 KB không gửi được qua kết nối GitHub | Dùng trang upload trong trình duyệt |
 | `create_or_update_file` với tham chiếu sha256 báo lỗi khi file < 2.000 ký tự | Viết nội dung thẳng |
+| Mô phỏng bị Gemini cắt ngang ở khoảng 21.000 ký tự khi gửi tiếp trong cuộc trò chuyện của bài | Gửi Prompt 2 ở cuộc trò chuyện mới, yêu cầu code dưới 12.000 ký tự |
+| Bias² ước lượng từ 20 lần lấy mẫu bị thổi phồng ở bậc cao (trung bình 20 đường còn nhiễu) | Trừ `s²/R` khỏi bias² và chia phương sai cho `R − 1`; nói chung: đối chiếu mọi con số mô phỏng với lý thuyết ở cả hai đầu thang |
 
 ## 8. Việc đang chờ (người dùng quyết định)
 
-- KHDL: chuyên đề 3 trở đi (danh sách ở `_data/khdl-chuyen-de.yml`); có thể đặt lịch chạy hằng ngày 05:00 giờ Việt Nam cho từng môn (lời nhắn của lịch chỉ cần nêu tên môn, đọc file này và làm mục 5.3).
+- KHDL: chuyên đề 4 trở đi (danh sách ở `_data/khdl-chuyen-de.yml`); có thể đặt lịch chạy hằng ngày 05:00 giờ Việt Nam cho từng môn (lời nhắn của lịch chỉ cần nêu tên môn, đọc file này và làm mục 5.3).
 - KHDL: bổ sung lược đồ và hình minh họa cho chuyên đề 2 (chuẩn hóa).
 - Các môn khác: chưa bắt đầu; người dùng sẽ mở cuộc trò chuyện riêng cho từng môn trong project Creator_Web (mục 5.2).
 - Trang ôn thi KHDL (mẫu A), xem lại mục 5.2/5.3 bài tổng hợp, link NotebookLM cho ask-ai-config, phần placeholder của portfolio, quyết định về WordPress cũ, xóa file tạm trên Drive ("Ban do cac nhom mo hinh - nguon cho Gemini").
@@ -241,3 +247,4 @@ Người dùng sẽ mở một cuộc trò chuyện mới trong project và cho 
 
 - 21/12/2026: tạo file; đã có chuyên đề 1 (EDA, kèm 5 hình minh họa) và chuyên đề 2 (chuẩn hóa).
 - 21/12/2026: tổng quát hóa cho nhiều môn: bảng thông số môn (5.1), quy trình bắt đầu môn mới (5.2), quy trình chuyên đề dùng chung (5.3), 5 kiểu trang tương tác theo loại môn (5.4), đoạn Liquid liệt kê chuyên đề dùng chung (mục 4).
+- 21/12/2026: xong chuyên đề 3 KHDL (bias–variance, 3 hình). Theo yêu cầu người dùng: Prompt 2 (trang tương tác) luôn làm ở một cuộc trò chuyện mới riêng trong sổ Gemini của môn (5.3 bước 5); thêm lưu ý khi Gemini chạy lâu, dùng Chrome thay trình duyệt tích hợp (mục 3); thêm 2 lỗi vào mục 7.
