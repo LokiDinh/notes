@@ -20,6 +20,7 @@ tags:
   - seaborn
 chuyen_de_stt: 1
 ban_nhap: true
+mathjax: true
 toc: true
 toc_label: "Trong bài"
 toc_sticky: true
@@ -79,7 +80,7 @@ Khi mở rộng sang hai biến, công cụ phổ biến nhất là hệ số t�
 * **Tương quan không suy ra nhân quả:** Doanh số bán kem và số vụ cá mập tấn công tăng cùng lúc không phải vì ăn kem thu hút cá mập, mà vì cả hai cùng chịu tác động của mùa hè. Tương tự, trong bài giảng Buổi 1, điểm tín dụng và lãi suất vay có tương quan rất chặt, nhưng về nghiệp vụ thì điểm tín dụng quyết định lãi suất chứ không thể dùng lãi suất để dự báo ngược lại điểm tín dụng.
 * **Bỏ sót quan hệ phi tuyến và nhạy với ngoại lai:** Một đường cong hình parabol hoàn hảo vẫn có thể cho $r \approx 0$, trong khi chỉ một điểm nằm tách biệt hẳn ra xa cũng đủ kéo lệch toàn bộ hệ số tương quan.
 
-Minh chứng kinh điển nhất cho giới hạn của thống kê mô tả là **bộ tứ Anscombe** (Anscombe's quartet). Đây là bốn tập dữ liệu hoàn toàn khác nhau, nhưng khi tính toán lại cho ra các con số thống kê gần như giống hệt nhau: trung bình $x = 9$, trung bình $y \approx 7,5$, phương sai $x = 11$ và hệ số tương quan $r \approx 0,816$. Chỉ khi vẽ lên mặt phẳng tọa độ, sự thật mới lộ diện:
+Minh chứng kinh điển nhất cho giới hạn của thống kê mô tả là **bộ tứ Anscombe** (Anscombe's quartet). Đây là bốn tập dữ liệu hoàn toàn khác nhau, nhưng khi tính toán lại cho ra các con số thống kê gần như giống hệt nhau: trung bình $x = 9$, trung bình $y \approx 7{,}5$, phương sai $x = 11$ và hệ số tương quan $r \approx 0{,}816$. Chỉ khi vẽ lên mặt phẳng tọa độ, sự thật mới lộ diện:
 
 * **Bộ I:** Quan hệ tuyến tính có nhiễu thông thường.
 * **Bộ II:** Quan hệ phi tuyến dạng đường cong rõ rệt.
@@ -110,7 +111,7 @@ Mắt người rất nhạy trong việc nhận diện mẫu hình và điểm b
 
 ### 4. Bản đồ nhiệt tương quan (Correlation Heatmap)
 
-* **Nhìn gì:** Dùng màu sắc để quét nhanh toàn bộ ma trận hệ số tương quan Pearson giữa các cặp biến số. Những ô có màu đậm ($\vert{}r\vert{}$ gần 1) báo hiệu thông tin trùng lặp. Trên dữ liệu Iris, chiều dài và chiều rộng cánh hoa có $r = 0,96$, nghĩa là hai cột này mang gần như cùng một thông tin. Phát hiện này trực tiếp gợi ý cho bước giảm số chiều bằng PCA (Buổi 8) hoặc lựa chọn biến để tránh đa cộng tuyến (Buổi 4 và Buổi 9).
+* **Nhìn gì:** Dùng màu sắc để quét nhanh toàn bộ ma trận hệ số tương quan Pearson giữa các cặp biến số. Những ô có màu đậm ($\vert{}r\vert{}$ gần 1) báo hiệu thông tin trùng lặp. Trên dữ liệu Iris, chiều dài và chiều rộng cánh hoa có $r = 0{,}96$, nghĩa là hai cột này mang gần như cùng một thông tin. Phát hiện này trực tiếp gợi ý cho bước giảm số chiều bằng PCA (Buổi 8) hoặc lựa chọn biến để tránh đa cộng tuyến (Buổi 4 và Buổi 9).
 * **Cảnh giác gì:** Vì dựa trên hệ số Pearson, heatmap chỉ bắt được quan hệ tuyến tính và hoàn toàn mù trước các quan hệ hình chữ U hay đường cong. Đừng vội loại bỏ một biến chỉ vì thấy ô tương quan của nó với biến mục tiêu có màu nhạt gần bằng 0.
 
 ## Dữ liệu thiếu, ngoại lai và liên hệ với rò rỉ dữ liệu
