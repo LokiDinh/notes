@@ -522,7 +522,7 @@
         return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
       }
 
-      // Sinh dữ liệu 60 khách hàng: Thu nhập lệch phải (5..200 tr/tháng), Tuổi (20..65), nhãn vỡ nợ
+      // Sinh dữ liệu 60 khách hàng: Thu nhập lệch phải (60..2.400 tr/năm, tức 5..200 tr/tháng), Tuổi (20..65), nhãn vỡ nợ
       function generateData(seed) {
         const rng = mulberry32(seed);
         const rows = [];
@@ -536,10 +536,11 @@
           const zInc = 0.30 * ageNorm + 0.954 * randn(rng);
           let income = Math.exp(3.15 + 0.72 * zInc);
           income = Math.max(5, Math.min(200, income));
-          income = Math.round(income * 10) / 10;
+          // Đơn vị: triệu đồng/NĂM, để biên độ thu nhập áp đảo tuổi như dữ liệu thực tế
+          income = Math.round(income * 12);
 
           // Nhãn vỡ nợ: xác suất cao hơn khi thu nhập thấp và tuổi trẻ
-          const logit = -1.05 - 0.65 * ((Math.log(income) - 3.15) / 0.72) - 0.45 * ageNorm + 0.55 * randn(rng);
+          const logit = -1.05 - 0.65 * ((Math.log(income / 12) - 3.15) / 0.72) - 0.45 * ageNorm + 0.55 * randn(rng);
           const pDef = 1 / (1 + Math.exp(-logit));
           const isDefault = rng() < pDef ? 1 : 0;
 
@@ -555,7 +556,7 @@
         let bestIdx = 0;
         let bestScore = Infinity;
         rows.forEach((r, idx) => {
-          const score = Math.abs(r.income - 32) / 25 + Math.abs(r.age - 42) / 15;
+          const score = Math.abs(r.income / 12 - 32) / 25 + Math.abs(r.age - 42) / 15;
           if (score < bestScore) {
             bestScore = score;
             bestIdx = idx;
@@ -883,7 +884,7 @@
 
         // Tên trục theo chế độ
         const xAxisName = state.mode === "raw"
-          ? "Thu nhập (triệu đồng/tháng)"
+          ? "Thu nhập (triệu đồng/năm)"
           : state.mode === "std"
             ? "Thu nhập (z-score)"
             : "Log(Thu nhập) sau z-score";
@@ -968,7 +969,7 @@
             style: state.tab === "knn" ? "cursor:pointer" : "cursor:default"
           });
 
-          const tipText = `KH #${p.id} | Thu nhập: ${fmt(p.income, 1)} tr | Tuổi: ${p.age} | ${p.isDefault ? "Vỡ nợ" : "Không vỡ nợ"}`;
+          const tipText = `KH #${p.id} | Thu nhập: ${fmt(p.income, 0)} tr | Tuổi: ${p.age} | ${p.isDefault ? "Vỡ nợ" : "Không vỡ nợ"}`;
           attachTooltip(c, tipText);
 
           if (state.tab === "knn") {
@@ -1190,7 +1191,7 @@
           let rowsHtml = nbs.map((n, i) => `
             <tr>
               <td>#${i + 1} (KH ${n.point.id})</td>
-              <td>${fmt(n.point.income, 1)} tr</td>
+              <td>${fmt(n.point.income, 0)} tr</td>
               <td>${n.point.age}</td>
               <td><span class="tag-def ${n.point.isDefault ? "tag-yes" : "tag-no"}">${n.point.isDefault ? "Vỡ nợ" : "Không"}</span></td>
             </tr>
@@ -1198,7 +1199,7 @@
 
           contentEl.innerHTML = `
             <div class="selected-pill">
-              <strong>Đang chọn KH #${sel.id}:</strong> Thu nhập <strong>${fmt(sel.income, 1)} tr</strong>, Tuổi <strong>${sel.age}</strong>
+              <strong>Đang chọn KH #${sel.id}:</strong> Thu nhập <strong>${fmt(sel.income, 0)} tr</strong>, Tuổi <strong>${sel.age}</strong>
             </div>
             <table class="mini-table">
               <thead>
@@ -1217,7 +1218,7 @@
           `;
 
           if (state.mode === "raw") {
-            insightEl.textContent = `Dữ liệu gốc: Biên độ thu nhập (tới 200) lớn gấp nhiều lần tuổi, nên 5 láng giềng gần như chỉ chọn theo thu nhập và có thể lệch tới ${maxAgeDiff} tuổi.`;
+            insightEl.textContent = `Dữ liệu gốc: Biên độ thu nhập (tới 2.400 triệu/năm) lớn gấp hàng chục lần tuổi, nên 5 láng giềng gần như chỉ chọn theo thu nhập và có thể lệch tới ${maxAgeDiff} tuổi.`;
           } else if (state.mode === "std") {
             insightEl.textContent = `StandardScaler: Hai biến cùng thang đo nên láng giềng đã gần cả thu nhập lẫn tuổi (lệch tối đa ${maxAgeDiff} tuổi), nhưng vài khách thu nhập rất cao vẫn kéo giãn phần đuôi.`;
           } else {
