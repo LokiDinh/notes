@@ -8,7 +8,6 @@ tags: [kiến thức tự tìm hiểu, mô hình kinh tế lượng, kiểm đ�
 toc: true
 toc_label: "Nội dung"
 toc_sticky: true
-classes: wide
 ---
 
 {% raw %}
