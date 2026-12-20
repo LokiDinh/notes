@@ -14,7 +14,7 @@
   buoi: "Buổi 3"
   mo_phong: "Chọn giữa vài bộ dữ liệu có sẵn có cùng trung bình, độ lệch chuẩn và hệ số tương quan nhưng hình dạng khác hẳn (kiểu bộ tứ Anscombe): tuyến tính, cong, có ngoại lai, có điểm đòn bẩy. Bảng số gần như đứng yên còn biểu đồ thay đổi"
   rut_ra: "Không tin bảng thống kê mô tả khi chưa vẽ biểu đồ"
-  trang_thai: chua
+  trang_thai: xong
 - stt: 2
   chang: 1
   slug: chuan-hoa-du-lieu
