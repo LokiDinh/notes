@@ -4,7 +4,7 @@
 > Khi cấu trúc, quy ước hay quy trình thay đổi, Claude cập nhật file này qua kết nối GitHub (repo `LokiDinh/notes`, nhánh `main`, đường dẫn `_claude/HUONG-DAN-CLAUDE.md`) và ghi ngày vào mục "Nhật ký thay đổi" cuối file.
 > Thư mục `_claude/` bắt đầu bằng dấu gạch dưới nên Jekyll bỏ qua, file không xuất hiện trên website.
 
-Cập nhật lần cuối: 21/12/2026
+Cập nhật lần cuối: 21/12/2026 (tổng quát hóa cho nhiều môn)
 
 ---
 
@@ -65,7 +65,7 @@ Cập nhật lần cuối: 21/12/2026
 
 ## 3. Làm việc với Gemini
 
-- Sổ KHDL: https://gemini.google.com/notebook/8d52da72-1f71-4df3-b375-4d9d718f5cd1 (23 nguồn). Chỉ dùng file bài giảng "Buoi 1"–"Buoi 11" và "bai_giang_..."; **bỏ qua tài liệu đồ án nhóm 06 / HomeCredit**.
+- Mỗi môn có một sổ Gemini riêng, ghi trong bảng 5.1 kèm tài liệu dùng và tài liệu cần bỏ qua (ví dụ KHDL bỏ qua đồ án nhóm 06 / HomeCredit).
 - Chế độ: **Neon**, cấp độ tư duy **Trung bình**.
 - Gõ prompt **trên một dòng** (Enter là gửi).
 - Prompt quá dài hoặc quá nhiều chữ in hoa có thể bị từ chối ("không được thiết kế để trợ giúp"): gửi lại bản ngắn gọn hơn.
@@ -77,32 +77,34 @@ Cập nhật lần cuối: 21/12/2026
 
 ## 4. Quy ước nội dung
 
-### Phần đầu bài chuyên đề KHDL
+Các ký hiệu `<MA>`, `<TRANG_MON>`, `<THE>`... lấy từ bảng thông số môn học ở mục 5.1.
+
+### Phần đầu bài chuyên đề (mọi môn)
 
 ```yaml
 ---
 title: "Chuyên đề <N> · <Tên chủ đề>"
 excerpt: "<1–2 câu tóm tắt>"
-permalink: /thong-ke-kinh-te/khdl-ung-dung/chuyen-de/<slug>/
+permalink: <TRANG_MON>chuyen-de/<slug>/        # bỏ /notes ở đầu
 tags:
-  - chuyên đề KHDL
-  - Khoa học dữ liệu ứng dụng
+  - <THE>                    # thẻ nhận diện của môn, ví dụ "chuyên đề KHDL"
+  - <Tên môn đầy đủ>
   - <12–15 thẻ từ khóa của chủ đề>
 chuyen_de_stt: <N>
 ban_nhap: true
-mathjax: true
+mathjax: true                # bỏ nếu bài không có công thức
 toc: true
 toc_label: "Trong bài"
 toc_sticky: true
 ---
 ```
 
-- Tên file: `_posts/<ngày>-khdl-<slug>.md`. Lấy ngày hiện tại theo **UTC**, nếu không bài có ngày trong tương lai sẽ không được Jekyll đăng.
-- Ngay dưới phần đầu: link `[‹ Khoa học dữ liệu ứng dụng](/notes/thong-ke-kinh-te/khdl-ung-dung/)`, rồi hộp nháp:
-  `**Bản nháp:** bài do AI soạn từ slide bài giảng ..., chưa được duyệt. Chuyên đề N/22, chặng X (...), liên quan Buổi ...` + dòng `{: .notice--warning}`.
+- Tên file: `_posts/<ngày>-<MA>-<slug>.md`. Lấy ngày hiện tại theo **UTC**, nếu không bài có ngày trong tương lai sẽ không được Jekyll đăng.
+- Ngay dưới phần đầu: link `[‹ <Tên môn>](/notes<TRANG_MON>)`, rồi hộp nháp:
+  `**Bản nháp:** bài do AI soạn từ tài liệu bài giảng môn <Tên môn>, chưa được duyệt. Chuyên đề N/<tổng>, chặng X (...), liên quan Buổi ...` + dòng `{: .notice--warning}`.
 - Toàn bộ thân bài nằm trong `{% raw %}` … `{% endraw %}`. Không lồng raw trong raw. Vì thân bài nằm trong raw, mọi đường dẫn viết tuyệt đối `/notes/...`, không dùng `relative_url`.
 - Chỗ `[MO_PHONG]` thay bằng: `{% endraw %}` + iframe + link toàn màn hình + `{% raw %}`:
-  `<iframe src="/notes/thong-ke-kinh-te/khdl-ung-dung/chuyen-de/<slug>/mo-phong/" title="..." loading="lazy" style="width:100%;height:<chiều cao>px;border:1px solid #d0d7de;border-radius:8px;"></iframe>` và `[Mở mô phỏng toàn màn hình ↗](...){: target="_blank"}`. Chiều cao iframe phải ≥ chiều cao nội dung mô phỏng (kiểm tra ở mục 6).
+  `<iframe src="/notes<TRANG_MON>chuyen-de/<slug>/mo-phong/" title="..." loading="lazy" style="width:100%;height:<chiều cao>px;border:1px solid #d0d7de;border-radius:8px;"></iframe>` và `[Mở mô phỏng toàn màn hình ↗](...){: target="_blank"}`. Chiều cao iframe phải ≥ chiều cao nội dung mô phỏng (kiểm tra ở mục 6).
 - Ô câu hỏi **luôn viết nhiều dòng** (viết một dòng sẽ làm Jekyll nuốt hết nội dung phía sau vào ô đầu tiên):
 
   ```html
@@ -117,29 +119,85 @@ toc_sticky: true
 - Hộp nhấn mạnh: đoạn văn, dòng kế tiếp `{: .notice--info}` (hoặc `--warning`, `--success`).
 - Code trong bài Gemini viết dùng rào `~~~python` (để không vỡ khối markdown bên ngoài).
 - Công thức: `$...$` (trong dòng), `$$...$$` (riêng dòng). Trong công thức dùng `\vert` thay `|`; số thập phân viết `0{,}96` (không thì hiện "0, 96"). Lúc ghép bài, tự động đổi `(\d),(\d)` thành `$1{,}$2` bên trong các đoạn `$...$`.
-- Hình minh họa: `assets/img/khdl/<slug>-<tên>.svg`, chèn bằng
-  `![mô tả](/notes/assets/img/khdl/<file>.svg)` + dòng chú thích `*Hình N. ...*` + `{: .text-center}`. SVG không đặt width/height cố định, có viewBox, chữ ≥ 13, không script, không link ngoài.
+- Hình minh họa: `assets/img/<MA>/<slug>-<tên>.svg`, chèn bằng
+  `![mô tả](/notes/assets/img/<MA>/<file>.svg)` + dòng chú thích `*Hình N. ...*` + `{: .text-center}`. SVG không đặt width/height cố định, có viewBox, chữ ≥ 13, không script, không link ngoài.
 
-### Danh sách chủ đề
+### Danh sách chủ đề của mỗi môn
 
-- `_data/khdl-chuyen-de.yml`: 22 chủ đề, 4 chặng; mỗi mục có `stt, chang, slug, ten, buoi, mo_phong, rut_ra, trang_thai` (`chua` | `xong` | `loi`).
-- Trang môn học tự liệt kê các bài có thẻ `chuyên đề KHDL`, sắp theo `chuyen_de_stt`, kèm nhãn "(bản nháp)" nếu `ban_nhap: true`.
+- File `_data/<MA>-chuyen-de.yml`, mỗi mục có `stt, chang, slug, ten, buoi, mo_phong, rut_ra, trang_thai` (`chua` | `xong` | `loi`). Đầu file ghi chú thích tên các chặng.
+- `mo_phong`: ý tưởng trang tương tác (người học thao tác gì, thấy gì thay đổi). `rut_ra`: điều người học cần hiểu ra (dùng cho hộp "Điều cần thấy").
 - Xong một chủ đề thì đổi `trang_thai` của nó thành `xong`.
 
-## 5. Quy trình làm một chuyên đề KHDL
+### Đoạn tự liệt kê chuyên đề trên trang môn học
 
-1. Đọc `_data/khdl-chuyen-de.yml`, lấy chủ đề `chua` có `stt` nhỏ nhất (hoặc chủ đề người dùng chỉ định).
-2. Mở sổ KHDL trên Gemini (chế độ Neon, Trung bình), **cuộc trò chuyện mới** cho mỗi chủ đề.
-3. **Prompt 1, bài viết** (một dòng): nêu "bài chuyên đề số N ... <tên>", buổi liên quan, không dùng tài liệu đồ án nhóm, giọng văn học thuật dễ hiểu và giải thích "vì sao" trước "làm thế nào", bố cục `##` (mở đầu; các mục nội dung riêng của chủ đề, trong đó có một mục quy trình hoặc các bước nếu chủ đề có; `## Đoạn code mẫu`; `## Mô phỏng` chỉ có dòng `[MO_PHONG]`; `## Câu hỏi tự kiểm tra` 3 câu; `## Tóm lại`). Kèm các yêu cầu định dạng ở mục 4: một khối ```markdown duy nhất, không front matter, không tiêu đề cấp 1, `~~~python`, công thức `$...$` với `\vert`, notice, ô câu hỏi nhiều dòng, không `[cite]`, độ dài 1.500–2.200 từ.
-4. Kiểm tra bằng script: các mục `##` đủ; đúng 1 dòng `[MO_PHONG]`; số `<details markdown="1">` = số `</details>` = 3, mỗi thẻ nằm riêng dòng; 0 ```; 0 `[cite`; 0 `{{` / `{%`; không có `|` trong công thức; số `$` trên mỗi dòng là số chẵn. Đọc thử một đoạn để xem có bám slide không.
-5. **Prompt 2, mô phỏng** (một dòng): một file index.html tự chứa (JS thuần, SVG/canvas, không thư viện hay link ngoài), tiếng Việt, nền sáng, cao khoảng 620px, co giãn ngang; dữ liệu tự sinh bằng RNG có seed cố định (mulberry32) và nút "Đổi seed"; mô tả cụ thể người học thao tác gì, thấy gì thay đổi (lấy từ `mo_phong` trong danh sách chủ đề); một dòng nhận xét tự đổi theo trạng thái; hộp "Điều cần thấy" (lấy từ `rut_ra`); trả về đúng một khối ```html.
-   - **Đơn vị và thang số liệu phải làm lộ rõ hiện tượng** (bài 2: thu nhập theo tháng làm hiệu ứng mờ, phải đổi sang triệu đồng/năm).
-   - Trường hợp suy biến phải xử lý (ví dụ phương sai 0 thì hiện "Không xác định").
-6. **Prompt 3, hình minh họa SVG** (một dòng): các hình SVG tĩnh, mỗi hình một khối ```svg, theo yêu cầu ở mục 4. Luôn có: (a) lược đồ quy trình hoặc các bước nếu bài có quy trình; (b) một hình cho mỗi khái niệm trực quan (loại biểu đồ, cơ chế thuật toán, công thức có hình học). Yêu cầu chữ không đè nhau, không tràn khung. Lấy mã bằng cách bắt clipboard (mục 3).
+Đặt trong mục `### Chuyên đề có mô phỏng` của trang môn, chỉ đổi `<THE>`:
+
+```liquid
+{% assign cd = site.posts | where_exp: "p", "p.tags contains '<THE>'" | sort: "chuyen_de_stt" %}
+{% if cd.size > 0 %}
+{% for p in cd %}
+- [{{ p.title }}]({{ p.url | relative_url }}){% if p.ban_nhap %} _(bản nháp)_{% endif %}
+{% endfor %}
+{% else %}
+_Đang chuẩn bị._
+{% endif %}
+```
+
+## 5. Quy trình làm chuyên đề cho một môn
+
+### 5.1. Bảng thông số các môn
+
+| Thông số | KHDL |
+| --- | --- |
+| Tên môn | Khoa học dữ liệu ứng dụng |
+| Mã `<MA>` (dùng trong tên file, thư mục hình, file danh sách) | `khdl` |
+| Sổ Gemini | https://gemini.google.com/notebook/8d52da72-1f71-4df3-b375-4d9d718f5cd1 |
+| Tài liệu dùng / bỏ qua | dùng "Buoi 1"–"Buoi 11", "bai_giang_..."; bỏ qua đồ án nhóm 06 / HomeCredit |
+| Trang môn `<TRANG_MON>` | `/thong-ke-kinh-te/khdl-ung-dung/` |
+| File danh sách chủ đề | `_data/khdl-chuyen-de.yml` (22 chủ đề, 4 chặng) |
+| Thẻ nhận diện `<THE>` | `chuyên đề KHDL` |
+| Kiểu trang tương tác | mô phỏng thuật toán (mục 5.4, kiểu A) |
+| Code mẫu | Python, scikit-learn (`~~~python`) |
+| Tiến độ | chuyên đề 1–2 xong (1 đã có lược đồ và 5 hình; 2 chưa có hình) |
+
+Thêm môn mới: thêm một cột vào bảng này (mục 5.2).
+
+### 5.2. Bắt đầu một môn mới
+
+Người dùng sẽ mở một cuộc trò chuyện mới trong project và cho biết: tên môn, link sổ Gemini, mục trên website (ví dụ Thống kê kinh tế). Claude làm theo thứ tự, **hỏi người dùng duyệt ở bước 3 trước khi tạo gì trên repo**:
+
+1. Đọc file này và trang chuyên mục liên quan.
+2. Brainstorm với Gemini trong sổ của môn (chế độ Neon, Trung bình): chủ đề nào tài liệu dạy kỹ (ghi buổi), nên gộp hoặc bỏ gì, còn thiếu gì; mỗi chủ đề một ý tưởng trang tương tác; thứ tự học chia chặng. Prompt ngắn gọn trên một dòng (prompt quá dài từng bị từ chối).
+3. Trình người dùng: danh sách chủ đề, chặng, kiểu trang tương tác (mục 5.4), mã `<MA>`, đường dẫn trang môn, thẻ nhận diện. Chờ duyệt.
+4. Sau khi được duyệt:
+   - tạo `_data/<MA>-chuyen-de.yml`;
+   - tạo hoặc cập nhật trang môn (thêm mục "Chuyên đề có mô phỏng" với đoạn Liquid ở mục 4);
+   - thêm môn vào `_data/navigation.yml` (cây `so-tay`) và trang chuyên mục nếu chưa có;
+   - thêm cột vào bảng 5.1 của file này, ghi nhật ký.
+5. Kiểm tra trên trang thật (mục 6): trang môn hiện "Đang chuẩn bị", menu trái có môn mới.
+
+### 5.3. Làm một chuyên đề
+
+1. Đọc `_data/<MA>-chuyen-de.yml`, lấy chủ đề `chua` có `stt` nhỏ nhất (hoặc chủ đề người dùng chỉ định).
+2. Mở sổ Gemini của môn (Neon, Trung bình), **cuộc trò chuyện mới** cho mỗi chủ đề.
+3. **Prompt 1, bài viết** (một dòng): nêu "bài chuyên đề số N cho sổ tay học tập môn <Tên môn>: <tên chủ đề>", buổi liên quan, tài liệu cần bỏ qua, giọng văn học thuật dễ hiểu và giải thích "vì sao" trước "làm thế nào", bố cục `##` (mở đầu; các mục nội dung riêng của chủ đề, trong đó có một mục quy trình hoặc các bước nếu chủ đề có; `## Đoạn code mẫu` nếu môn có code, hoặc `## Ví dụ tính toán` nếu không; `## Mô phỏng` chỉ có dòng `[MO_PHONG]`; `## Câu hỏi tự kiểm tra` 3 câu; `## Tóm lại`). Kèm các yêu cầu định dạng ở mục 4: một khối ```markdown duy nhất, không front matter, không tiêu đề cấp 1, code dùng `~~~<ngôn ngữ>`, công thức `$...$` với `\vert`, notice, ô câu hỏi nhiều dòng, không `[cite]`, độ dài 1.500–2.200 từ.
+4. Kiểm tra bằng script: các mục `##` đủ; đúng 1 dòng `[MO_PHONG]`; số `<details markdown="1">` = số `</details>` = 3, mỗi thẻ nằm riêng dòng; 0 ```; 0 `[cite`; 0 `{{` / `{%`; không có `|` trong công thức; số `$` trên mỗi dòng là số chẵn. Đọc thử một đoạn để xem có bám tài liệu không.
+5. **Prompt 2, trang tương tác** (một dòng), theo kiểu của môn (mục 5.4). Yêu cầu chung: một file index.html tự chứa (JS thuần, SVG/canvas, không thư viện hay link ngoài), tiếng Việt, nền sáng, cao khoảng 620px, co giãn ngang; mô tả cụ thể người học thao tác gì, thấy gì thay đổi (lấy từ `mo_phong`); một dòng nhận xét tự đổi theo trạng thái; hộp "Điều cần thấy" (lấy từ `rut_ra`); trả về đúng một khối ```html.
+6. **Prompt 3, hình minh họa SVG** (một dòng): các hình SVG tĩnh, mỗi hình một khối ```svg, theo yêu cầu ở mục 4. Luôn có: (a) lược đồ quy trình hoặc các bước nếu bài có quy trình; (b) một hình cho mỗi khái niệm trực quan (loại biểu đồ, cơ chế, đồ thị, công thức có hình học). Yêu cầu chữ không đè nhau, không tràn khung. Lấy mã bằng cách bắt clipboard (mục 3).
 7. Ghép bài trong tab Gemini: phần đầu (mục 4) + thân bài (đổi dấu phẩy thập phân, thay `[MO_PHONG]`, chèn hình dưới tiêu đề tương ứng) + `{% endraw %}`.
-8. Chuyển sang GitHub (mục 2.3): đưa bài vào `_posts`, mô phỏng vào `thong-ke-kinh-te/khdl-ung-dung/chuyen-de/<slug>/mo-phong/`, SVG vào `assets/img/khdl/`. Trước khi đưa SVG lên, kiểm tra trong tab GitHub: phân tích không lỗi, không script hay link ngoài, chữ không tràn viewBox và không đè nhau (so getBoundingClientRect).
+8. Chuyển sang GitHub (mục 2.3): bài vào `_posts`, trang tương tác vào `<TRANG_MON>chuyen-de/<slug>/mo-phong/` (bỏ dấu `/` đầu khi làm đường dẫn upload), SVG vào `assets/img/<MA>/`. Trước khi đưa SVG lên, kiểm tra trong tab GitHub: phân tích không lỗi, không script hay link ngoài, chữ không tràn viewBox và không đè nhau (so getBoundingClientRect).
 9. Đổi `trang_thai` của chủ đề thành `xong` (kết nối GitHub).
-10. Chờ build một lần ở cuối, chạy kiểm tra ở mục 6, sửa lỗi nếu có, đóng tab GitHub, báo cáo ngắn cho người dùng.
+10. Chờ build một lần ở cuối, chạy kiểm tra ở mục 6, sửa lỗi nếu có, đóng tab GitHub, báo cáo ngắn cho người dùng. Cập nhật dòng "Tiến độ" trong bảng 5.1.
+
+### 5.4. Kiểu trang tương tác theo loại môn
+
+| Kiểu | Hợp với | Yêu cầu riêng |
+| --- | --- | --- |
+| A. Mô phỏng thuật toán, dữ liệu | KHDL, máy học, thống kê ứng dụng | Dữ liệu tự sinh bằng RNG có seed cố định (mulberry32), nút "Đổi seed". **Đơn vị và thang số liệu phải làm lộ rõ hiện tượng** (bài chuẩn hóa: thu nhập theo tháng làm hiệu ứng mờ, phải đổi sang triệu đồng/năm). Xử lý trường hợp suy biến (phương sai 0 thì hiện "Không xác định"). Kiểm tra số liệu hiển thị với giá trị lý thuyết |
+| B. Mô phỏng mô hình, kiểm định | Kinh tế lượng, thống kê | Thanh kéo tham số thật (cỡ mẫu, hệ số, mức ý nghĩa, mức tương quan); hiện ước lượng, sai số chuẩn, khoảng tin cậy, p-value thay đổi theo; có chế độ lặp nhiều mẫu để thấy phân phối của ước lượng |
+| C. Đồ thị kinh tế có thanh kéo | Kinh tế học quản lý, vi mô, vĩ mô | Vẽ đường cung, cầu, chi phí, doanh thu; kéo tham số thấy điểm cân bằng hoặc điểm tối ưu dịch chuyển; hiện số liệu tại điểm đó; kiểm tra điều kiện tối ưu (MR = MC...) đúng về toán |
+| D. Mô phỏng truy vấn, giao dịch | Hệ quản trị CSDL | Bảng dữ liệu mẫu nhỏ; chọn hoặc gõ thao tác, thấy kết quả và các bước thực thi (khóa, nhật ký, chỉ mục); tham khảo mô phỏng có sẵn ở `thong-ke-kinh-te/heqtcsdl/mo-phong/` |
+| E. Quiz, luyện tập | Ngoại ngữ (tiếng Anh, tiếng Pháp) | Dùng mẫu A trong `/notes/prompt-on-thi/` và cấu trúc các trang quiz có sẵn; đáp án chỉ hiện sau khi chọn; câu hỏi lấy từ tài liệu môn, không chép nguyên văn giáo trình |
 
 ## 6. Kiểm tra sau khi đăng (bắt buộc)
 
@@ -153,7 +211,7 @@ toc_sticky: true
    - 1 iframe; ảnh trong bài đều `naturalWidth > 0`.
 3. Mô phỏng: mở trang mô phỏng → `read_console_messages` (chỉ lỗi) phải trống → bấm thử mọi nút hoặc chế độ bằng JS và đọc các con số, đối chiếu với giá trị lý thuyết → trong bài, chiều cao nội dung iframe ≤ chiều cao khung.
 4. Hình: chụp hoặc phóng to từng hình xem chữ có đè, có tràn không.
-5. Trang môn học `/notes/thong-ke-kinh-te/khdl-ung-dung/` liệt kê bài mới đúng thứ tự.
+5. Trang môn học (`/notes<TRANG_MON>`) liệt kê bài mới đúng thứ tự.
 6. Nhắc người dùng: nếu chưa thấy thay đổi thì làm mới bằng Cmd/Ctrl + Shift + R (ảnh có thể được lưu tạm khoảng 10 phút).
 
 ## 7. Lỗi đã gặp và cách tránh
@@ -173,11 +231,13 @@ toc_sticky: true
 
 ## 8. Việc đang chờ (người dùng quyết định)
 
-- Chuyên đề 3 trở đi (danh sách ở `_data/khdl-chuyen-de.yml`); có thể đặt lịch chạy hằng ngày 05:00 giờ Việt Nam (lời nhắn của lịch chỉ cần đọc file này và làm mục 5).
-- Bổ sung lược đồ và hình minh họa cho chuyên đề 2 (chuẩn hóa).
+- KHDL: chuyên đề 3 trở đi (danh sách ở `_data/khdl-chuyen-de.yml`); có thể đặt lịch chạy hằng ngày 05:00 giờ Việt Nam cho từng môn (lời nhắn của lịch chỉ cần nêu tên môn, đọc file này và làm mục 5.3).
+- KHDL: bổ sung lược đồ và hình minh họa cho chuyên đề 2 (chuẩn hóa).
+- Các môn khác: chưa bắt đầu; người dùng sẽ mở cuộc trò chuyện riêng cho từng môn trong project Creator_Web (mục 5.2).
 - Trang ôn thi KHDL (mẫu A), xem lại mục 5.2/5.3 bài tổng hợp, link NotebookLM cho ask-ai-config, phần placeholder của portfolio, quyết định về WordPress cũ, xóa file tạm trên Drive ("Ban do cac nhom mo hinh - nguon cho Gemini").
 - Người dùng đã cân nhắc và **chọn giữ canh trái** (không canh đều) cho đoạn văn.
 
 ## Nhật ký thay đổi
 
 - 21/12/2026: tạo file; đã có chuyên đề 1 (EDA, kèm 5 hình minh họa) và chuyên đề 2 (chuẩn hóa).
+- 21/12/2026: tổng quát hóa cho nhiều môn: bảng thông số môn (5.1), quy trình bắt đầu môn mới (5.2), quy trình chuyên đề dùng chung (5.3), 5 kiểu trang tương tác theo loại môn (5.4), đoạn Liquid liệt kê chuyên đề dùng chung (mục 4).
