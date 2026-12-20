@@ -1,0 +1,183 @@
+# Hướng dẫn cho Claude: website sổ tay học tập của Đức Anh
+
+> Nguồn chuẩn duy nhất về website. Đọc file này TRƯỚC khi làm bất kỳ việc gì với website.
+> Khi cấu trúc, quy ước hay quy trình thay đổi, Claude cập nhật file này qua kết nối GitHub (repo `LokiDinh/notes`, nhánh `main`, đường dẫn `_claude/HUONG-DAN-CLAUDE.md`) và ghi ngày vào mục "Nhật ký thay đổi" cuối file.
+> Thư mục `_claude/` bắt đầu bằng dấu gạch dưới nên Jekyll bỏ qua, file không xuất hiện trên website.
+
+Cập nhật lần cuối: 21/12/2026
+
+---
+
+## 0. Quy tắc làm việc (bắt buộc)
+
+- Chủ trang: **Đinh Phan Đức Anh** (không viết "Phan Đình Đức Anh"). Trả lời bằng tiếng Việt.
+- **Hỏi trước khi làm** mọi thay đổi trên website, trừ khi người dùng đã yêu cầu rõ việc đó trong tin nhắn.
+- **Sau mỗi lần đẩy lên, chờ GitHub Pages build xong rồi kiểm tra trên trang thật** (mục 6). Không báo "xong" khi chưa kiểm tra.
+- Phân vai để tiết kiệm token: **Gemini soạn nội dung và code**, Claude điều phối, chuyển file, kiểm tra và sửa lỗi nhỏ.
+- Sửa thẳng file có sẵn, không tạo bản sao (`-v2`, `-copy`).
+- Không đăng nguyên văn nội dung có bản quyền (giáo trình, slide) lên trang công khai; chỉ tổng hợp, diễn giải.
+- Tiết kiệm token: chờ một lượt dài rồi kiểm tra một lần thay vì chụp màn hình liên tục; kiểm tra bằng script trước, chỉ chụp ảnh khi cần nhìn (hình minh họa, bố cục); không đọc lại toàn bộ nội dung Gemini viết, chỉ đọc thử một đoạn.
+
+## 1. Bản đồ website
+
+| Phần | Repo / nhánh | Địa chỉ |
+| --- | --- | --- |
+| Portfolio | `LokiDinh/LokiDinh.github.io` / `master` (academicpages) | https://lokidinh.github.io |
+| Sổ tay (notes) | `LokiDinh/notes` / `main` (Minimal Mistakes remote theme 4.26.2, `baseurl: /notes`) | https://lokidinh.github.io/notes |
+| Ôn thi lý thuyết hạng B | `LokiDinh/on-thi-hang-b` | https://lokidinh.github.io/on-thi-hang-b |
+| WordPress cũ (vẫn còn chạy) | dpducanh, dpducanhnotes trên WordPress.com | chưa quyết định đóng |
+
+### File quan trọng trong repo notes
+
+- `_config.yml`: `search_full_content: true`, `enable_copy_code_button: true`; mặc định bài và trang dùng `sidebar: nav: "so-tay"`.
+- `_data/navigation.yml`: menu `main` (thanh trên) và cây `so-tay` (cột trái).
+- `assets/css/main.scss`: `$max-width: 1600px`, style cột phải `.side-extra` (ẩn dưới 1024px).
+- `assets/js/side-extra.js`: cột phải "Thẻ từ khóa" và "Bài liên quan" trên màn hình rộng.
+- `assets/js/ask-ai.js` + `assets/ask-ai-config.json`: nút "Sao chép & hỏi AI của bạn" (chọn Gemini / ChatGPT / Claude); nút "Hỏi notebook của tôi" chỉ hiện ở chế độ chủ trang (`#chu-trang`). Link notebook trong config còn trống.
+- `_includes/footer/custom.html`: nạp ask-ai.js, side-extra.js; nạp MathJax 3 khi bài có `mathjax: true` (nhận `$...$`, `$$...$$`, `\(...\)`; bỏ qua `pre`/`code`).
+- `prompt-on-thi.md` → `/notes/prompt-on-thi/`: thư viện prompt Gemini (mẫu A quiz, B mô phỏng project, C quy trình project, D bài kiến thức).
+
+### Các trang chính
+
+- `/notes/thong-ke-kinh-te/`: trang chuyên mục; có "Môn học" và "Kiến thức học thuật tự tìm hiểu".
+  - `/notes/thong-ke-kinh-te/heqtcsdl/`: môn Hệ quản trị CSDL; mô phỏng đồ án ở `mo-phong/` (index.html, style.css, data.js, engine.js, app.js).
+  - `/notes/thong-ke-kinh-te/khdl-ung-dung/`: môn Khoa học dữ liệu ứng dụng (file `thong-ke-kinh-te/khdl-ung-dung/index.md`).
+    - `quy-trinh/`: sơ đồ quy trình project (data.js).
+    - `kien-thuc/`: bài tổng hợp kiến thức (`_posts/2026-12-20-khdl-ung-dung-tong-hop.md`).
+    - `chuyen-de/<slug>/`: các bài chuyên đề; mô phỏng ở `chuyen-de/<slug>/mo-phong/index.html`.
+  - `/notes/thong-ke-kinh-te/kien-thuc/cac-nhom-mo-hinh/`: bài bản đồ các nhóm mô hình (hình `assets/img/cay-chon-mo-hinh.svg`).
+- Quiz: `tieng-anh/on-thi/*`, `tieng-phap/on-thi/phap-van-can-ban-3`.
+
+## 2. Cách ghi file lên GitHub
+
+1. **Kết nối GitHub của Claude** (`create_or_update_file`):
+   - Sửa file có sẵn phải truyền `sha` blob hiện tại (lấy bằng `get_file_contents`; với file lớn dùng `_save_result_to_file` rồi đọc dòng `SHA:` ở cuối).
+   - Nội dung ≥ 2.000 ký tự: viết ra file trong thư mục làm việc rồi truyền `sha256:<hex>:<đường dẫn tuyệt đối>`. Dưới 2.000 ký tự thì viết thẳng.
+   - Giới hạn **64 KB mỗi lần gọi**. File lớn hơn thì dùng cách 2.
+2. **Trang upload của GitHub trong trình duyệt**: mở `https://github.com/LokiDinh/notes/upload/main/<thư mục>` (thư mục chưa có cũng được). Dùng JS tạo `File` → `DataTransfer` → gán vào `input[type=file]` → phát sự kiện `change` → chờ khoảng 6 giây → điền commit summary → bấm "Commit changes". Có thể đưa nhiều file vào cùng một thư mục trong một commit.
+3. **Chuyển từ Gemini sang GitHub mà không đi qua ngữ cảnh của Claude**:
+   1. Trong tab Gemini, gom nội dung vào biến `window.__...`.
+   2. Thêm một nút tạm, `onclick` gọi `window.__gh = window.open(<trang upload>, 'ghup')`, rồi bấm nút thật (bằng ref).
+   3. Trong tab GitHub, thêm listener `message` chỉ nhận origin `https://gemini.google.com` và lưu vào `sessionStorage` (còn nguyên khi chuyển trang upload khác trong cùng tab).
+   4. Trong tab Gemini, gọi `window.__gh.postMessage({...}, 'https://github.com')`, rồi xóa nút tạm.
+   5. Đóng tab GitHub sau khi xong.
+4. Tải file thô để sửa trong máy làm việc: `curl https://raw.githubusercontent.com/LokiDinh/notes/main/<đường dẫn>` (được phép trong sandbox).
+
+## 3. Làm việc với Gemini
+
+- Sổ KHDL: https://gemini.google.com/notebook/8d52da72-1f71-4df3-b375-4d9d718f5cd1 (23 nguồn). Chỉ dùng file bài giảng "Buoi 1"–"Buoi 11" và "bai_giang_..."; **bỏ qua tài liệu đồ án nhóm 06 / HomeCredit**.
+- Chế độ: **Neon**, cấp độ tư duy **Trung bình**.
+- Gõ prompt **trên một dòng** (Enter là gửi).
+- Prompt quá dài hoặc quá nhiều chữ in hoa có thể bị từ chối ("không được thiết kế để trợ giúp"): gửi lại bản ngắn gọn hơn.
+- Kẹt ở "Đang kết nối với Gemini Notebook" quá lâu: tải lại trang và gửi lại.
+- Lấy code: `model-response` cuối → `code-block code` → `textContent`. Câu trả lời dài vẫn có thể đang chạy dù trông như xong: kiểm tra độ dài hai lần cách nhau 10 giây, và với HTML phải kết thúc bằng `</html>`.
+- SVG: Gemini hiển thị thành hình xem trước (iframe), không có khối code. Lấy mã bằng cách ghi đè `navigator.clipboard.writeText` để bắt nội dung, rồi gọi `.click()` các nút "Sao chép tệp SVG".
+- Trang Gemini bật Trusted Types: `DOMParser`, `innerHTML` bị chặn. Phân tích hoặc kiểm tra SVG/HTML ở tab GitHub hoặc trên trang thật.
+- Kết quả của công cụ JS bị cắt khoảng 1.000 ký tự và chuỗi giống URL/cookie có thể bị chặn: trả về số đếm hoặc đoạn ngắn, dùng `get_page_text` khi cần đọc dài.
+
+## 4. Quy ước nội dung
+
+### Phần đầu bài chuyên đề KHDL
+
+```yaml
+---
+title: "Chuyên đề <N> · <Tên chủ đề>"
+excerpt: "<1–2 câu tóm tắt>"
+permalink: /thong-ke-kinh-te/khdl-ung-dung/chuyen-de/<slug>/
+tags:
+  - chuyên đề KHDL
+  - Khoa học dữ liệu ứng dụng
+  - <12–15 thẻ từ khóa của chủ đề>
+chuyen_de_stt: <N>
+ban_nhap: true
+mathjax: true
+toc: true
+toc_label: "Trong bài"
+toc_sticky: true
+---
+```
+
+- Tên file: `_posts/<ngày>-khdl-<slug>.md`. Lấy ngày hiện tại theo **UTC**, nếu không bài có ngày trong tương lai sẽ không được Jekyll đăng.
+- Ngay dưới phần đầu: link `[‹ Khoa học dữ liệu ứng dụng](/notes/thong-ke-kinh-te/khdl-ung-dung/)`, rồi hộp nháp:
+  `**Bản nháp:** bài do AI soạn từ slide bài giảng ..., chưa được duyệt. Chuyên đề N/22, chặng X (...), liên quan Buổi ...` + dòng `{: .notice--warning}`.
+- Toàn bộ thân bài nằm trong `{% raw %}` … `{% endraw %}`. Không lồng raw trong raw. Vì thân bài nằm trong raw, mọi đường dẫn viết tuyệt đối `/notes/...`, không dùng `relative_url`.
+- Chỗ `[MO_PHONG]` thay bằng: `{% endraw %}` + iframe + link toàn màn hình + `{% raw %}`:
+  `<iframe src="/notes/thong-ke-kinh-te/khdl-ung-dung/chuyen-de/<slug>/mo-phong/" title="..." loading="lazy" style="width:100%;height:<chiều cao>px;border:1px solid #d0d7de;border-radius:8px;"></iframe>` và `[Mở mô phỏng toàn màn hình ↗](...){: target="_blank"}`. Chiều cao iframe phải ≥ chiều cao nội dung mô phỏng (kiểm tra ở mục 6).
+- Ô câu hỏi **luôn viết nhiều dòng** (viết một dòng sẽ làm Jekyll nuốt hết nội dung phía sau vào ô đầu tiên):
+
+  ```html
+  <details markdown="1">
+  <summary>Câu hỏi: ...</summary>
+
+  Câu trả lời.
+
+  </details>
+  ```
+
+- Hộp nhấn mạnh: đoạn văn, dòng kế tiếp `{: .notice--info}` (hoặc `--warning`, `--success`).
+- Code trong bài Gemini viết dùng rào `~~~python` (để không vỡ khối markdown bên ngoài).
+- Công thức: `$...$` (trong dòng), `$$...$$` (riêng dòng). Trong công thức dùng `\vert` thay `|`; số thập phân viết `0{,}96` (không thì hiện "0, 96"). Lúc ghép bài, tự động đổi `(\d),(\d)` thành `$1{,}$2` bên trong các đoạn `$...$`.
+- Hình minh họa: `assets/img/khdl/<slug>-<tên>.svg`, chèn bằng
+  `![mô tả](/notes/assets/img/khdl/<file>.svg)` + dòng chú thích `*Hình N. ...*` + `{: .text-center}`. SVG không đặt width/height cố định, có viewBox, chữ ≥ 13, không script, không link ngoài.
+
+### Danh sách chủ đề
+
+- `_data/khdl-chuyen-de.yml`: 22 chủ đề, 4 chặng; mỗi mục có `stt, chang, slug, ten, buoi, mo_phong, rut_ra, trang_thai` (`chua` | `xong` | `loi`).
+- Trang môn học tự liệt kê các bài có thẻ `chuyên đề KHDL`, sắp theo `chuyen_de_stt`, kèm nhãn "(bản nháp)" nếu `ban_nhap: true`.
+- Xong một chủ đề thì đổi `trang_thai` của nó thành `xong`.
+
+## 5. Quy trình làm một chuyên đề KHDL
+
+1. Đọc `_data/khdl-chuyen-de.yml`, lấy chủ đề `chua` có `stt` nhỏ nhất (hoặc chủ đề người dùng chỉ định).
+2. Mở sổ KHDL trên Gemini (chế độ Neon, Trung bình), **cuộc trò chuyện mới** cho mỗi chủ đề.
+3. **Prompt 1, bài viết** (một dòng): nêu "bài chuyên đề số N ... <tên>", buổi liên quan, không dùng tài liệu đồ án nhóm, giọng văn học thuật dễ hiểu và giải thích "vì sao" trước "làm thế nào", bố cục `##` (mở đầu; các mục nội dung riêng của chủ đề, trong đó có một mục quy trình hoặc các bước nếu chủ đề có; `## Đoạn code mẫu`; `## Mô phỏng` chỉ có dòng `[MO_PHONG]`; `## Câu hỏi tự kiểm tra` 3 câu; `## Tóm lại`). Kèm các yêu cầu định dạng ở mục 4: một khối ```markdown duy nhất, không front matter, không tiêu đề cấp 1, `~~~python`, công thức `$...$` với `\vert`, notice, ô câu hỏi nhiều dòng, không `[cite]`, độ dài 1.500–2.200 từ.
+4. Kiểm tra bằng script: các mục `##` đủ; đúng 1 dòng `[MO_PHONG]`; số `<details markdown="1">` = số `</details>` = 3, mỗi thẻ nằm riêng dòng; 0 ```; 0 `[cite`; 0 `{{` / `{%`; không có `|` trong công thức; số `$` trên mỗi dòng là số chẵn. Đọc thử một đoạn để xem có bám slide không.
+5. **Prompt 2, mô phỏng** (một dòng): một file index.html tự chứa (JS thuần, SVG/canvas, không thư viện hay link ngoài), tiếng Việt, nền sáng, cao khoảng 620px, co giãn ngang; dữ liệu tự sinh bằng RNG có seed cố định (mulberry32) và nút "Đổi seed"; mô tả cụ thể người học thao tác gì, thấy gì thay đổi (lấy từ `mo_phong` trong danh sách chủ đề); một dòng nhận xét tự đổi theo trạng thái; hộp "Điều cần thấy" (lấy từ `rut_ra`); trả về đúng một khối ```html.
+   - **Đơn vị và thang số liệu phải làm lộ rõ hiện tượng** (bài 2: thu nhập theo tháng làm hiệu ứng mờ, phải đổi sang triệu đồng/năm).
+   - Trường hợp suy biến phải xử lý (ví dụ phương sai 0 thì hiện "Không xác định").
+6. **Prompt 3, hình minh họa SVG** (một dòng): các hình SVG tĩnh, mỗi hình một khối ```svg, theo yêu cầu ở mục 4. Luôn có: (a) lược đồ quy trình hoặc các bước nếu bài có quy trình; (b) một hình cho mỗi khái niệm trực quan (loại biểu đồ, cơ chế thuật toán, công thức có hình học). Yêu cầu chữ không đè nhau, không tràn khung. Lấy mã bằng cách bắt clipboard (mục 3).
+7. Ghép bài trong tab Gemini: phần đầu (mục 4) + thân bài (đổi dấu phẩy thập phân, thay `[MO_PHONG]`, chèn hình dưới tiêu đề tương ứng) + `{% endraw %}`.
+8. Chuyển sang GitHub (mục 2.3): đưa bài vào `_posts`, mô phỏng vào `thong-ke-kinh-te/khdl-ung-dung/chuyen-de/<slug>/mo-phong/`, SVG vào `assets/img/khdl/`. Trước khi đưa SVG lên, kiểm tra trong tab GitHub: phân tích không lỗi, không script hay link ngoài, chữ không tràn viewBox và không đè nhau (so getBoundingClientRect).
+9. Đổi `trang_thai` của chủ đề thành `xong` (kết nối GitHub).
+10. Chờ build một lần ở cuối, chạy kiểm tra ở mục 6, sửa lỗi nếu có, đóng tab GitHub, báo cáo ngắn cho người dùng.
+
+## 6. Kiểm tra sau khi đăng (bắt buộc)
+
+1. Build: `fetch('https://api.github.com/repos/LokiDinh/notes/actions/runs?per_page=3')`. Commit mới nhất phải `completed success`. Các lượt `cancelled` là do bị lượt sau thay thế, không phải lỗi. Build mất khoảng 1–3 phút.
+2. Trang bài (thêm `?v=<số>` để tránh cache), một script đếm:
+   - số `h2` có chữ đúng bằng số mục;
+   - `details` = 3 và `details details` = 0;
+   - có `.notice--warning`;
+   - `mjx-container` > 0 nếu có công thức, 0 `mjx-merror`, **0 ký tự `$` còn sót** trong chữ hiển thị, không còn `{,}`;
+   - không còn `{%`, `{{`, `MO_PHONG`, `[cite`, `~~~`, ```;
+   - 1 iframe; ảnh trong bài đều `naturalWidth > 0`.
+3. Mô phỏng: mở trang mô phỏng → `read_console_messages` (chỉ lỗi) phải trống → bấm thử mọi nút hoặc chế độ bằng JS và đọc các con số, đối chiếu với giá trị lý thuyết → trong bài, chiều cao nội dung iframe ≤ chiều cao khung.
+4. Hình: chụp hoặc phóng to từng hình xem chữ có đè, có tràn không.
+5. Trang môn học `/notes/thong-ke-kinh-te/khdl-ung-dung/` liệt kê bài mới đúng thứ tự.
+6. Nhắc người dùng: nếu chưa thấy thay đổi thì làm mới bằng Cmd/Ctrl + Shift + R (ảnh có thể được lưu tạm khoảng 10 phút).
+
+## 7. Lỗi đã gặp và cách tránh
+
+| Lỗi | Cách tránh |
+| --- | --- |
+| Ô câu hỏi viết trên một dòng làm phần 2–5 của bài bị ẩn | Luôn viết `<details>` nhiều dòng (mục 4) |
+| Công thức hiện `$r$` thô | `mathjax: true` trong phần đầu bài; footer đã nhận `$` |
+| `0,96` thành "0, 96" trong công thức | Viết `0{,}96` |
+| `classes: wide` đẩy mục lục lên đầu trang | Không dùng |
+| Raw lồng trong raw bị lỗi Liquid | Chỉ một cặp raw/endraw quanh thân bài, tách ra khi chèn iframe |
+| ``` lồng nhau làm vỡ khối markdown của Gemini | Yêu cầu `~~~python` |
+| Mô phỏng có hiệu ứng mờ vì thang số liệu | Kiểm tra số liệu mô phỏng có làm lộ rõ hiện tượng không |
+| Chữ trong SVG tràn khung hoặc đè mũi tên | Kiểm tra bằng script và xem ảnh trước khi báo xong |
+| File > 64 KB không gửi được qua kết nối GitHub | Dùng trang upload trong trình duyệt |
+| `create_or_update_file` với tham chiếu sha256 báo lỗi khi file < 2.000 ký tự | Viết nội dung thẳng |
+
+## 8. Việc đang chờ (người dùng quyết định)
+
+- Chuyên đề 3 trở đi (danh sách ở `_data/khdl-chuyen-de.yml`); có thể đặt lịch chạy hằng ngày 05:00 giờ Việt Nam (lời nhắn của lịch chỉ cần đọc file này và làm mục 5).
+- Bổ sung lược đồ và hình minh họa cho chuyên đề 2 (chuẩn hóa).
+- Trang ôn thi KHDL (mẫu A), xem lại mục 5.2/5.3 bài tổng hợp, link NotebookLM cho ask-ai-config, phần placeholder của portfolio, quyết định về WordPress cũ, xóa file tạm trên Drive ("Ban do cac nhom mo hinh - nguon cho Gemini").
+- Người dùng đã cân nhắc và **chọn giữ canh trái** (không canh đều) cho đoạn văn.
+
+## Nhật ký thay đổi
+
+- 21/12/2026: tạo file; đã có chuyên đề 1 (EDA, kèm 5 hình minh họa) và chuyên đề 2 (chuẩn hóa).
