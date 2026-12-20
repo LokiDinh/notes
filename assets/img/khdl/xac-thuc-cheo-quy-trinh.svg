@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 384">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#475569" />
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#059669" />
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; }
+    .title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .hd { font-size: 14px; font-weight: 700; fill: #1e3a8a; }
+    .tx { font-size: 13px; fill: #334155; }
+    .b { font-weight: 700; }
+  </style>
+  <rect x="0" y="0" width="880" height="384" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="440" y="30" text-anchor="middle" class="title">Quy trình dùng xác thực chéo chọn mô hình và chấm Test đúng một lần</text>
+
+  
+  <rect x="20" y="132" width="182" height="108" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.6" />
+  <text x="111" y="158" text-anchor="middle" class="hd" fill="#0f172a">1. Tách dữ liệu</text>
+  <text x="111" y="180" text-anchor="middle" class="tx b" fill="#1d4ed8">Cố định random_state</text>
+  <text x="111" y="200" text-anchor="middle" class="tx">một lần trước khi chạy</text>
+  <text x="111" y="222" text-anchor="middle" class="tx">(stratify=y nếu phân loại)</text>
+
+  
+  <path d="M202,168 L224,168 L224,148 L244,148" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)" />
+  <path d="M202,204 L224,204 L224,312 L244,312" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)" />
+
+  
+  <rect x="236" y="54" width="624" height="178" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4" stroke-dasharray="6,4" />
+  <text x="252" y="76" class="hd" fill="#1d4ed8">Tập huấn luyện — Train (80%): mọi so sánh và tinh chỉnh chỉ làm ở đây</text>
+
+  
+  <rect x="250" y="90" width="188" height="124" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5" />
+  <text x="344" y="116" text-anchor="middle" class="hd">2. CV trên Train</text>
+  <text x="344" y="140" text-anchor="middle" class="tx">Chia fold cùng seed</text>
+  <text x="344" y="160" text-anchor="middle" class="tx">Tiền xử lý trong Pipeline</text>
+  <text x="344" y="180" text-anchor="middle" class="tx">So sánh các mô hình</text>
+  <text x="344" y="200" text-anchor="middle" class="tx">bằng TB ± độ lệch chuẩn</text>
+
+  <line x1="438" y1="152" x2="462" y2="152" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)" />
+
+  
+  <rect x="466" y="90" width="174" height="124" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5" />
+  <text x="553" y="116" text-anchor="middle" class="hd">3. Chọn cấu hình</text>
+  <text x="553" y="142" text-anchor="middle" class="tx">Chốt mô hình tốt nhất,</text>
+  <text x="553" y="162" text-anchor="middle" class="tx">siêu tham số (GridSearch)</text>
+  <text x="553" y="182" text-anchor="middle" class="tx">và ngưỡng phân loại</text>
+  <text x="553" y="202" text-anchor="middle" class="tx">(dự báo out-of-fold)</text>
+
+  <line x1="640" y1="152" x2="664" y2="152" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)" />
+
+  
+  <rect x="668" y="90" width="178" height="124" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" />
+  <text x="757" y="116" text-anchor="middle" class="hd">4. Huấn luyện lại</text>
+  <text x="757" y="146" text-anchor="middle" class="tx">Huấn luyện lại cấu hình</text>
+  <text x="757" y="168" text-anchor="middle" class="tx">đã chốt trên</text>
+  <text x="757" y="190" text-anchor="middle" class="tx b" fill="#1e3a8a">toàn bộ tập Train (80%)</text>
+
+  
+  <rect x="250" y="266" width="332" height="92" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="6,4" />
+  <text x="416" y="294" text-anchor="middle" class="hd" fill="#b91c1c">Tập kiểm tra — Test (20%) — GIỮ RIÊNG</text>
+  <text x="416" y="318" text-anchor="middle" class="tx" fill="#7f1d1d">Khóa chặt ngay từ bước 1, không dùng để</text>
+  <text x="416" y="338" text-anchor="middle" class="tx" fill="#7f1d1d">chuẩn hóa, so mô hình hay chọn seed đẹp</text>
+
+  
+  <line x1="582" y1="312" x2="626" y2="312" stroke="#059669" stroke-width="2" marker-end="url(#arrG)" />
+  <line x1="757" y1="214" x2="757" y2="262" stroke="#059669" stroke-width="2" marker-end="url(#arrG)" />
+
+  
+  <rect x="630" y="266" width="230" height="92" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+  <text x="745" y="294" text-anchor="middle" class="hd" fill="#065f46">5. Chấm Test ĐÚNG 1 LẦN</text>
+  <text x="745" y="318" text-anchor="middle" class="tx" fill="#064e3b">Đo hiệu năng độc lập cuối cùng</text>
+  <text x="745" y="340" text-anchor="middle" class="tx b" fill="#b91c1c">Không quay lại sửa mô hình</text>
+</svg>

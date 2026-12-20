@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 392">
+  <style>
+    text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; }
+    .title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .ptitle { font-size: 15px; font-weight: 700; }
+    .lbl { font-size: 13px; fill: #334155; }
+    .ax { font-size: 13px; fill: #64748b; }
+    .bad { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .good { font-size: 13px; font-weight: 700; fill: #15803d; }
+  </style>
+  <rect x="0" y="0" width="880" height="392" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="440" y="30" text-anchor="middle" class="title">KFold thường so với StratifiedKFold (100 hồ sơ, 10% vỡ nợ)</text>
+
+  
+  <rect x="132" y="44" width="16" height="14" rx="3" fill="#ef4444" />
+  <text x="154" y="56" class="lbl">Vỡ nợ (10 ca)</text>
+  <rect x="266" y="44" width="16" height="14" rx="3" fill="#bfdbfe" stroke="#60a5fa" />
+  <text x="288" y="56" class="lbl">Không vỡ nợ (90 ca)</text>
+  <line x1="446" y1="51" x2="476" y2="51" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3" />
+  <text x="484" y="56" class="lbl">Kỳ vọng: 2 ca / fold (10%)</text>
+
+  
+  <rect x="18" y="72" width="414" height="304" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2" />
+  <text x="225" y="96" text-anchor="middle" class="ptitle" fill="#b91c1c">KFold (chia ngẫu nhiên thuần)</text>
+  <text x="225" y="116" text-anchor="middle" class="ax">Số ca vỡ nợ lệch nhau giữa các fold</text>
+
+  
+  <line x1="62" y1="148" x2="412" y2="148" stroke="#e2e8f0" />
+  <line x1="62" y1="228" x2="412" y2="228" stroke="#e2e8f0" />
+  <line x1="62" y1="308" x2="412" y2="308" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="54" y="153" text-anchor="end" class="ax">20</text>
+  <text x="54" y="233" text-anchor="end" class="ax">10</text>
+  <text x="54" y="313" text-anchor="end" class="ax">0</text>
+
+  
+  
+  <rect x="78" y="148" width="44" height="160" rx="3" fill="#bfdbfe" stroke="#60a5fa" />
+  <text x="100" y="140" text-anchor="middle" class="bad">0%</text>
+  <text x="100" y="328" text-anchor="middle" class="lbl">F1</text>
+  <text x="100" y="346" text-anchor="middle" class="bad">0 ca</text>
+
+  
+  <rect x="148" y="148" width="44" height="152" rx="3" fill="#bfdbfe" stroke="#60a5fa" />
+  <rect x="148" y="300" width="44" height="8" rx="1" fill="#ef4444" />
+  <text x="170" y="140" text-anchor="middle" class="bad">5%</text>
+  <text x="170" y="328" text-anchor="middle" class="lbl">F2</text>
+  <text x="170" y="346" text-anchor="middle" class="bad">1 ca</text>
+
+  
+  <rect x="218" y="148" width="44" height="128" rx="3" fill="#bfdbfe" stroke="#60a5fa" />
+  <rect x="218" y="276" width="44" height="32" rx="1" fill="#ef4444" />
+  <text x="240" y="140" text-anchor="middle" class="bad">20%</text>
+  <text x="240" y="328" text-anchor="middle" class="lbl">F3</text>
+  <text x="240" y="346" text-anchor="middle" class="bad">4 ca</text>
+
+  
+  <rect x="288" y="148" width="44" height="144" rx="3" fill="#bfdbfe" stroke="#60a5fa" />
+  <rect x="288" y="292" width="44" height="16" rx="1" fill="#ef4444" />
+  <text x="310" y="140" text-anchor="middle" class="bad">10%</text>
+  <text x="310" y="328" text-anchor="middle" class="lbl">F4</text>
+  <text x="310" y="346" text-anchor="middle" class="bad">2 ca</text>
+
+  
+  <rect x="358" y="148" width="44" height="136" rx="3" fill="#bfdbfe" stroke="#60a5fa" />
+  <rect x="358" y="284" width="44" height="24" rx="1" fill="#ef4444" />
+  <text x="380" y="140" text-anchor="middle" class="bad">15%</text>
+  <text x="380" y="328" text-anchor="middle" class="lbl">F5</text>
+  <text x="380" y="346" text-anchor="middle" class="bad">3 ca</text>
+
+  <line x1="62" y1="292" x2="412" y2="292" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5,3" />
+  <text x="225" y="368" text-anchor="middle" class="bad">F1 có 0 ca vỡ nợ → không tính được AUC</text>
+
+  
+  <rect x="448" y="72" width="414" height="304" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2" />
+  <text x="655" y="96" text-anchor="middle" class="ptitle" fill="#15803d">StratifiedKFold (chia phân tầng)</text>
+  <text x="655" y="116" text-anchor="middle" class="ax">Bảo toàn đúng tỷ lệ 10% vỡ nợ ở mọi fold</text>
+
+  
+  <line x1="492" y1="148" x2="842" y2="148" stroke="#e2e8f0" />
+  <line x1="492" y1="228" x2="842" y2="228" stroke="#e2e8f0" />
+  <line x1="492" y1="308" x2="842" y2="308" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="484" y="153" text-anchor="end" class="ax">20</text>
+  <text x="484" y="233" text-anchor="end" class="ax">10</text>
+  <text x="484" y="313" text-anchor="end" class="ax">0</text>
+
+  
+  <rect x="508" y="148" width="44" height="144" rx="3" fill="#bfdbfe" stroke="#60a5fa" />
+  <rect x="508" y="292" width="44" height="16" rx="1" fill="#ef4444" />
+  <text x="530" y="140" text-anchor="middle" class="good">10%</text>
+  <text x="530" y="328" text-anchor="middle" class="lbl">F1</text>
+  <text x="530" y="346" text-anchor="middle" class="good">2 ca</text>
+
+  <rect x="578" y="148" width="44" height="144" rx="3" fill="#bfdbfe" stroke="#60a5fa" />
+  <rect x="578" y="292" width="44" height="16" rx="1" fill="#ef4444" />
+  <text x="600" y="140" text-anchor="middle" class="good">10%</text>
+  <text x="600" y="328" text-anchor="middle" class="lbl">F2</text>
+  <text x="600" y="346" text-anchor="middle" class="good">2 ca</text>
+
+  <rect x="648" y="148" width="44" height="144" rx="3" fill="#bfdbfe" stroke="#60a5fa" />
+  <rect x="648" y="292" width="44" height="16" rx="1" fill="#ef4444" />
+  <text x="670" y="140" text-anchor="middle" class="good">10%</text>
+  <text x="670" y="328" text-anchor="middle" class="lbl">F3</text>
+  <text x="670" y="346" text-anchor="middle" class="good">2 ca</text>
+
+  <rect x="718" y="148" width="44" height="144" rx="3" fill="#bfdbfe" stroke="#60a5fa" />
+  <rect x="718" y="292" width="44" height="16" rx="1" fill="#ef4444" />
+  <text x="740" y="140" text-anchor="middle" class="good">10%</text>
+  <text x="740" y="328" text-anchor="middle" class="lbl">F4</text>
+  <text x="740" y="346" text-anchor="middle" class="good">2 ca</text>
+
+  <rect x="788" y="148" width="44" height="144" rx="3" fill="#bfdbfe" stroke="#60a5fa" />
+  <rect x="788" y="292" width="44" height="16" rx="1" fill="#ef4444" />
+  <text x="810" y="140" text-anchor="middle" class="good">10%</text>
+  <text x="810" y="328" text-anchor="middle" class="lbl">F5</text>
+  <text x="810" y="346" text-anchor="middle" class="good">2 ca</text>
+
+  <line x1="492" y1="292" x2="842" y2="292" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5,3" />
+  <text x="655" y="368" text-anchor="middle" class="good">Mọi fold đều có 2 ca → điểm AUC ổn định</text>
+</svg>

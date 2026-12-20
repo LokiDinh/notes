@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 336">
+  <defs>
+    <marker id="tarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#334155" />
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; }
+    .title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .hdr { font-size: 13.5px; font-weight: 700; fill: #334155; }
+    .lbl { font-size: 13.5px; font-weight: 600; fill: #334155; }
+    .cell { font-size: 13px; font-weight: 700; fill: #ffffff; }
+    .na { font-size: 13px; fill: #94a3b8; }
+    .note { font-size: 13px; fill: #475569; }
+  </style>
+  <rect x="0" y="0" width="860" height="336" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="430" y="30" text-anchor="middle" class="title">Xác thực chéo chuỗi thời gian (TimeSeriesSplit — 4 vòng)</text>
+
+  
+  <rect x="116" y="45" width="16" height="14" rx="3" fill="#3b82f6" />
+  <text x="138" y="57" class="note">Huấn luyện (quá khứ, mở rộng dần)</text>
+  <rect x="386" y="45" width="16" height="14" rx="3" fill="#f59e0b" />
+  <text x="408" y="57" class="note">Kiểm định (luôn nằm sau)</text>
+  <rect x="596" y="45" width="16" height="14" rx="3" fill="#f1f5f9" stroke="#cbd5e1" />
+  <text x="618" y="57" class="note">Chưa dùng ở vòng này</text>
+
+  
+  <text x="184" y="92" text-anchor="middle" class="hdr">Kỳ 1</text>
+  <text x="328" y="92" text-anchor="middle" class="hdr">Kỳ 2</text>
+  <text x="472" y="92" text-anchor="middle" class="hdr">Kỳ 3</text>
+  <text x="616" y="92" text-anchor="middle" class="hdr">Kỳ 4</text>
+  <text x="760" y="92" text-anchor="middle" class="hdr">Kỳ 5</text>
+
+  
+  <text x="24" y="126" class="lbl">Vòng 1</text>
+  <rect x="116" y="104" width="136" height="34" rx="5" fill="#3b82f6" />
+  <text x="184" y="126" text-anchor="middle" class="cell">Train (Kỳ 1)</text>
+  <rect x="260" y="104" width="136" height="34" rx="5" fill="#f59e0b" />
+  <text x="328" y="126" text-anchor="middle" class="cell">Validation</text>
+  <rect x="404" y="104" width="136" height="34" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="4,3" />
+  <rect x="548" y="104" width="136" height="34" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="4,3" />
+  <rect x="692" y="104" width="136" height="34" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="4,3" />
+  <text x="472" y="126" text-anchor="middle" class="na">Chưa dùng</text>
+  <text x="616" y="126" text-anchor="middle" class="na">Chưa dùng</text>
+  <text x="760" y="126" text-anchor="middle" class="na">Chưa dùng</text>
+
+  
+  <text x="24" y="170" class="lbl">Vòng 2</text>
+  <rect x="116" y="148" width="280" height="34" rx="5" fill="#3b82f6" />
+  <line x1="256" y1="152" x2="256" y2="178" stroke="#93c5fd" stroke-width="1" stroke-dasharray="3,2" />
+  <text x="256" y="170" text-anchor="middle" class="cell">Train (Kỳ 1 → Kỳ 2)</text>
+  <rect x="404" y="148" width="136" height="34" rx="5" fill="#f59e0b" />
+  <text x="472" y="170" text-anchor="middle" class="cell">Validation</text>
+  <rect x="548" y="148" width="136" height="34" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="4,3" />
+  <rect x="692" y="148" width="136" height="34" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="4,3" />
+  <text x="616" y="170" text-anchor="middle" class="na">Chưa dùng</text>
+  <text x="760" y="170" text-anchor="middle" class="na">Chưa dùng</text>
+
+  
+  <text x="24" y="214" class="lbl">Vòng 3</text>
+  <rect x="116" y="192" width="424" height="34" rx="5" fill="#3b82f6" />
+  <line x1="256" y1="196" x2="256" y2="222" stroke="#93c5fd" stroke-width="1" stroke-dasharray="3,2" />
+  <line x1="400" y1="196" x2="400" y2="222" stroke="#93c5fd" stroke-width="1" stroke-dasharray="3,2" />
+  <text x="328" y="214" text-anchor="middle" class="cell">Train (Kỳ 1 → Kỳ 3)</text>
+  <rect x="548" y="192" width="136" height="34" rx="5" fill="#f59e0b" />
+  <text x="616" y="214" text-anchor="middle" class="cell">Validation</text>
+  <rect x="692" y="192" width="136" height="34" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="4,3" />
+  <text x="760" y="214" text-anchor="middle" class="na">Chưa dùng</text>
+
+  
+  <text x="24" y="258" class="lbl">Vòng 4</text>
+  <rect x="116" y="236" width="568" height="34" rx="5" fill="#3b82f6" />
+  <line x1="256" y1="240" x2="256" y2="266" stroke="#93c5fd" stroke-width="1" stroke-dasharray="3,2" />
+  <line x1="400" y1="240" x2="400" y2="266" stroke="#93c5fd" stroke-width="1" stroke-dasharray="3,2" />
+  <line x1="544" y1="240" x2="544" y2="266" stroke="#93c5fd" stroke-width="1" stroke-dasharray="3,2" />
+  <text x="400" y="258" text-anchor="middle" class="cell">Train (Kỳ 1 → Kỳ 4)</text>
+  <rect x="692" y="236" width="136" height="34" rx="5" fill="#f59e0b" />
+  <text x="760" y="258" text-anchor="middle" class="cell">Validation</text>
+
+  
+  <line x1="116" y1="292" x2="824" y2="292" stroke="#334155" stroke-width="2" marker-end="url(#tarr)" />
+  <text x="472" y="316" text-anchor="middle" class="lbl">Trục thời gian — chỉ dùng quá khứ dự báo tương lai (không xáo trộn ngẫu nhiên)</text>
+</svg>
