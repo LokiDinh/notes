@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 540" font-family="system-ui, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1L10 5L0 9z" fill="#475569" />
+    </marker>
+  </defs>
+  <rect width="820" height="540" fill="#fff" />
+  <text x="410" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Quy trình chẩn đoán và xử lý thiếu khớp – quá khớp</text>
+
+  
+  <rect x="200" y="54" width="420" height="62" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8" />
+  <text x="410" y="80" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1d4ed8">Bước 1: So sánh lỗi train và lỗi validation</text>
+  <text x="410" y="102" text-anchor="middle" font-size="13" fill="#334155">Đo bằng kiểm định chéo (CV) trong Pipeline</text>
+
+  
+  <path d="M410 116 V142 M410 142 H328 M410 142 H492" fill="none" stroke="#475569" stroke-width="1.8" />
+  <rect x="102" y="129" width="226" height="26" rx="13" fill="#fffbeb" stroke="#d97706" stroke-width="1.4" />
+  <text x="215" y="147" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">Cả hai lỗi đều cao</text>
+  <rect x="492" y="129" width="226" height="26" rx="13" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" />
+  <text x="605" y="147" text-anchor="middle" font-size="13" font-weight="700" fill="#991b1b">Train thấp, validation cao</text>
+  <line x1="215" y1="155" x2="215" y2="180" stroke="#475569" stroke-width="1.8" marker-end="url(#ar)" />
+  <line x1="605" y1="155" x2="605" y2="180" stroke="#475569" stroke-width="1.8" marker-end="url(#ar)" />
+
+  
+  <rect x="45" y="185" width="340" height="106" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8" />
+  <text x="215" y="211" text-anchor="middle" font-size="15" font-weight="700" fill="#b45309">Thiếu khớp (Chệch cao)</text>
+  <g font-size="13.5" fill="#1e293b">
+    <text x="68" y="236">• Tăng độ phức tạp mô hình</text>
+    <text x="68" y="257">• Thêm biến đầu vào / biến tương tác</text>
+    <text x="68" y="278">• Giảm mức phạt điều chuẩn</text>
+  </g>
+
+  
+  <rect x="435" y="185" width="340" height="106" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8" />
+  <text x="605" y="211" text-anchor="middle" font-size="15" font-weight="700" fill="#b91c1c">Quá khớp (Phương sai cao)</text>
+  <g font-size="13.5" fill="#1e293b">
+    <text x="458" y="236">• Thu thập thêm dữ liệu huấn luyện</text>
+    <text x="458" y="257">• Giảm độ phức tạp (hạ bậc, tỉa cây)</text>
+    <text x="458" y="278">• Tăng điều chuẩn (Ridge / Lasso)</text>
+  </g>
+
+  
+  <path d="M215 291 V316 H605 V291" fill="none" stroke="#475569" stroke-width="1.8" />
+  <line x1="410" y1="316" x2="410" y2="339" stroke="#475569" stroke-width="1.8" marker-end="url(#ar)" />
+
+  
+  <rect x="155" y="344" width="510" height="66" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8" />
+  <text x="410" y="371" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0369a1">Bước 3: Chọn siêu tham số bằng validation</text>
+  <text x="410" y="394" text-anchor="middle" font-size="13.5" fill="#1e293b">Tinh chỉnh k, max_depth, α bằng GridSearchCV trên tập train</text>
+
+  
+  <line x1="410" y1="410" x2="410" y2="443" stroke="#475569" stroke-width="1.8" marker-end="url(#ar)" />
+
+  
+  <rect x="155" y="448" width="510" height="68" rx="10" fill="#f0fdf4" stroke="#0f766e" stroke-width="1.8" />
+  <text x="410" y="475" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f766e">Bước 4: Đánh giá cuối trên tập test</text>
+  <text x="410" y="498" text-anchor="middle" font-size="13.5" fill="#1e293b">Chấm điểm 1 lần duy nhất trên dữ liệu chưa thấy để báo cáo</text>
+</svg>
