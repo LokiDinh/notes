@@ -1,112 +1,191 @@
 # Danh sách chuyên đề KHDL, mỗi ngày việc định kỳ làm 1 chủ đề có trang_thai "chua" đầu tiên.
 # trang_thai: chua | xong | loi. Sửa thứ tự hoặc thêm chủ đề ngay trong file này.
+# Thứ tự 4 chặng (đã brainstorm với Gemini dựa trên slide 11 buổi, 20/12/2026):
+#   Chặng 1: Nền tảng và chống bẫy · Chặng 2: Hồi quy, phân loại và thước đo quyết định
+#   Chặng 3: Thuật toán có giám sát nâng cao · Chặng 4: Không giám sát, tinh gọn biến và đạo đức
+# Không làm bài riêng về sinh số ngẫu nhiên: bootstrap nằm trong bài Random Forest,
+# random_state nằm trong bài K-means và Xác thực chéo.
+
+# ---------- Chặng 1: Nền tảng và chống bẫy ----------
 - stt: 1
-  slug: ro-ri-du-lieu-pipeline
-  ten: "Rò rỉ dữ liệu và Pipeline"
-  mo_phong: "So sánh điểm xác thực chéo khi chuẩn hóa/điền thiếu TRƯỚC và SAU khi chia dữ liệu; thanh trượt mức rò rỉ, thấy điểm ảo tăng"
-  trang_thai: chua
-- stt: 2
-  slug: xac-thuc-cheo
-  ten: "Xác thực chéo (k-fold, StratifiedKFold)"
-  mo_phong: "Chia bộ dữ liệu thành k phần có màu, chạy từng vòng train/validation, điểm từng fold và điểm trung bình; đổi k"
-  trang_thai: chua
-- stt: 3
-  slug: chuan-hoa-du-lieu
-  ten: "Chuẩn hóa dữ liệu (StandardScaler, MinMax)"
-  mo_phong: "Hai biến khác thang đo, khoảng cách kNN thay đổi khi bật/tắt chuẩn hóa; điểm láng giềng gần nhất đổi theo"
-  trang_thai: chua
-- stt: 4
+  chang: 1
   slug: kham-pha-du-lieu-eda
   ten: "Khám phá dữ liệu (EDA)"
-  mo_phong: "Bộ dữ liệu mẫu tự sinh; chọn biến để xem histogram, boxplot, ngoại lai, ma trận tương quan"
+  buoi: "Buổi 3"
+  mo_phong: "Chọn giữa vài bộ dữ liệu có sẵn có cùng trung bình, độ lệch chuẩn và hệ số tương quan nhưng hình dạng khác hẳn (kiểu bộ tứ Anscombe): tuyến tính, cong, có ngoại lai, có điểm đòn bẩy. Bảng số gần như đứng yên còn biểu đồ thay đổi"
+  rut_ra: "Không tin bảng thống kê mô tả khi chưa vẽ biểu đồ"
   trang_thai: chua
-- stt: 5
-  slug: pca
-  ten: "Phân tích thành phần chính (PCA)"
-  mo_phong: "Đám mây điểm 2 chiều, kéo độ tương quan; vẽ trục PC1, PC2 và % phương sai giải thích; chiếu điểm lên PC1"
+- stt: 2
+  chang: 1
+  slug: chuan-hoa-du-lieu
+  ten: "Chuẩn hóa dữ liệu và biến đổi log"
+  buoi: "Buổi 4, 6, 7, 8, 10"
+  mo_phong: "Hai biến lệch thang đo (thu nhập triệu đồng và tuổi); bật/tắt StandardScaler và biến đổi log rồi chạy kNN, K-means, PCA. Khi chưa chuẩn hóa, ranh giới, cụm và trục PC1 bị kéo hết theo biến có đơn vị lớn"
+  rut_ra: "Vì sao thuật toán dựa trên khoảng cách và phương sai phải chuẩn hóa, còn mô hình cây thì không; chuẩn hóa đổi thang đo chứ không làm hết lệch"
   trang_thai: chua
-- stt: 6
-  slug: lua-chon-bien
-  ten: "Lựa chọn biến (Filter, Wrapper, Embedded)"
-  mo_phong: "Chạy chọn biến tiến từng bước: mỗi bước thêm biến tốt nhất, điểm CV thay đổi; so với Lasso"
-  trang_thai: chua
-- stt: 7
-  slug: hoi-quy-tuyen-tinh-ols
-  ten: "Hồi quy tuyến tính và OLS"
-  mo_phong: "Kéo thả điểm, đường hồi quy cập nhật; hiện phần dư và tổng bình phương sai số"
-  trang_thai: chua
-- stt: 8
-  slug: ridge-lasso
-  ten: "Điều chuẩn Ridge và Lasso"
-  mo_phong: "Thanh trượt alpha, các hệ số co dần; Lasso đẩy hệ số về 0, Ridge co đều"
-  trang_thai: chua
-- stt: 9
+- stt: 3
+  chang: 1
   slug: bias-variance-qua-khop
   ten: "Bias–variance và quá khớp"
-  mo_phong: "Khớp đa thức bậc 1–15 lên dữ liệu nhiễu; đường lỗi train và validation theo độ phức tạp"
+  buoi: "Buổi 1, 4, 6"
+  mo_phong: "Thanh trượt độ phức tạp (bậc đa thức hoặc độ sâu cây) và nút 'Lấy mẫu train mới'. Mô hình đơn giản lệch đều khỏi đường thật; mô hình quá phức tạp đổi hình mỗi lần lấy mẫu; lỗi train giảm dần còn lỗi validation hình chữ U"
+  rut_ra: "Thấy tận mắt chệch và phương sai, biết khi nào nên thêm dữ liệu hay giảm độ phức tạp"
   trang_thai: chua
-- stt: 10
+- stt: 4
+  chang: 1
+  slug: xac-thuc-cheo
+  ten: "Xác thực chéo (k-fold, Stratified) và random_state"
+  buoi: "Buổi 1, 4, 5, 6, 10"
+  mo_phong: "Dữ liệu 10% vỡ nợ; đổi số fold k, bật/tắt chia phân tầng và đổi random_state. Chia ngẫu nhiên thuần dễ tạo fold gần như không có ca vỡ nợ, điểm dao động mạnh; chia phân tầng giữ tỷ lệ đều"
+  rut_ra: "CV đo cả mức điểm lẫn độ dao động; phân loại lệch lớp phải dùng Stratified CV"
+  trang_thai: chua
+- stt: 5
+  chang: 1
+  slug: ro-ri-du-lieu-pipeline
+  ten: "Rò rỉ dữ liệu và Pipeline"
+  buoi: "Buổi 4, 5, 6, 9"
+  mo_phong: "Dữ liệu toàn nhiễu ngẫu nhiên; công tắc giữa 'chuẩn hóa/chọn biến trước khi chia' và 'đưa vào Pipeline trong từng fold'. Làm sai thì AUC ảo lên khoảng 0,85; làm đúng thì về khoảng 0,50"
+  rut_ra: "Rò rỉ dữ liệu làm kết quả kiểm định đẹp giả tạo đến mức nào"
+  trang_thai: chua
+
+# ---------- Chặng 2: Hồi quy, phân loại và thước đo quyết định ----------
+- stt: 6
+  chang: 2
+  slug: ols-ridge-lasso
+  ten: "Hồi quy OLS và điều chuẩn Ridge, Lasso"
+  buoi: "Buổi 4 (ôn ở Buổi 5, 9)"
+  mo_phong: "Bắt đầu từ OLS (tối thiểu tổng bình phương sai số), rồi tăng dần alpha trên dữ liệu có biến đa cộng tuyến và biến nhiễu, chuyển giữa L2 và L1. Đường đồng mức sai số chạm vùng phạt hình tròn (Ridge) chỉ co hệ số; chạm hình thoi (Lasso) ở góc làm hệ số về đúng 0"
+  rut_ra: "Vì sao Lasso tự loại biến còn Ridge giữ đủ biến nhưng làm hệ số ổn định"
+  trang_thai: chua
+- stt: 7
+  chang: 2
   slug: logistic-regression
   ten: "Hồi quy Logistic"
-  mo_phong: "Đường sigmoid, kéo hệ số; ranh giới phân loại 2 chiều và xác suất từng điểm"
+  buoi: "Buổi 5"
+  mo_phong: "Kéo hệ số β0, β1 và ngưỡng τ. Hàm sigmoid ép giá trị thành xác suất từ 0 đến 1; đổi τ làm ranh giới phân loại dịch chuyển trên mặt phẳng"
+  rut_ra: "Phân loại luôn qua hai bước: tính score rồi so với ngưỡng"
   trang_thai: chua
-- stt: 11
-  slug: knn
-  ten: "k láng giềng gần nhất (kNN)"
-  mo_phong: "Bấm đặt điểm mới, hiện k láng giềng và kết quả bỏ phiếu; đổi k, xem vùng quyết định"
-  trang_thai: chua
-- stt: 12
-  slug: cay-quyet-dinh
-  ten: "Cây quyết định"
-  mo_phong: "Từng bước tách nút theo Gini, vẽ đường cắt trên mặt phẳng và cây tương ứng; giới hạn độ sâu"
-  trang_thai: chua
-- stt: 13
-  slug: random-forest
-  ten: "Random Forest và Bagging"
-  mo_phong: "Sinh nhiều cây trên các mẫu bootstrap khác nhau, mỗi cây dự báo, bỏ phiếu/tính trung bình; tăng số cây thấy dự báo ổn định"
-  trang_thai: chua
-- stt: 14
-  slug: boosting
-  ten: "Boosting (AdaBoost, Gradient Boosting)"
-  mo_phong: "Từng vòng thêm một cây nhỏ sửa phần sai của mô hình trước; trọng số điểm sai phóng to; lỗi giảm theo vòng"
-  trang_thai: chua
-- stt: 15
-  slug: mang-no-ron-mlp
-  ten: "Mạng nơ-ron truyền thẳng (MLP)"
-  mo_phong: "Bài toán XOR: đổi số nơ-ron ẩn và hàm kích hoạt, xem ranh giới quyết định thay đổi khi huấn luyện"
-  trang_thai: chua
-- stt: 16
-  slug: k-means
-  ten: "Phân cụm K-means"
-  mo_phong: "Từng vòng gán điểm về tâm gần nhất rồi cập nhật tâm; đổi K và điểm khởi tạo"
-  trang_thai: chua
-- stt: 17
-  slug: danh-gia-phan-cum-silhouette
-  ten: "Đánh giá phân cụm: Elbow và Silhouette"
-  mo_phong: "Chạy K từ 2 đến 8, vẽ SSE (elbow) và Silhouette trung bình; biểu đồ silhouette từng điểm"
-  trang_thai: chua
-- stt: 18
+- stt: 8
+  chang: 2
   slug: ma-tran-nham-lan
   ten: "Ma trận nhầm lẫn, Precision, Recall, F1"
-  mo_phong: "Kéo ngưỡng, ô TP/FP/FN/TN cập nhật; Precision, Recall, F1 đổi theo"
+  buoi: "Buổi 5"
+  mo_phong: "Kéo tỷ lệ vỡ nợ xuống 5% với mô hình 'đoán tất cả không vỡ nợ' (accuracy 95%, recall 0%), rồi điều chỉnh số ca dự báo dương; các ô TP/FP/FN/TN và Precision, Recall, F1 đổi theo"
+  rut_ra: "Bẫy accuracy trên dữ liệu lệch; đánh đổi giữa bắt đủ (recall) và bắt đúng (precision)"
   trang_thai: chua
-- stt: 19
+- stt: 9
+  chang: 2
   slug: roc-auc
   ten: "Đường ROC và AUC"
-  mo_phong: "Hai phân phối điểm số của nhóm tốt/xấu, kéo độ chồng lấn; điểm trên đường ROC chạy theo ngưỡng; AUC cập nhật"
+  buoi: "Buổi 5, 6, 10"
+  mo_phong: "Quét ngưỡng từ 1 xuống 0 trên hai phân phối điểm số chồng lấn; mỗi ngưỡng là một điểm (FPR, TPR) trên ROC; kéo hai phân phối xa nhau thì AUC tiến về 1"
+  rut_ra: "AUC đo khả năng xếp hạng trên mọi ngưỡng, không gắn với một ngưỡng cố định"
   trang_thai: chua
-- stt: 20
+- stt: 10
+  chang: 2
   slug: chon-nguong-theo-chi-phi
   ten: "Chọn ngưỡng theo chi phí"
-  mo_phong: "Nhập chi phí FN và FP, đường tổng chi phí theo ngưỡng, đánh dấu ngưỡng tối ưu; so với ngưỡng 0,5"
+  buoi: "Buổi 5, 6"
+  mo_phong: "Nhập chi phí bỏ sót (FN) và báo nhầm (FP), kéo ngưỡng trên hai mô hình: AUC cao dùng ngưỡng 0,5 và AUC thấp hơn chút nhưng tối ưu ngưỡng. Khi FN đắt gấp 5 lần FP, đáy đường tổng chi phí dịch về bên trái"
+  rut_ra: "Ngưỡng 0,5 không phải mặc định đúng; chọn sai ngưỡng có thể xóa lợi thế của mô hình tốt"
+  trang_thai: chua
+- stt: 11
+  chang: 2
+  slug: mat-can-bang-lop-smote
+  ten: "Mất cân bằng lớp: đổi ngưỡng và SMOTE"
+  buoi: "Buổi 5, 6"
+  mo_phong: "Dữ liệu lệch 95/5; chuyển giữa 3 cách: giữ nguyên và đổi ngưỡng, SMOTE ngoài fold, SMOTE trong fold. Thấy SMOTE tạo điểm trên đoạn nối láng giềng, đẩy xác suất dự báo lên; SMOTE ngoài fold gây rò rỉ"
+  rut_ra: "SMOTE chỉ làm trong fold; đổi ngưỡng thường là cách nên thử đầu tiên"
+  trang_thai: chua
+
+# ---------- Chặng 3: Thuật toán có giám sát nâng cao ----------
+- stt: 12
+  chang: 3
+  slug: knn
+  ten: "k láng giềng gần nhất (kNN)"
+  buoi: "Buổi 6"
+  mo_phong: "Đặt một điểm khách hàng mới trên mặt phẳng và kéo k từ 1 đến 30; vòng tròn k láng giềng nở ra; k = 1 cho ranh giới lởm chởm, k quá lớn cho ranh giới phẳng lì"
+  rut_ra: "Cơ chế bỏ phiếu cục bộ và cách k điều khiển đánh đổi bias–variance"
+  trang_thai: chua
+- stt: 13
+  chang: 3
+  slug: cay-quyet-dinh
+  ten: "Cây quyết định"
+  buoi: "Buổi 6"
+  mo_phong: "Kéo độ sâu tối đa, so sánh cắt tỉa trước và cắt tỉa sau. Mỗi nút cắt mặt phẳng thành hình chữ nhật; cây quá sâu tạo ô nhỏ ôm từng điểm nhiễu"
+  rut_ra: "Cây chọn điểm chia cho nhánh thuần nhất nhất; dễ giải thích nhưng dễ quá khớp nếu không cắt tỉa"
+  trang_thai: chua
+- stt: 14
+  chang: 3
+  slug: random-forest
+  ten: "Random Forest, Bagging và bootstrap"
+  buoi: "Buổi 6"
+  mo_phong: "Bấm 'Trồng thêm cây' từ 1 đến 50, mỗi cây học trên một mẫu bootstrap (thấy điểm bị lấy lặp và điểm bị bỏ ra); bật/tắt chọn ngẫu nhiên biến ở mỗi nút để phân biệt Bagging với RF. Từng cây rất hỗn loạn nhưng ranh giới bỏ phiếu chung mượt và ổn định"
+  rut_ra: "Hội đồng cây chỉ mạnh khi các cây khác nhau; RF giảm phương sai"
+  trang_thai: chua
+- stt: 15
+  chang: 3
+  slug: boosting
+  ten: "Boosting (AdaBoost, Gradient Boosting)"
+  buoi: "Buổi 6"
+  mo_phong: "Chạy từng vòng và chỉnh learning rate. Sau mỗi vòng, điểm đoán sai phóng to; cây nông tiếp theo tập trung sửa đúng các điểm đó; chạy quá nhiều vòng thì bắt đầu bám nhiễu"
+  rut_ra: "RF song song giảm phương sai, Boosting tuần tự sửa lỗi giảm chệch"
+  trang_thai: chua
+- stt: 16
+  chang: 3
+  slug: mang-no-ron-mlp
+  ten: "Mạng nơ-ron truyền thẳng (MLP)"
+  buoi: "Buổi 10"
+  mo_phong: "Bài toán XOR: đổi số nút ẩn, bật/tắt ReLU, chỉnh learning_rate_init và alpha, huấn luyện theo từng epoch. Không có hàm phi tuyến thì chỉ vẽ được đường thẳng; learning rate quá lớn làm mất mát nhảy loạn; alpha lớn làm ranh giới mượt"
+  rut_ra: "Vai trò của tính phi tuyến, cập nhật trọng số từng bước và điều chuẩn"
+  trang_thai: chua
+
+# ---------- Chặng 4: Không giám sát, tinh gọn biến và đạo đức ----------
+- stt: 17
+  chang: 4
+  slug: k-means
+  ten: "Phân cụm K-means và ảnh hưởng của khởi tạo"
+  buoi: "Buổi 7"
+  mo_phong: "Chạy từng bước 'gán cụm → dời tâm', bấm 'Đổi seed khởi tạo' trên dữ liệu có cụm không đều. Hai seed có thể ra hai cách chia khác nhau; K-means cắt đôi cụm hình dài hoặc hình vòng"
+  rut_ra: "K-means là thuật toán tham lam, chỉ hợp cụm dạng cầu; cần chạy nhiều lần khởi tạo và kiểm tra độ ổn định"
+  trang_thai: chua
+- stt: 18
+  chang: 4
+  slug: danh-gia-phan-cum-silhouette
+  ten: "Đánh giá phân cụm: Elbow và Silhouette"
+  buoi: "Buổi 7"
+  mo_phong: "Kéo số cụm k, rồi bấm 'Thêm 5 điểm ngoại lai' và so 'chỉ chuẩn hóa' với 'log + chuẩn hóa'. Không log thì 5 điểm ngoại lai thành một cụm riêng, Silhouette cao vống; có log thì 2 cụm cân đối nhưng Silhouette thấp hơn"
+  rut_ra: "Không so Silhouette giữa hai cách tiền xử lý khác nhau; phải xem kèm kích thước cụm"
+  trang_thai: chua
+- stt: 19
+  chang: 4
+  slug: phan-cum-phan-cap
+  ten: "Phân cụm phân cấp (Hierarchical)"
+  buoi: "Buổi 7"
+  mo_phong: "Kéo đường cắt ngang qua dendrogram ở các độ cao khác nhau và đổi cách nối cụm (single, complete, Ward). Hạ đường cắt thì số cụm tăng mà không phải chạy lại; single linkage tạo hiệu ứng dây chuyền"
+  rut_ra: "Không cần chọn trước k và nhìn được cấu trúc lồng nhau; khác K-means ở chỗ không gán được điểm mới"
+  trang_thai: chua
+- stt: 20
+  chang: 4
+  slug: pca
+  ten: "Phân tích thành phần chính (PCA)"
+  buoi: "Buổi 8"
+  mo_phong: "Xoay một trục qua tâm đám mây điểm 2 chiều, xem đồng thời phương sai dọc trục và độ dài các đoạn chiếu vuông góc. Đúng hướng PC1 thì phương sai lớn nhất và sai số tái tạo nhỏ nhất"
+  rut_ra: "Bản chất hình học của PCA và phần thông tin mất đi khi giảm chiều"
   trang_thai: chua
 - stt: 21
-  slug: mat-can-bang-lop-smote
-  ten: "Mất cân bằng lớp và SMOTE"
-  mo_phong: "Lớp thiểu số ít điểm; minh họa SMOTE tạo điểm mới trên đoạn nối các láng giềng; accuracy so với recall"
+  chang: 4
+  slug: lua-chon-bien
+  ten: "Lựa chọn biến (Filter, Wrapper, Embedded)"
+  buoi: "Buổi 9"
+  mo_phong: "Thêm biến nhiễu, biến dư thừa tương quan cao và một biến chỉ biết sau kết quả (rò rỉ hậu kiểm), rồi chạy Filter, chọn tiến và Lasso. Biến hậu kiểm đứng đầu bảng xếp hạng; biến nhiễu làm kNN tụt điểm còn Lasso tự loại"
+  rut_ra: "Sàng lọc nghiệp vụ phải đi trước kỹ thuật; chọn biến giữ tên biến gốc nên dễ giải thích hơn PCA"
   trang_thai: chua
 - stt: 22
-  slug: sinh-so-ngau-nhien-bootstrap
-  ten: "Sinh số ngẫu nhiên, random_state và bootstrap"
-  mo_phong: "Bộ sinh số giả ngẫu nhiên với seed; lấy mẫu bootstrap có hoàn lại nhiều lần, phân phối của trung bình mẫu hiện dần"
+  chang: 4
+  slug: dao-duc-cong-bang-bien-dai-dien
+  ten: "Đạo đức, công bằng và biến đại diện"
+  buoi: "Buổi 1, 9, 10"
+  mo_phong: "Dữ liệu tự sinh: bỏ cột nhóm nhạy cảm nhưng vẫn giữ một biến tương quan chặt với nó (ví dụ khu vực sống), rồi chạy mô hình. Tỷ lệ bỏ sót và từ chối giữa hai nhóm vẫn chênh lệch dù đã xóa biến nhạy cảm"
+  rut_ra: "Xóa biến nhạy cảm không tự bảo đảm công bằng; phải đo sai số theo từng nhóm"
   trang_thai: chua
