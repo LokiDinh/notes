@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rò rỉ dữ liệu và Pipeline</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f8fafc;color:#0f172a;padding:12px;line-height:1.4}
+.app{max-width:980px;margin:0 auto;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;box-shadow:0 1px 4px rgba(15,23,42,.05)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid #f1f5f9}
+.title h1{font-size:17px;font-weight:700;color:#0f172a}
+.title p{font-size:12px;color:#64748b;margin-top:1px}
+.actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.seed-tag{font-size:12px;background:#f1f5f9;color:#334155;padding:4px 9px;border-radius:6px;font-weight:600;font-variant-numeric:tabular-nums}
+button{font:inherit;font-size:12px;font-weight:600;padding:6px 11px;border-radius:7px;border:1px solid #cbd5e1;background:#fff;color:#1e293b;cursor:pointer;transition:.15s}
+button:hover{background:#f1f5f9;border-color:#94a3b8}
+button.primary{background:#0f172a;color:#fff;border-color:#0f172a}
+button.primary:hover{background:#1e293b}
+.controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;background:#f8fafc;padding:9px 11px;border-radius:9px;border:1px solid #e2e8f0}
+.seg{display:flex;gap:4px;background:#e2e8f0;padding:3px;border-radius:8px;flex-wrap:wrap}
+.seg button{border:none;background:transparent;color:#475569;padding:6px 10px;border-radius:6px;font-size:12px}
+.seg button.act-wrong{background:#dc2626;color:#fff;box-shadow:0 1px 2px rgba(220,38,38,.3)}
+.seg button.act-right{background:#0d9488;color:#fff;box-shadow:0 1px 2px rgba(13,148,136,.3)}
+.sliders{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.sl{display:flex;align-items:center;gap:6px;font-size:12px;color:#334155}
+.sl b{min-width:34px;text-align:right;font-variant-numeric:tabular-nums;color:#0f172a}
+input[type=range]{width:96px;accent-color:#0f172a;cursor:pointer}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;margin-top:8px}
+.card{border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;background:#fff;display:flex;flex-direction:column}
+.card-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
+.card-h h2{font-size:13px;font-weight:700;color:#1e293b}
+.sub{font-size:11px;color:#64748b}
+.kpi{display:flex;align-items:baseline;gap:8px;margin:2px 0 6px}
+.kpi-val{font-size:28px;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums;line-height:1}
+.kpi-val.wrong{color:#dc2626}
+.kpi-val.right{color:#0d9488}
+.badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px}
+.badge.wrong{background:#fee2e2;color:#b91c1c}
+.badge.right{background:#ccfbf1;color:#0f766e}
+svg{width:100%;display:block;overflow:visible}
+.comment{margin-top:10px;padding:8px 11px;border-radius:8px;font-size:12.5px;font-weight:500;border-left:4px solid #dc2626;background:#fef2f2;color:#7f1d1d}
+.comment.right{border-left-color:#0d9488;background:#f0fdfa;color:#134e4a}
+.note{margin-top:8px;padding:9px 12px;border-radius:8px;background:#eff6ff;border:1px solid #bfdbfe;font-size:12px;color:#1e3a8a}
+.note strong{color:#1d4ed8}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="title">
+      <h1>Rò rỉ dữ liệu và Pipeline</h1>
+      <p>Dữ liệu tự sinh toàn nhiễu: n = 100 quan sát, nhãn y ngẫu nhiên 50/50, p biến N(0,1) độc lập với y</p>
+    </div>
+    <div class="actions">
+      <span class="seed-tag" id="seedTag">Seed: 42</span>
+      <button id="btnSeed">Đổi seed</button>
+      <button class="primary" id="btn30">Chạy 30 seed</button>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Chọn cách làm">
+      <button id="mWrong" class="act-wrong">Sai: chọn biến trên toàn bộ dữ liệu rồi mới CV</button>
+      <button id="mRight">Đúng: chọn biến trong từng fold (Pipeline)</button>
+    </div>
+    <div class="sliders">
+      <label class="sl">Biến nhiễu p:<input type="range" id="slP" min="100" max="2000" step="50" value="1000"><b id="valP">1000</b></label>
+      <label class="sl">Chọn k biến:<input type="range" id="slK" min="5" max="50" step="1" value="10"><b id="valK">10</b></label>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-h">
+        <h2>AUC kiểm định chéo 5-fold</h2>
+        <span class="sub" id="foldSub">Điểm = tổng k biến × dấu tương quan</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-val wrong" id="kpiVal">0,000</span>
+        <span class="badge wrong" id="kpiBadge">Rò rỉ dữ liệu</span>
+        <span class="sub" id="kpiSd"></span>
+      </div>
+      <svg id="barSvg" viewBox="0 0 430 225" height="225"></svg>
+    </div>
+
+    <div class="card">
+      <div class="card-h">
+        <h2>So sánh 30 seed (AUC trung bình)</h2>
+        <span class="sub" id="stripSub">Đang chờ chạy...</span>
+      </div>
+      <svg id="stripSvg" viewBox="0 0 380 262" height="262"></svg>
+    </div>
+  </div>
+
+  <div class="comment" id="commentBox"></div>
+
+  <div class="note">
+    <strong>Điều cần thấy:</strong> Rò rỉ dữ liệu làm kết quả kiểm định đẹp giả tạo đến mức nào; dữ liệu không có tín hiệu mà vẫn ra AUC cao nếu bước chọn biến đã nhìn thấy nhãn của tập kiểm tra.
+  </div>
+</div>
+
+<script>
+(() => {
+  const N = 100, FOLDS = 5;
+  let state = { mode: 'wrong', seed: 42, p: 1000, k: 10, batchStart: 1, single: null, batch: null };
+
+  const $ = id => document.getElementById(id);
+  const fmt = (v, d = 3) => v.toFixed(d).replace('.', ',');
+
+  function mulberry32(a) {
+    return () => {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function makeRandn(rng) {
+    let sp = null;
+    return () => {
+      if (sp !== null) { const v = sp; sp = null; return v; }
+      let u = 0, v = 0;
+      while (u === 0) u = rng();
+      while (v === 0) v = rng();
+      const r = Math.sqrt(-2 * Math.log(u)), th = 6.283185307179586 * v;
+      sp = r * Math.sin(th);
+      return r * Math.cos(th);
+    };
+  }
+
+  function calcAUC(scores, labels) {
+    const pos = [], neg = [];
+    for (let i = 0; i < labels.length; i++) (labels[i] ? pos : neg).push(scores[i]);
+    let w = 0;
+    for (let i = 0; i < pos.length; i++) {
+      const pi = pos[i];
+      for (let j = 0; j < neg.length; j++) {
+        if (pi > neg[j]) w += 1;
+        else if (pi === neg[j]) w += 0.5;
+      }
+    }
+    return w / (pos.length * neg.length);
+  }
+
+  function topK(rArr, k) {
+    const idx = new Int32Array(k), abs = new Float32Array(k);
+    let mp = 0, mv = -1;
+    for (let j = 0; j < rArr.length; j++) {
+      const a = Math.abs(rArr[j]);
+      if (j < k) {
+        idx[j] = j; abs[j] = a;
+        if (j === k - 1) {
+          mv = abs[0]; mp = 0;
+          for (let m = 1; m < k; m++) if (abs[m] < mv) { mv = abs[m]; mp = m; }
+        }
+      } else if (a > mv) {
+        idx[mp] = j; abs[mp] = a;
+        mv = abs[0]; mp = 0;
+        for (let m = 1; m < k; m++) if (abs[m] < mv) { mv = abs[m]; mp = m; }
+      }
+    }
+    return idx;
+  }
+
+  function evalSeed(seed, p, k) {
+    const rng = mulberry32(seed), randn = makeRandn(rng);
+    const perm = new Int32Array(N);
+    for (let i = 0; i < N; i++) perm[i] = i;
+    for (let i = N - 1; i > 0; i--) {
+      const j = (rng() * (i + 1)) | 0, tmp = perm[i];
+      perm[i] = perm[j]; perm[j] = tmp;
+    }
+    const y = new Uint8Array(N), fold = new Uint8Array(N);
+    const foldIdx = Array.from({ length: FOLDS }, () => []);
+    for (let t = 0; t < N; t++) {
+      const i = perm[t], cls = t < 50 ? 1 : 0, f = (t < 50 ? t : t - 50) % FOLDS;
+      y[i] = cls; fold[i] = f; foldIdx[f].push(i);
+    }
+
+    const X = new Float32Array(p * N);
+    const allR = new Float32Array(p);
+    const foldR = Array.from({ length: FOLDS }, () => new Float32Array(p));
+    const sx = new Float64Array(FOLDS), sx2 = new Float64Array(FOLDS), sxy = new Float64Array(FOLDS);
+
+    for (let j = 0; j < p; j++) {
+      sx.fill(0); sx2.fill(0); sxy.fill(0);
+      const base = j * N;
+      for (let i = 0; i < N; i++) {
+        const v = randn(), f = fold[i];
+        X[base + i] = v;
+        sx[f] += v; sx2[f] += v * v;
+        if (y[i]) sxy[f] += v;
+      }
+      let tsx = 0, tsx2 = 0, tsxy = 0;
+      for (let f = 0; f < FOLDS; f++) { tsx += sx[f]; tsx2 += sx2[f]; tsxy += sxy[f]; }
+      allR[j] = (N * tsxy - 50 * tsx) / (50 * Math.sqrt(Math.max(1e-12, N * tsx2 - tsx * tsx)));
+      for (let f = 0; f < FOLDS; f++) {
+        const tx = tsx - sx[f], tx2 = tsx2 - sx2[f], txy = tsxy - sxy[f];
+        foldR[f][j] = (80 * txy - 40 * tx) / (40 * Math.sqrt(Math.max(1e-12, 80 * tx2 - tx * tx)));
+      }
+    }
+
+    const selAll = topK(allR, k);
+    const signAll = new Int8Array(k);
+    for (let m = 0; m < k; m++) signAll[m] = allR[selAll[m]] >= 0 ? 1 : -1;
+
+    const aucWrong = [], aucRight = [];
+    for (let f = 0; f < FOLDS; f++) {
+      const idxs = foldIdx[f], mLen = idxs.length;
+      const scW = new Float64Array(mLen), scR = new Float64Array(mLen), lab = new Uint8Array(mLen);
+      const selF = topK(foldR[f], k);
+      const signF = new Int8Array(k);
+      for (let m = 0; m < k; m++) signF[m] = foldR[f][selF[m]] >= 0 ? 1 : -1;
+
+      for (let t = 0; t < mLen; t++) {
+        const i = idxs[t];
+        lab[t] = y[i];
+        let sW = 0, sR = 0;
+        for (let m = 0; m < k; m++) {
+          sW += signAll[m] * X[selAll[m] * N + i];
+          sR += signF[m] * X[selF[m] * N + i];
+        }
+        scW[t] = sW; scR[t] = sR;
+      }
+      aucWrong.push(calcAUC(scW, lab));
+      aucRight.push(calcAUC(scR, lab));
+    }
+    const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
+    const sd = (a, m) => Math.sqrt(a.reduce((s, v) => s + (v - m) ** 2, 0) / a.length);
+    const mw = mean(aucWrong), mr = mean(aucRight);
+    return { aucWrong, meanWrong: mw, sdWrong: sd(aucWrong, mw), aucRight, meanRight: mr, sdRight: sd(aucRight, mr) };
+  }
+
+  function renderBars() {
+    const d = state.single, isW = state.mode === 'wrong';
+    const aucs = isW ? d.aucWrong : d.aucRight;
+    const mean = isW ? d.meanWrong : d.meanRight;
+    const sd = isW ? d.sdWrong : d.sdRight;
+    const col = isW ? '#ef4444' : '#14b8a6';
+    const colDark = isW ? '#b91c1c' : '#0f766e';
+
+    $('kpiVal').textContent = fmt(mean, 3);
+    $('kpiVal').className = 'kpi-val ' + (isW ? 'wrong' : 'right');
+    $('kpiBadge').textContent = isW ? 'Ảo do rò rỉ' : 'Trung thực (Pipeline)';
+    $('kpiBadge').className = 'badge ' + (isW ? 'wrong' : 'right');
+    $('kpiSd').textContent = `TB ± ĐLC: ${fmt(mean, 3)} ± ${fmt(sd, 3)}`;
+
+    const L = 38, R = 418, T = 16, B = 196, H = B - T;
+    const yPos = v => B - v * H;
+    let out = '';
+    [0, 0.25, 0.5, 0.75, 1].forEach(v => {
+      const y = yPos(v);
+      const isHalf = v === 0.5;
+      out += `<line x1="${L}" y1="${y}" x2="${R}" y2="${y}" stroke="${isHalf ? '#475569' : '#e2e8f0'}" stroke-width="${isHalf ? 1.5 : 1}" ${isHalf ? 'stroke-dasharray="5,4"' : ''}/>`;
+      out += `<text x="${L - 6}" y="${y + 4}" text-anchor="end" font-size="11" fill="${isHalf ? '#334155' : '#64748b'}" font-weight="${isHalf ? 700 : 400}">${fmt(v, 2)}</text>`;
+    });
+    out += `<text x="${R - 2}" y="${yPos(0.5) - 5}" text-anchor="end" font-size="10.5" fill="#475569" font-weight="600">Mốc 0,5 (đoán ngẫu nhiên)</text>`;
+
+    const step = (R - L) / FOLDS, bw = Math.min(48, step * 0.58);
+    aucs.forEach((v, i) => {
+      const cx = L + step * (i + 0.5), x = cx - bw / 2, y = yPos(v), h = Math.max(2, B - y);
+      out += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="5" fill="${col}" opacity="0.88"/>`;
+      out += `<text x="${cx.toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${colDark}">${fmt(v, 2)}</text>`;
+      out += `<text x="${cx.toFixed(1)}" y="${B + 16}" text-anchor="middle" font-size="11.5" fill="#334155">Fold ${i + 1}</text>`;
+    });
+
+    const ym = yPos(mean);
+    out += `<line x1="${L}" y1="${ym.toFixed(1)}" x2="${R}" y2="${ym.toFixed(1)}" stroke="${colDark}" stroke-width="2"/>`;
+    out += `<rect x="${L + 4}" y="${(ym - 16).toFixed(1)}" width="84" height="15" rx="3" fill="#fff" opacity="0.9"/>`;
+    out += `<text x="${L + 8}" y="${(ym - 5).toFixed(1)}" font-size="10.5" font-weight="700" fill="${colDark}">TB = ${fmt(mean, 3)}</text>`;
+    $('barSvg').innerHTML = out;
+
+    const diff = mean - 0.5;
+    const cm = $('commentBox');
+    cm.className = 'comment' + (isW ? '' : ' right');
+    cm.textContent = isW
+      ? `Cách SAI: Chọn ${state.k}/${state.p} biến trên toàn bộ 100 dòng trước khi CV khiến AUC trung bình vọt lên ${fmt(mean, 3)} (${diff >= 0 ? '+' : ''}${fmt(diff, 3)} so với 0,5) dù dữ liệu 100% là nhiễu.`
+      : `Cách ĐÚNG (Pipeline): Chỉ chọn ${state.k}/${state.p} biến trong phần train (80 dòng) của mỗi fold cho AUC trung bình ${fmt(mean, 3)} — sát mốc 0,5, phản ánh đúng dữ liệu không có tín hiệu.`;
+  }
+
+  function renderStrip() {
+    const b = state.batch;
+    const L = 18, R = 364, T = 26, B = 228;
+    const minX = 0.2, maxX = 1.0;
+    const xPos = v => L + ((Math.max(minX, Math.min(maxX, v)) - minX) / (maxX - minX)) * (R - L);
+
+    let out = '';
+    [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0].forEach(v => {
+      const x = xPos(v), isH = Math.abs(v - 0.5) < 1e-6;
+      out += `<line x1="${x.toFixed(1)}" y1="${T}" x2="${x.toFixed(1)}" y2="${B}" stroke="${isH ? '#475569' : '#f1f5f9'}" stroke-width="${isH ? 1.5 : 1}" ${isH ? 'stroke-dasharray="5,4"' : ''}/>`;
+      if (Math.round(v * 10) % 2 === 0 || isH)
+        out += `<text x="${x.toFixed(1)}" y="${B + 16}" text-anchor="middle" font-size="11" fill="${isH ? '#334155' : '#64748b'}" font-weight="${isH ? 700 : 400}">${fmt(v, 1)}</text>`;
+    });
+    out += `<text x="${xPos(0.5).toFixed(1)}" y="${T - 7}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">0,5 (đoán mò)</text>`;
+
+    const drawTrack = (vals, yMid, label, col, colDark) => {
+      const mean = vals.reduce((s, v) => s + v, 0) / vals.length;
+      const mn = Math.min(...vals), mx = Math.max(...vals);
+      out += `<rect x="${L}" y="${yMid - 30}" width="${R - L}" height="60" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>`;
+      out += `<text x="${L + 8}" y="${yMid - 36}" font-size="11.5" font-weight="700" fill="${colDark}">${label}</text>`;
+      out += `<text x="${R - 4}" y="${yMid - 36}" text-anchor="end" font-size="11" fill="#475569">TB: <tspan font-weight="700" fill="${colDark}">${fmt(mean, 3)}</tspan> (${fmt(mn, 2)}–${fmt(mx, 2)})</text>`;
+      vals.forEach((v, i) => {
+        const cx = xPos(v), jit = (((i * 7) % 11) - 5) * 3.6;
+        out += `<circle cx="${cx.toFixed(1)}" cy="${(yMid + jit).toFixed(1)}" r="4.2" fill="${col}" opacity="0.72" stroke="#fff" stroke-width="0.8"/>`;
+      });
+      const xm = xPos(mean);
+      out += `<line x1="${xm.toFixed(1)}" y1="${yMid - 26}" x2="${xm.toFixed(1)}" y2="${yMid + 26}" stroke="${colDark}" stroke-width="2.5"/>`;
+      out += `<polygon points="${xm.toFixed(1)},${yMid - 29} ${(xm - 4.5).toFixed(1)},${yMid - 23} ${(xm + 4.5).toFixed(1)},${yMid - 23}" fill="${colDark}"/>`;
+    };
+
+    drawTrack(b.wrong, 82, 'Sai: chọn biến trước CV', '#ef4444', '#b91c1c');
+    drawTrack(b.right, 182, 'Đúng: Pipeline trong từng fold', '#14b8a6', '#0f766e');
+    out += `<text x="${(L + R) / 2}" y="${B + 31}" text-anchor="middle" font-size="11" fill="#64748b">AUC trung bình 5-fold (mỗi chấm = 1 seed)</text>`;
+
+    $('stripSvg').innerHTML = out;
+    $('stripSub').textContent = `p = ${b.p}, k = ${b.k} (seed ${b.start}–${b.start + 29})`;
+  }
+
+  function runSingle() {
+    $('seedTag').textContent = 'Seed: ' + state.seed;
+    state.single = evalSeed(state.seed, state.p, state.k);
+    renderBars();
+  }
+
+  function runBatch(advance = false) {
+    if (advance) state.batchStart += 30;
+    const wrong = [], right = [];
+    for (let i = 0; i < 30; i++) {
+      const r = evalSeed(state.batchStart + i, state.p, state.k);
+      wrong.push(r.meanWrong); right.push(r.meanRight);
+    }
+    state.batch = { wrong, right, p: state.p, k: state.k, start: state.batchStart };
+    renderStrip();
+  }
+
+  $('mWrong').onclick = () => {
+    state.mode = 'wrong';
+    $('mWrong').className = 'act-wrong'; $('mRight').className = '';
+    renderBars();
+  };
+  $('mRight').onclick = () => {
+    state.mode = 'right';
+    $('mRight').className = 'act-right'; $('mWrong').className = '';
+    renderBars();
+  };
+  $('btnSeed').onclick = () => { state.seed = (state.seed * 1664525 + 1013904223) % 9973 + 1; runSingle(); };
+  $('btn30').onclick = () => runBatch(true);
+  $('slP').oninput = e => { state.p = +e.target.value; $('valP').textContent = state.p; runSingle(); };
+  $('slK').oninput = e => { state.k = +e.target.value; $('valK').textContent = state.k; runSingle(); };
+
+  runSingle();
+  runBatch(false);
+})();
+</script>
+</body>
+</html>
