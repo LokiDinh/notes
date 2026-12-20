@@ -18,7 +18,9 @@ Sơ đồ các giai đoạn và bước thực hiện (kể cả các bước ch
 
 ## Kiến thức
 
-_Sắp bổ sung._
+**[Tổng hợp kiến thức toàn môn theo quy trình ↗]({{ '/thong-ke-kinh-te/khdl-ung-dung/kien-thuc/' | relative_url }})**
+
+Kiến thức 11 buổi được sắp lại theo mạch một dự án khoa học dữ liệu, không theo thứ tự buổi: định vị bài toán và chống rò rỉ dữ liệu → khám phá, tiền xử lý, PCA và chọn biến → hồi quy, phân loại, mạng nơ-ron → phân cụm → đánh giá mô hình, chọn ngưỡng theo chi phí và đạo đức triển khai. Mỗi mục ghi nguồn (buổi nào) và liên hệ với các mục khác; cuối bài có bảng tra cứu nhanh scikit-learn.
 
 ## Ôn thi
 
