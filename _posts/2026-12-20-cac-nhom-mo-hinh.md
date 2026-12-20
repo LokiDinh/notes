@@ -8,6 +8,7 @@ tags: [kiến thức tự tìm hiểu, mô hình kinh tế lượng, kiểm đ�
 toc: true
 toc_label: "Nội dung"
 toc_sticky: true
+classes: wide
 ---
 
 {% raw %}
@@ -585,6 +586,10 @@ Hãy chạy kiểm định `Diebold-Mariano` (mục 2.4) trên sai số dự bá
 ## Phần 3. Bảng tra cứu tổng hợp
 
 Khi có dữ liệu trong tay, hãy đi qua bốn câu hỏi ở Phần 1 để chọn nhánh. Bảng này chỉ là điểm khởi đầu, không phải luật cứng. Một đề tài thực tế thường nối nhiều nhánh, như phân cụm khách hàng (2.8) rồi đo tác động khuyến mãi từng cụm (2.5).
+
+![Cây quyết định chọn nhóm mô hình](/notes/assets/img/cay-chon-mo-hinh.svg)
+
+*Cây quyết định: đi từ trên xuống, trả lời lần lượt từng câu hỏi để tới nhóm mô hình phù hợp. Số ở cuối mỗi ô là mục tương ứng trong Phần 2; bảng bên dưới cho biết cần báo cáo kiểm định nào.*
 
 | Dạng dữ liệu, kiểu biến `Y` và câu hỏi | Nhóm | Mô hình tiêu biểu | Kiểm định và chỉ số cốt lõi cần báo cáo |
 | :--- | :--- | :--- | :--- |
