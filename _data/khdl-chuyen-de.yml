@@ -1,0 +1,112 @@
+# Danh sách chuyên đề KHDL, mỗi ngày việc định kỳ làm 1 chủ đề có trang_thai "chua" đầu tiên.
+# trang_thai: chua | xong | loi. Sửa thứ tự hoặc thêm chủ đề ngay trong file này.
+- stt: 1
+  slug: ro-ri-du-lieu-pipeline
+  ten: "Rò rỉ dữ liệu và Pipeline"
+  mo_phong: "So sánh điểm xác thực chéo khi chuẩn hóa/điền thiếu TRƯỚC và SAU khi chia dữ liệu; thanh trượt mức rò rỉ, thấy điểm ảo tăng"
+  trang_thai: chua
+- stt: 2
+  slug: xac-thuc-cheo
+  ten: "Xác thực chéo (k-fold, StratifiedKFold)"
+  mo_phong: "Chia bộ dữ liệu thành k phần có màu, chạy từng vòng train/validation, điểm từng fold và điểm trung bình; đổi k"
+  trang_thai: chua
+- stt: 3
+  slug: chuan-hoa-du-lieu
+  ten: "Chuẩn hóa dữ liệu (StandardScaler, MinMax)"
+  mo_phong: "Hai biến khác thang đo, khoảng cách kNN thay đổi khi bật/tắt chuẩn hóa; điểm láng giềng gần nhất đổi theo"
+  trang_thai: chua
+- stt: 4
+  slug: kham-pha-du-lieu-eda
+  ten: "Khám phá dữ liệu (EDA)"
+  mo_phong: "Bộ dữ liệu mẫu tự sinh; chọn biến để xem histogram, boxplot, ngoại lai, ma trận tương quan"
+  trang_thai: chua
+- stt: 5
+  slug: pca
+  ten: "Phân tích thành phần chính (PCA)"
+  mo_phong: "Đám mây điểm 2 chiều, kéo độ tương quan; vẽ trục PC1, PC2 và % phương sai giải thích; chiếu điểm lên PC1"
+  trang_thai: chua
+- stt: 6
+  slug: lua-chon-bien
+  ten: "Lựa chọn biến (Filter, Wrapper, Embedded)"
+  mo_phong: "Chạy chọn biến tiến từng bước: mỗi bước thêm biến tốt nhất, điểm CV thay đổi; so với Lasso"
+  trang_thai: chua
+- stt: 7
+  slug: hoi-quy-tuyen-tinh-ols
+  ten: "Hồi quy tuyến tính và OLS"
+  mo_phong: "Kéo thả điểm, đường hồi quy cập nhật; hiện phần dư và tổng bình phương sai số"
+  trang_thai: chua
+- stt: 8
+  slug: ridge-lasso
+  ten: "Điều chuẩn Ridge và Lasso"
+  mo_phong: "Thanh trượt alpha, các hệ số co dần; Lasso đẩy hệ số về 0, Ridge co đều"
+  trang_thai: chua
+- stt: 9
+  slug: bias-variance-qua-khop
+  ten: "Bias–variance và quá khớp"
+  mo_phong: "Khớp đa thức bậc 1–15 lên dữ liệu nhiễu; đường lỗi train và validation theo độ phức tạp"
+  trang_thai: chua
+- stt: 10
+  slug: logistic-regression
+  ten: "Hồi quy Logistic"
+  mo_phong: "Đường sigmoid, kéo hệ số; ranh giới phân loại 2 chiều và xác suất từng điểm"
+  trang_thai: chua
+- stt: 11
+  slug: knn
+  ten: "k láng giềng gần nhất (kNN)"
+  mo_phong: "Bấm đặt điểm mới, hiện k láng giềng và kết quả bỏ phiếu; đổi k, xem vùng quyết định"
+  trang_thai: chua
+- stt: 12
+  slug: cay-quyet-dinh
+  ten: "Cây quyết định"
+  mo_phong: "Từng bước tách nút theo Gini, vẽ đường cắt trên mặt phẳng và cây tương ứng; giới hạn độ sâu"
+  trang_thai: chua
+- stt: 13
+  slug: random-forest
+  ten: "Random Forest và Bagging"
+  mo_phong: "Sinh nhiều cây trên các mẫu bootstrap khác nhau, mỗi cây dự báo, bỏ phiếu/tính trung bình; tăng số cây thấy dự báo ổn định"
+  trang_thai: chua
+- stt: 14
+  slug: boosting
+  ten: "Boosting (AdaBoost, Gradient Boosting)"
+  mo_phong: "Từng vòng thêm một cây nhỏ sửa phần sai của mô hình trước; trọng số điểm sai phóng to; lỗi giảm theo vòng"
+  trang_thai: chua
+- stt: 15
+  slug: mang-no-ron-mlp
+  ten: "Mạng nơ-ron truyền thẳng (MLP)"
+  mo_phong: "Bài toán XOR: đổi số nơ-ron ẩn và hàm kích hoạt, xem ranh giới quyết định thay đổi khi huấn luyện"
+  trang_thai: chua
+- stt: 16
+  slug: k-means
+  ten: "Phân cụm K-means"
+  mo_phong: "Từng vòng gán điểm về tâm gần nhất rồi cập nhật tâm; đổi K và điểm khởi tạo"
+  trang_thai: chua
+- stt: 17
+  slug: danh-gia-phan-cum-silhouette
+  ten: "Đánh giá phân cụm: Elbow và Silhouette"
+  mo_phong: "Chạy K từ 2 đến 8, vẽ SSE (elbow) và Silhouette trung bình; biểu đồ silhouette từng điểm"
+  trang_thai: chua
+- stt: 18
+  slug: ma-tran-nham-lan
+  ten: "Ma trận nhầm lẫn, Precision, Recall, F1"
+  mo_phong: "Kéo ngưỡng, ô TP/FP/FN/TN cập nhật; Precision, Recall, F1 đổi theo"
+  trang_thai: chua
+- stt: 19
+  slug: roc-auc
+  ten: "Đường ROC và AUC"
+  mo_phong: "Hai phân phối điểm số của nhóm tốt/xấu, kéo độ chồng lấn; điểm trên đường ROC chạy theo ngưỡng; AUC cập nhật"
+  trang_thai: chua
+- stt: 20
+  slug: chon-nguong-theo-chi-phi
+  ten: "Chọn ngưỡng theo chi phí"
+  mo_phong: "Nhập chi phí FN và FP, đường tổng chi phí theo ngưỡng, đánh dấu ngưỡng tối ưu; so với ngưỡng 0,5"
+  trang_thai: chua
+- stt: 21
+  slug: mat-can-bang-lop-smote
+  ten: "Mất cân bằng lớp và SMOTE"
+  mo_phong: "Lớp thiểu số ít điểm; minh họa SMOTE tạo điểm mới trên đoạn nối các láng giềng; accuracy so với recall"
+  trang_thai: chua
+- stt: 22
+  slug: sinh-so-ngau-nhien-bootstrap
+  ten: "Sinh số ngẫu nhiên, random_state và bootstrap"
+  mo_phong: "Bộ sinh số giả ngẫu nhiên với seed; lấy mẫu bootstrap có hoàn lại nhiều lần, phân phối của trung bình mẫu hiện dần"
+  trang_thai: chua

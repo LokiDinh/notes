@@ -22,6 +22,21 @@ Sơ đồ các giai đoạn và bước thực hiện (kể cả các bước ch
 
 Kiến thức 11 buổi được sắp lại theo mạch một dự án khoa học dữ liệu, không theo thứ tự buổi: định vị bài toán và chống rò rỉ dữ liệu → khám phá, tiền xử lý, PCA và chọn biến → hồi quy, phân loại, mạng nơ-ron → phân cụm → đánh giá mô hình, chọn ngưỡng theo chi phí và đạo đức triển khai. Mỗi mục ghi nguồn (buổi nào) và liên hệ với các mục khác; cuối bài có bảng tra cứu nhanh scikit-learn.
 
+### Chuyên đề có mô phỏng
+
+Mỗi ngày một chủ đề: bài học thuật kèm trang mô phỏng tương tác. Bài có nhãn _bản nháp_ là do AI soạn từ slide bài giảng, chưa được duyệt.
+
+{% assign cd = site.posts | where_exp: "p", "p.tags contains 'chuyên đề KHDL'" | sort: "chuyen_de_stt" %}
+{% if cd.size > 0 %}
+{% for p in cd %}
+- [{{ p.title }}]({{ p.url | relative_url }}){% if p.ban_nhap %} _(bản nháp)_{% endif %}
+{% endfor %}
+{% else %}
+_Bài đầu tiên sẽ có vào sáng mai._
+{% endif %}
+
+Danh sách 22 chủ đề và thứ tự nằm trong file `_data/khdl-chuyen-de.yml` của repo; sửa file đó để đổi thứ tự hoặc thêm chủ đề.
+
 ## Ôn thi
 
 _Sắp bổ sung._
