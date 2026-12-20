@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xác thực chéo (k-fold, Stratified) và random_state</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f8fafc;color:#1e293b;font-size:12.5px;line-height:1.35}
+.app{max-width:980px;margin:0 auto;padding:8px 10px;min-height:610px;display:flex;flex-direction:column;gap:7px}
+.hdr{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;border-bottom:1px solid #e2e8f0;padding-bottom:4px}
+.hdr h1{font-size:15.5px;font-weight:700;color:#0f172a}
+.hdr span{font-size:11.5px;color:#64748b}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#fff;border:1px solid #e2e8f0;border-radius:7px;padding:6px 10px}
+.cg{display:flex;align-items:center;gap:6px}
+.cg label{font-weight:600;color:#334155;white-space:nowrap}
+input[type=range]{width:92px;accent-color:#2563eb;cursor:pointer}
+input[type=number]{width:66px;padding:3px 5px;border:1px solid #cbd5e1;border-radius:5px;font:inherit;text-align:center}
+.sw{display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none}
+.sw input{display:none}
+.sw i{width:34px;height:18px;background:#cbd5e1;border-radius:9px;position:relative;transition:.15s}
+.sw i::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;background:#fff;border-radius:50%;transition:.15s;box-shadow:0 1px 2px #0003}
+.sw input:checked+i{background:#2563eb}
+.sw input:checked+i::after{left:18px}
+button{padding:4px 9px;border:1px solid #cbd5e1;background:#f1f5f9;color:#0f172a;border-radius:5px;font:inherit;font-weight:600;cursor:pointer}
+button:hover{background:#e2e8f0}
+button.pri{background:#2563eb;border-color:#2563eb;color:#fff}
+button.pri:hover{background:#1d4ed8}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:7px;padding:6px 9px}
+.ct{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:700;color:#334155;margin-bottom:4px;gap:8px;flex-wrap:wrap}
+.leg{display:flex;align-items:center;gap:7px;font-weight:500;font-size:11px;color:#475569;flex-wrap:wrap}
+.leg span{display:inline-flex;align-items:center;gap:3px}
+.dot{width:10px;height:10px;border-radius:2px;display:inline-block}
+.mid{display:grid;grid-template-columns:1.05fr .95fr;gap:7px}
+@media(max-width:700px){.mid{grid-template-columns:1fr}}
+.kpi{display:flex;gap:8px;margin-bottom:5px;flex-wrap:wrap}
+.kb{flex:1;min-width:120px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:5px;padding:4px 7px}
+.kb small{display:block;font-size:10.5px;color:#64748b}
+.kb b{font-size:13.5px;color:#0f172a}
+.tbl-wrap{max-height:142px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:11.5px}
+th,td{padding:2px 6px;border-bottom:1px solid #f1f5f9;text-align:right}
+th{background:#f8fafc;color:#475569;font-weight:600;position:sticky;top:0}
+th:first-child,td:first-child{text-align:left}
+.na{color:#dc2626;font-weight:600}
+.hstat{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:#334155;margin-bottom:3px}
+.hstat span{display:inline-flex;align-items:center;gap:4px}
+.note{background:#eff6ff;border-left:3px solid #2563eb;border-radius:4px;padding:5px 9px;font-size:12px;color:#1e3a8a}
+.note.warn{background:#fef2f2;border-color:#dc2626;color:#991b1b}
+.take{background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;padding:5px 9px;font-size:11.5px;color:#334155}
+.take b{color:#0f172a}
+svg{display:block;width:100%;height:auto}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="hdr">
+    <h1>Xác thực chéo (k-fold, Stratified) và random_state</h1>
+    <span>100 khách hàng · 10 ca vỡ nợ (10%) · Mô hình chấm điểm cố định</span>
+  </div>
+
+  <div class="ctrl">
+    <div class="cg">
+      <label for="kIn">Số fold k = <span id="kVal">5</span></label>
+      <input id="kIn" type="range" min="2" max="10" value="5">
+    </div>
+    <label class="sw">
+      <input id="stIn" type="checkbox">
+      <i></i>
+      <span>Chia phân tầng (Stratified)</span>
+    </label>
+    <div class="cg">
+      <label for="rsIn">random_state</label>
+      <input id="rsIn" type="number" value="42" step="1">
+      <button id="rndBtn" type="button">Đổi random_state</button>
+    </div>
+    <button id="simBtn" class="pri" type="button">Thử 200 random_state</button>
+  </div>
+
+  <div class="card">
+    <div class="ct">
+      <span>Dải 100 khách hàng phân bổ vào k fold</span>
+      <div class="leg" id="stripLeg"></div>
+    </div>
+    <svg id="stripSvg" viewBox="0 0 800 38" aria-label="Dải 100 khách hàng"></svg>
+  </div>
+
+  <div class="mid">
+    <div class="card">
+      <div class="ct">
+        <span>Số ca vỡ nợ trong từng fold</span>
+        <span style="font-weight:500;color:#64748b" id="expLbl">Kỳ vọng 10/k = 2,0</span>
+      </div>
+      <svg id="barSvg" viewBox="0 0 420 170" aria-label="Biểu đồ số ca vỡ nợ"></svg>
+    </div>
+    <div class="card">
+      <div class="ct">
+        <span>AUC từng fold (xác suất cặp Mann–Whitney)</span>
+        <span style="font-weight:500;color:#64748b" id="modeLbl">Ngẫu nhiên thuần</span>
+      </div>
+      <div class="kpi">
+        <div class="kb"><small>AUC trung bình ± độ lệch chuẩn</small><b id="aucKpi">—</b></div>
+        <div class="kb"><small>Số fold dùng được</small><b id="useKpi">—</b></div>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Fold</th><th>Số KH</th><th>Vỡ nợ</th><th>AUC</th></tr></thead>
+          <tbody id="tblBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">
+      <span>So sánh 200 random_state cùng k (Histogram AUC trung bình cùng trục)</span>
+      <span style="font-weight:500;color:#64748b" id="simTag">k = 5 · 200 seed (1–200)</span>
+    </div>
+    <div class="hstat" id="hStat"></div>
+    <svg id="histSvg" viewBox="0 0 800 104" aria-label="Histogram 200 random_state"></svg>
+  </div>
+
+  <div class="note" id="noteBox"></div>
+
+  <div class="take">
+    <b>Điều cần thấy:</b> CV đo cả mức điểm lẫn độ dao động; phân loại lệch lớp phải dùng Stratified CV; <code>random_state</code> chỉ để tái lập, không chọn seed cho đẹp.
+  </div>
+</div>
+
+<script>
+(() => {
+  const COLS = ['#3b82f6','#10b981','#f59e0b','#ef4444','#8b5cf6','#06b6d4','#ec4899','#84cc16','#f97316','#6366f1'];
+  const $ = id => document.getElementById(id);
+  const fN = (v, d = 3) => v.toFixed(d).replace('.', ',');
+
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      let t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  function shuffle(arr, rng) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  // Sinh cố định 100 khách hàng, đúng 10 ca vỡ nợ (10%), điểm rủi ro chồng lấn
+  const data = (() => {
+    const r = mulberry32(202505), arr = [];
+    const clamp = v => Math.max(0.02, Math.min(0.98, v));
+    for (let i = 0; i < 100; i++) {
+      const y = i < 10 ? 1 : 0;
+      const z = (r() + r() + r() - 1.5) * 0.36;
+      const s = clamp((y ? 0.59 : 0.40) + z);
+      arr.push({ y, s: Math.round(s * 1000) / 1000 });
+    }
+    return shuffle(arr, r);
+  })();
+
+  function splitFolds(k, strat, seed) {
+    const r = mulberry32(seed >>> 0);
+    const assign = new Array(100);
+    if (!strat) {
+      const idx = shuffle([...Array(100).keys()], r);
+      idx.forEach((id, i) => { assign[id] = i % k; });
+    } else {
+      const pos = [], neg = [];
+      data.forEach((d, i) => (d.y ? pos : neg).push(i));
+      const sp = shuffle(pos, r), sn = shuffle(neg, r);
+      sp.forEach((id, i) => { assign[id] = i % k; });
+      const off = sp.length % k;
+      sn.forEach((id, i) => { assign[id] = (off + i) % k; });
+    }
+    return assign;
+  }
+
+  function calcAUC(items) {
+    const pos = [], neg = [];
+    for (const x of items) (x.y ? pos : neg).push(x.s);
+    if (!pos.length || !neg.length) return null;
+    let win = 0;
+    for (const p of pos) for (const n of neg) win += p > n ? 1 : p === n ? 0.5 : 0;
+    return win / (pos.length * neg.length);
+  }
+
+  function evalCV(k, strat, seed) {
+    const assign = splitFolds(k, strat, seed);
+    const buckets = Array.from({ length: k }, () => []);
+    assign.forEach((f, i) => buckets[f].push(data[i]));
+    const folds = buckets.map((b, i) => ({
+      f: i, n: b.length, d: b.reduce((s, x) => s + x.y, 0), auc: calcAUC(b)
+    }));
+    const valid = folds.map(x => x.auc).filter(v => v !== null);
+    let mean = null, sd = null;
+    if (valid.length) {
+      mean = valid.reduce((a, b) => a + b, 0) / valid.length;
+      sd = Math.sqrt(valid.reduce((a, b) => a + (b - mean) ** 2, 0) / valid.length);
+    }
+    return { assign, folds, validCount: valid.length, mean, sd };
+  }
+
+  let simBatch = 0;
+
+  function renderStrip(assign, k) {
+    let leg = '<span><i class="dot" style="background:#fff;border:2.2px solid #0f172a"></i>Vỡ nợ (10)</span>';
+    for (let i = 0; i < k; i++) {
+      leg += `<span><i class="dot" style="background:${COLS[i]}"></i>F${i + 1}</span>`;
+    }
+    $('stripLeg').innerHTML = leg;
+    let s = '';
+    for (let i = 0; i < 100; i++) {
+      const col = i % 50, row = (i / 50) | 0;
+      const x = col * 16 + 1.5, y = row * 19 + 1.5, c = COLS[assign[i]], def = data[i].y === 1;
+      s += `<rect x="${x}" y="${y}" width="13" height="13" rx="2" fill="${c}" fill-opacity="${def ? 1 : 0.72}" stroke="${def ? '#0f172a' : 'none'}" stroke-width="${def ? 2.2 : 0}"/>`;
+      if (def) s += `<circle cx="${x + 6.5}" cy="${y + 6.5}" r="2" fill="#fff"/>`;
+    }
+    $('stripSvg').innerHTML = s;
+  }
+
+  function renderBars(folds, k) {
+    const exp = 10 / k;
+    $('expLbl').textContent = `Kỳ vọng 10/k = ${fN(exp, 2)}`;
+    const maxY = Math.max(4, Math.ceil(exp + 1), ...folds.map(x => x.d));
+    const L = 32, R = 12, T = 16, B = 24, W = 420 - L - R, H = 170 - T - B;
+    const sy = v => T + H - (v / maxY) * H;
+    let s = '';
+    for (let v = 0; v <= maxY; v++) {
+      if (maxY > 6 && v % 2 === 1 && v !== maxY) continue;
+      const y = sy(v);
+      s += `<line x1="${L}" y1="${y}" x2="${420 - R}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+      s += `<text x="${L - 5}" y="${y + 3.5}" text-anchor="end" font-size="10" fill="#64748b">${v}</text>`;
+    }
+    const step = W / k, bw = Math.min(34, step * 0.62);
+    folds.forEach((x, i) => {
+      const cx = L + step * (i + 0.5), y = sy(x.d), h = T + H - y;
+      s += `<rect x="${cx - bw / 2}" y="${y}" width="${bw}" height="${Math.max(1, h)}" rx="2.5" fill="${x.d ? COLS[i] : '#fecaca'}" stroke="${x.d ? 'none' : '#dc2626'}" stroke-dasharray="${x.d ? '' : '2,2'}"/>`;
+      s += `<text x="${cx}" y="${Math.max(11, y - 4)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${x.d ? '#1e293b' : '#dc2626'}">${x.d}</text>`;
+      s += `<text x="${cx}" y="${170 - 8}" text-anchor="middle" font-size="10" fill="#475569">F${i + 1}</text>`;
+    });
+    const ey = sy(exp);
+    s += `<line x1="${L}" y1="${ey}" x2="${420 - R}" y2="${ey}" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,3"/>`;
+    s += `<text x="${420 - R - 2}" y="${ey - 4}" text-anchor="end" font-size="10" font-weight="600" fill="#dc2626">10/k = ${fN(exp, 1)}</text>`;
+    $('barSvg').innerHTML = s;
+  }
+
+  function renderTable(res, k, strat) {
+    $('modeLbl').textContent = strat ? 'Chia phân tầng (Stratified)' : 'Ngẫu nhiên thuần';
+    $('aucKpi').textContent = res.mean === null ? 'Không xác định' : `${fN(res.mean)} ± ${fN(res.sd)}`;
+    $('useKpi').textContent = `${res.validCount}/${k} fold`;
+    $('useKpi').style.color = res.validCount < k ? '#dc2626' : '#0f172a';
+    $('tblBody').innerHTML = res.folds.map(x => `<tr>
+      <td><i class="dot" style="background:${COLS[x.f]};margin-right:5px;vertical-align:-1px"></i>Fold ${x.f + 1}</td>
+      <td>${x.n}</td>
+      <td class="${x.d === 0 || x.d === x.n ? 'na' : ''}">${x.d}</td>
+      <td class="${x.auc === null ? 'na' : ''}">${x.auc === null ? 'Không xác định' : fN(x.auc)}</td>
+    </tr>`).join('');
+  }
+
+  function renderNote(res, k, strat, seed) {
+    const el = $('noteBox'), miss = k - res.validCount;
+    const minD = Math.min(...res.folds.map(x => x.d)), maxD = Math.max(...res.folds.map(x => x.d));
+    let txt = '', warn = false;
+    if (!strat && miss > 0) {
+      warn = true;
+      txt = `Chia ngẫu nhiên thuần (k=${k}, seed=${seed}) tạo ra ${miss} fold không có ca vỡ nợ (AUC không xác định), phải loại khỏi trung bình; số ca vỡ nợ lệch từ ${minD} đến ${maxD}.`;
+    } else if (!strat) {
+      warn = res.sd > 0.12 || (maxD - minD >= 3);
+      txt = `Chia ngẫu nhiên thuần (k=${k}, seed=${seed}): số ca vỡ nợ rải không đều (${minD}–${maxD} ca/fold), độ lệch chuẩn AUC đạt ${fN(res.sd)}. Hãy bật Stratified hoặc thử đổi random_state.`;
+    } else {
+      txt = `Chia phân tầng (k=${k}, seed=${seed}): mọi fold đều có ${minD === maxD ? minD : minD + '–' + maxD} ca vỡ nợ (sát kỳ vọng ${fN(10 / k, 1)}), dùng được đủ ${k}/${k} fold với AUC ${fN(res.mean)} ± ${fN(res.sd)}.`;
+    }
+    el.className = warn ? 'note warn' : 'note';
+    el.textContent = txt;
+  }
+
+  function run200(k) {
+    const start = simBatch * 200 + 1;
+    $('simTag').textContent = `k = ${k} · 200 seed (${start}–${start + 199})`;
+    const collect = strat => {
+      const vals = []; let undef = 0;
+      for (let i = 0; i < 200; i++) {
+        const r = evalCV(k, strat, start + i);
+        if (r.validCount < k) undef++;
+        if (r.mean !== null) vals.push(r.mean);
+      }
+      const mn = Math.min(...vals), mx = Math.max(...vals);
+      return { vals, mn, mx, w: mx - mn, uPct: undef / 2 };
+    };
+    const p = collect(false), st = collect(true);
+    $('hStat').innerHTML =
+      `<span><i class="dot" style="background:#ef4444"></i><b>Ngẫu nhiên thuần:</b> min–max ${fN(p.mn)}–${fN(p.mx)} (rộng <b>${fN(p.w)}</b>) · seed có fold KXD: <b class="${p.uPct ? 'na' : ''}">${fN(p.uPct, 1)}%</b></span>` +
+      `<span><i class="dot" style="background:#2563eb"></i><b>Chia phân tầng:</b> min–max ${fN(st.mn)}–${fN(st.mx)} (rộng <b>${fN(st.w)}</b>) · seed có fold KXD: <b>${fN(st.uPct, 1)}%</b></span>`;
+
+    const allMin = Math.min(p.mn, st.mn), allMax = Math.max(p.mx, st.mx);
+    let x0 = Math.max(0, Math.floor(allMin * 20) / 20);
+    let x1 = Math.min(1, Math.ceil(allMax * 20) / 20);
+    if (x1 - x0 < 0.15) { x0 = Math.max(0, x0 - 0.05); x1 = Math.min(1, x1 + 0.05); }
+    const bins = 28, bwData = (x1 - x0) / bins;
+    const hist = arr => {
+      const c = new Array(bins).fill(0);
+      for (const v of arr) {
+        const b = Math.min(bins - 1, Math.max(0, Math.floor((v - x0) / bwData)));
+        c[b]++;
+      }
+      return c;
+    };
+    const hp = hist(p.vals), hs = hist(st.vals);
+    const maxC = Math.max(1, ...hp, ...hs);
+    const L = 96, R = 14, W = 800 - L - R, topY = 8, hRow = 34, botY = 48;
+    const sx = v => L + ((v - x0) / (x1 - x0)) * W;
+    let s = '';
+    const ticks = 6;
+    for (let i = 0; i <= ticks; i++) {
+      const v = x0 + (x1 - x0) * (i / ticks), x = sx(v);
+      s += `<line x1="${x}" y1="${topY}" x2="${x}" y2="${botY + hRow}" stroke="#e2e8f0" stroke-width="1"/>`;
+      s += `<text x="${x}" y="99" text-anchor="middle" font-size="10" fill="#64748b">${fN(v, 2)}</text>`;
+    }
+    const drawRow = (counts, y0, col, label, mn, mx) => {
+      const yBase = y0 + hRow;
+      s += `<line x1="${L}" y1="${yBase}" x2="${800 - R}" y2="${yBase}" stroke="#cbd5e1"/>`;
+      s += `<text x="${L - 6}" y="${y0 + hRow / 2 + 3.5}" text-anchor="end" font-size="10.5" font-weight="600" fill="${col}">${label}</text>`;
+      const barW = W / bins;
+      counts.forEach((c, i) => {
+        if (!c) return;
+        const bh = (c / maxC) * (hRow - 3);
+        s += `<rect x="${L + i * barW + 0.5}" y="${yBase - bh}" width="${Math.max(1, barW - 1)}" height="${bh}" fill="${col}" fill-opacity="0.78"/>`;
+      });
+      s += `<line x1="${sx(mn)}" y1="${y0}" x2="${sx(mn)}" y2="${yBase}" stroke="${col}" stroke-width="1.2" stroke-dasharray="2,2"/>`;
+      s += `<line x1="${sx(mx)}" y1="${y0}" x2="${sx(mx)}" y2="${yBase}" stroke="${col}" stroke-width="1.2" stroke-dasharray="2,2"/>`;
+    };
+    drawRow(hp, topY, '#ef4444', 'Ngẫu nhiên', p.mn, p.mx);
+    drawRow(hs, botY, '#2563eb', 'Phân tầng', st.mn, st.mx);
+    $('histSvg').innerHTML = s;
+  }
+
+  function update(rerunHist) {
+    const k = +$('kIn').value;
+    const strat = $('stIn').checked;
+    const seed = parseInt($('rsIn').value, 10) || 0;
+    $('kVal').textContent = k;
+    const res = evalCV(k, strat, seed);
+    renderStrip(res.assign, k);
+    renderBars(res.folds, k);
+    renderTable(res, k, strat);
+    renderNote(res, k, strat, seed);
+    if (rerunHist) run200(k);
+  }
+
+  $('kIn').addEventListener('input', () => { simBatch = 0; update(true); });
+  $('stIn').addEventListener('change', () => update(false));
+  $('rsIn').addEventListener('input', () => update(false));
+  $('rndBtn').addEventListener('click', () => {
+    $('rsIn').value = ((parseInt($('rsIn').value, 10) || 0) * 17 + 31) % 997 + 1;
+    update(false);
+  });
+  $('simBtn').addEventListener('click', () => {
+    simBatch = (simBatch + 1) % 50;
+    run200(+$('kIn').value);
+  });
+
+  update(true);
+})();
+</script>
+</body>
+</html>
