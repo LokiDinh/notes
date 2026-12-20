@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14">
+<rect width="860" height="420" fill="#ffffff"/>
+<text x="430" y="28" text-anchor="middle" font-size="17" font-weight="700" fill="#1f2937">Pipeline trong 5-fold CV: mọi bước fit lại chỉ trên phần train</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#6b7280"/></marker></defs>
+<text x="20" y="86" fill="#374151" font-weight="700">Fold 1</text>
+<rect x="90" y="60" width="56" height="40" rx="4" fill="#f97316" stroke="#c2410c"/>
+<text x="118" y="85" text-anchor="middle" font-size="13" fill="#ffffff">val</text>
+<rect x="152" y="60" width="56" height="40" rx="4" fill="#bfdbfe" stroke="#3b82f6"/>
+<text x="180" y="85" text-anchor="middle" font-size="13" fill="#1e3a8a">train</text>
+<rect x="214" y="60" width="56" height="40" rx="4" fill="#bfdbfe" stroke="#3b82f6"/>
+<text x="242" y="85" text-anchor="middle" font-size="13" fill="#1e3a8a">train</text>
+<rect x="276" y="60" width="56" height="40" rx="4" fill="#bfdbfe" stroke="#3b82f6"/>
+<text x="304" y="85" text-anchor="middle" font-size="13" fill="#1e3a8a">train</text>
+<rect x="338" y="60" width="56" height="40" rx="4" fill="#bfdbfe" stroke="#3b82f6"/>
+<text x="366" y="85" text-anchor="middle" font-size="13" fill="#1e3a8a">train</text>
+<line x1="405" y1="80" x2="440" y2="80" stroke="#6b7280" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="448" y="64" width="90" height="32" rx="6" fill="#ecfdf5" stroke="#059669"/>
+<text x="493.0" y="85" text-anchor="middle" font-size="13" fill="#065f46">Scaler</text>
+<line x1="538" y1="80" x2="566" y2="80" stroke="#6b7280" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="568" y="64" width="110" height="32" rx="6" fill="#ecfdf5" stroke="#059669"/>
+<text x="623.0" y="85" text-anchor="middle" font-size="13" fill="#065f46">Chọn biến</text>
+<line x1="678" y1="80" x2="706" y2="80" stroke="#6b7280" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="708" y="64" width="100" height="32" rx="6" fill="#ecfdf5" stroke="#059669"/>
+<text x="758.0" y="85" text-anchor="middle" font-size="13" fill="#065f46">Mô hình</text>
+<text x="20" y="148" fill="#374151" font-weight="700">Fold 2</text>
+<rect x="90" y="122" width="56" height="40" rx="4" fill="#bfdbfe" stroke="#3b82f6"/>
+<text x="118" y="147" text-anchor="middle" font-size="13" fill="#1e3a8a">train</text>
+<rect x="152" y="122" width="56" height="40" rx="4" fill="#f97316" stroke="#c2410c"/>
+<text x="180" y="147" text-anchor="middle" font-size="13" fill="#ffffff">val</text>
+<rect x="214" y="122" width="56" height="40" rx="4" fill="#bfdbfe" stroke="#3b82f6"/>
+<text x="242" y="147" text-anchor="middle" font-size="13" fill="#1e3a8a">train</text>
+<rect x="276" y="122" width="56" height="40" rx="4" fill="#bfdbfe" stroke="#3b82f6"/>
+<text x="304" y="147" text-anchor="middle" font-size="13" fill="#1e3a8a">train</text>
+<rect x="338" y="122" width="56" height="40" rx="4" fill="#bfdbfe" stroke="#3b82f6"/>
+<text x="366" y="147" text-anchor="middle" font-size="13" fill="#1e3a8a">train</text>
+<line x1="405" y1="142" x2="440" y2="142" stroke="#6b7280" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="448" y="126" width="90" height="32" rx="6" fill="#ecfdf5" stroke="#059669"/>
+<text x="493.0" y="147" text-anchor="middle" font-size="13" fill="#065f46">Scaler</text>
+<line x1="538" y1="142" x2="566" y2="142" stroke="#6b7280" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="568" y="126" width="110" height="32" rx="6" fill="#ecfdf5" stroke="#059669"/>
+<text x="623.0" y="147" text-anchor="middle" font-size="13" fill="#065f46">Chọn biến</text>
+<line x1="678" y1="142" x2="706" y2="142" stroke="#6b7280" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="708" y="126" width="100" height="32" rx="6" fill="#ecfdf5" stroke="#059669"/>
+<text x="758.0" y="147" text-anchor="middle" font-size="13" fill="#065f46">Mô hình</text>
+<text x="20" y="210" fill="#374151" font-weight="700">Fold 3</text>
+<rect x="90" y="184" width="56" height="40" rx="4" fill="#bfdbfe" stroke="#3b82f6"/>
+<text x="118" y="209" text-anchor="middle" font-size="13" fill="#1e3a8a">train</text>
+<rect x="152" y="184" width="56" height="40" rx="4" fill="#bfdbfe" stroke="#3b82f6"/>
+<text x="180" y="209" text-anchor="middle" font-size="13" fill="#1e3a8a">train</text>
+<rect x="214" y="184" width="56" height="40" rx="4" fill="#f97316" stroke="#c2410c"/>
+<text x="242" y="209" text-anchor="middle" font-size="13" fill="#ffffff">val</text>
+<rect x="276" y="184" width="56" height="40" rx="4" fill="#bfdbfe" stroke="#3b82f6"/>
+<text x="304" y="209" text-anchor="middle" font-size="13" fill="#1e3a8a">train</text>
+<rect x="338" y="184" width="56" height="40" rx="4" fill="#bfdbfe" stroke="#3b82f6"/>
+<text x="366" y="209" text-anchor="middle" font-size="13" fill="#1e3a8a">train</text>
+<line x1="405" y1="204" x2="440" y2="204" stroke="#6b7280" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="448" y="188" width="90" height="32" rx="6" fill="#ecfdf5" stroke="#059669"/>
+<text x="493.0" y="209" text-anchor="middle" font-size="13" fill="#065f46">Scaler</text>
+<line x1="538" y1="204" x2="566" y2="204" stroke="#6b7280" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="568" y="188" width="110" height="32" rx="6" fill="#ecfdf5" stroke="#059669"/>
+<text x="623.0" y="209" text-anchor="middle" font-size="13" fill="#065f46">Chọn biến</text>
+<line x1="678" y1="204" x2="706" y2="204" stroke="#6b7280" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="708" y="188" width="100" height="32" rx="6" fill="#ecfdf5" stroke="#059669"/>
+<text x="758.0" y="209" text-anchor="middle" font-size="13" fill="#065f46">Mô hình</text>
+<text x="20" y="272" fill="#374151" font-weight="700">Fold 4</text>
+<rect x="90" y="246" width="56" height="40" rx="4" fill="#bfdbfe" stroke="#3b82f6"/>
+<text x="118" y="271" text-anchor="middle" font-size="13" fill="#1e3a8a">train</text>
+<rect x="152" y="246" width="56" height="40" rx="4" fill="#bfdbfe" stroke="#3b82f6"/>
+<text x="180" y="271" text-anchor="middle" font-size="13" fill="#1e3a8a">train</text>
+<rect x="214" y="246" width="56" height="40" rx="4" fill="#bfdbfe" stroke="#3b82f6"/>
+<text x="242" y="271" text-anchor="middle" font-size="13" fill="#1e3a8a">train</text>
+<rect x="276" y="246" width="56" height="40" rx="4" fill="#f97316" stroke="#c2410c"/>
+<text x="304" y="271" text-anchor="middle" font-size="13" fill="#ffffff">val</text>
+<rect x="338" y="246" width="56" height="40" rx="4" fill="#bfdbfe" stroke="#3b82f6"/>
+<text x="366" y="271" text-anchor="middle" font-size="13" fill="#1e3a8a">train</text>
+<line x1="405" y1="266" x2="440" y2="266" stroke="#6b7280" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="448" y="250" width="90" height="32" rx="6" fill="#ecfdf5" stroke="#059669"/>
+<text x="493.0" y="271" text-anchor="middle" font-size="13" fill="#065f46">Scaler</text>
+<line x1="538" y1="266" x2="566" y2="266" stroke="#6b7280" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="568" y="250" width="110" height="32" rx="6" fill="#ecfdf5" stroke="#059669"/>
+<text x="623.0" y="271" text-anchor="middle" font-size="13" fill="#065f46">Chọn biến</text>
+<line x1="678" y1="266" x2="706" y2="266" stroke="#6b7280" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="708" y="250" width="100" height="32" rx="6" fill="#ecfdf5" stroke="#059669"/>
+<text x="758.0" y="271" text-anchor="middle" font-size="13" fill="#065f46">Mô hình</text>
+<text x="20" y="334" fill="#374151" font-weight="700">Fold 5</text>
+<rect x="90" y="308" width="56" height="40" rx="4" fill="#bfdbfe" stroke="#3b82f6"/>
+<text x="118" y="333" text-anchor="middle" font-size="13" fill="#1e3a8a">train</text>
+<rect x="152" y="308" width="56" height="40" rx="4" fill="#bfdbfe" stroke="#3b82f6"/>
+<text x="180" y="333" text-anchor="middle" font-size="13" fill="#1e3a8a">train</text>
+<rect x="214" y="308" width="56" height="40" rx="4" fill="#bfdbfe" stroke="#3b82f6"/>
+<text x="242" y="333" text-anchor="middle" font-size="13" fill="#1e3a8a">train</text>
+<rect x="276" y="308" width="56" height="40" rx="4" fill="#bfdbfe" stroke="#3b82f6"/>
+<text x="304" y="333" text-anchor="middle" font-size="13" fill="#1e3a8a">train</text>
+<rect x="338" y="308" width="56" height="40" rx="4" fill="#f97316" stroke="#c2410c"/>
+<text x="366" y="333" text-anchor="middle" font-size="13" fill="#ffffff">val</text>
+<line x1="405" y1="328" x2="440" y2="328" stroke="#6b7280" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="448" y="312" width="90" height="32" rx="6" fill="#ecfdf5" stroke="#059669"/>
+<text x="493.0" y="333" text-anchor="middle" font-size="13" fill="#065f46">Scaler</text>
+<line x1="538" y1="328" x2="566" y2="328" stroke="#6b7280" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="568" y="312" width="110" height="32" rx="6" fill="#ecfdf5" stroke="#059669"/>
+<text x="623.0" y="333" text-anchor="middle" font-size="13" fill="#065f46">Chọn biến</text>
+<line x1="678" y1="328" x2="706" y2="328" stroke="#6b7280" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="708" y="312" width="100" height="32" rx="6" fill="#ecfdf5" stroke="#059669"/>
+<text x="758.0" y="333" text-anchor="middle" font-size="13" fill="#065f46">Mô hình</text>
+<rect x="90" y="378" width="18" height="14" fill="#bfdbfe" stroke="#3b82f6"/><text x="114" y="390" fill="#1f2937">train: fit cả 3 bước</text>
+<rect x="290" y="378" width="18" height="14" fill="#f97316" stroke="#c2410c"/><text x="314" y="390" fill="#1f2937">val: chỉ transform rồi chấm điểm</text>
+<text x="430" y="412" text-anchor="middle" font-size="13" fill="#4b5563">Kết quả CV = trung bình 5 điểm trên các ô val chưa từng được nhìn thấy khi fit</text>
+</svg>
