@@ -16,7 +16,7 @@ Trang riêng, không có trên menu. Gom các prompt đã dùng để nhờ Gemi
 | A. Trang ôn thi (trắc nghiệm, điền từ, thi thử) | 2 | Ngữ pháp nâng cao, Dịch thuật, Đọc Viết, Pháp văn 3 |
 | B. Trang mô phỏng đồ án (web app nhiều file) | 6 | Mô phỏng HQT CSDL |
 | C. Sơ đồ quy trình project | 2 | Quy trình project KHDL |
-| D. Bài kiến thức dạng landing page (có thẻ, tìm kiếm được) | 4 | Bản đồ các nhóm mô hình |
+| D. Bài kiến thức dạng landing page (có thẻ, tìm kiếm được) | 4–5 | Bản đồ các nhóm mô hình; Tổng hợp kiến thức KHDL (thêm 1 lượt đề xuất khung bài trước) |
 
 ## Quy tắc chung
 
@@ -35,6 +35,8 @@ Trang riêng, không có trên menu. Gom các prompt đã dùng để nhờ Gemi
 | Gemini viết lại cả file lớn và bị cắt | Yêu cầu file mới riêng, tự gắn vào giao diện (mẫu B, lượt 3a–3d) |
 | Gemini trả lời "Tôi không thể giúp bạn việc đó" | Gửi lại yêu cầu ngắn hơn, diễn đạt khác |
 | Tên file sai (`constraints..js`, `test.js`) | Đổi đúng tên mà `index.html` gọi |
+| Khối markdown của Gemini bị vỡ thành nhiều khối nhỏ | Do đoạn code bên trong dùng ba dấu huyền. Dặn Gemini mở/đóng code bằng `~~~python … ~~~` rồi viết lại lượt đó |
+| Gemini đứng ở "Đang kết nối với Gemini Notebook" quá 2–3 phút | Tải lại trang cuộc trò chuyện rồi gửi lại lượt đó |
 | Trang hiện trắng sau khi đưa lên | Kiểm tra đường dẫn có bắt đầu bằng `/` không; bấm Cmd/Ctrl + Shift + R |
 
 ## A. Trang ôn thi
