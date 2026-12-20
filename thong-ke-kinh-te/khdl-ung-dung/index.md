@@ -24,7 +24,9 @@ Kiến thức 11 buổi được sắp lại theo mạch một dự án khoa h�
 
 ### Chuyên đề có mô phỏng
 
-Mỗi ngày một chủ đề: bài học thuật kèm trang mô phỏng tương tác. Bài có nhãn _bản nháp_ là do AI soạn từ slide bài giảng, chưa được duyệt.
+Mỗi chủ đề là một bài học thuật kèm trang mô phỏng tương tác. Bài có nhãn _bản nháp_ là do AI soạn từ slide bài giảng, chưa được duyệt.
+
+22 chủ đề chia 4 chặng: (1) nền tảng và chống bẫy, (2) hồi quy, phân loại và thước đo quyết định, (3) thuật toán có giám sát nâng cao, (4) học không giám sát, tinh gọn biến và đạo đức.
 
 {% assign cd = site.posts | where_exp: "p", "p.tags contains 'chuyên đề KHDL'" | sort: "chuyen_de_stt" %}
 {% if cd.size > 0 %}
@@ -32,7 +34,7 @@ Mỗi ngày một chủ đề: bài học thuật kèm trang mô phỏng tương
 - [{{ p.title }}]({{ p.url | relative_url }}){% if p.ban_nhap %} _(bản nháp)_{% endif %}
 {% endfor %}
 {% else %}
-_Bài đầu tiên sẽ có vào sáng mai._
+_Đang chuẩn bị._
 {% endif %}
 
 Danh sách 22 chủ đề và thứ tự nằm trong file `_data/khdl-chuyen-de.yml` của repo; sửa file đó để đổi thứ tự hoặc thêm chủ đề.
