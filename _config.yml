@@ -10,6 +10,7 @@ repository: "LokiDinh/notes"
 timezone: Asia/Ho_Chi_Minh
 search: true
 search_full_content: true
+enable_copy_code_button: true
 
 markdown: kramdown
 kramdown:
