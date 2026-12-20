@@ -11,3 +11,42 @@ main:
     url: /on-thi-ly-thuyet-hang-b/
   - title: "Portfolio ↗"
     url: https://lokidinh.github.io/
+
+# Mục lục sổ tay ở cột trái. Thêm bài/môn mới vào đúng nhóm bên dưới.
+so-tay:
+  - title: "Đang học"
+    url: /dang-hoc/
+  - title: "Thống kê kinh tế"
+    url: /thong-ke-kinh-te/
+    children:
+      - title: "Hệ quản trị CSDL"
+        url: /thong-ke-kinh-te/heqtcsdl/
+      - title: "↳ Mô phỏng đồ án"
+        url: /thong-ke-kinh-te/heqtcsdl/mo-phong/
+      - title: "Khoa học dữ liệu ứng dụng"
+        url: /thong-ke-kinh-te/khdl-ung-dung/
+      - title: "↳ Quy trình project"
+        url: /thong-ke-kinh-te/khdl-ung-dung/quy-trinh/
+      - title: "Bản đồ các nhóm mô hình"
+        url: /thong-ke-kinh-te/kien-thuc/cac-nhom-mo-hinh/
+  - title: "Tiếng Anh"
+    url: /tieng-anh/
+    children:
+      - title: "Ôn thi Ngữ pháp nâng cao"
+        url: /tieng-anh/on-thi/ngu-phap-nang-cao/
+      - title: "Ôn thi Dịch thuật đại cương"
+        url: /tieng-anh/on-thi/dich-thuat-dai-cuong/
+      - title: "Ôn thi Đọc Viết"
+        url: /tieng-anh/on-thi/doc-viet/
+      - title: "Ôn thi Pháp văn căn bản 3"
+        url: /tieng-phap/on-thi/phap-van-can-ban-3/
+  - title: "Marketing"
+    url: /marketing/
+  - title: "Ôn thi lý thuyết hạng B"
+    url: /on-thi-ly-thuyet-hang-b/
+  - title: "Khác"
+    children:
+      - title: "Tất cả thẻ từ khóa"
+        url: /tags/
+      - title: "Portfolio ↗"
+        url: https://lokidinh.github.io/

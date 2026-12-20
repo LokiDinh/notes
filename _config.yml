@@ -48,9 +48,13 @@ defaults:
       show_date: true
       share: false
       related: true
+      sidebar:
+        nav: "so-tay"
   - scope:
       path: ""
       type: pages
     values:
       layout: single
       author_profile: false
+      sidebar:
+        nav: "so-tay"

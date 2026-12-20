@@ -1,0 +1,48 @@
+---
+# File Sass chính của sổ tay: nới rộng khung trang và thêm kiểu cho cột phải.
+---
+
+@charset "utf-8";
+
+$max-width: 1600px;
+
+@import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}";
+@import "minimal-mistakes";
+
+/* Cột phải: thẻ từ khóa và bài liên quan */
+.side-extra {
+  margin-top: 1.5em;
+  padding: 0.75em 1em;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  font-size: $type-size-7;
+  line-height: 1.5;
+
+  h4 {
+    margin: 0.25em 0 0.5em;
+    font-size: 1em;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: $muted-text-color;
+  }
+  ul + h4, div + h4 { margin-top: 1em; }
+
+  .side-extra__tags a {
+    display: inline-block;
+    margin: 0 0.3em 0.4em 0;
+    padding: 0.1em 0.6em;
+    border: 1px solid $border-color;
+    border-radius: 999px;
+    color: $text-color;
+    text-decoration: none;
+    &:hover { border-color: $primary-color; color: $primary-color; }
+    &.more { border-style: dashed; color: $muted-text-color; }
+  }
+
+  ul { margin: 0; padding-left: 1.1em; }
+  li { margin-bottom: 0.4em; }
+}
+
+@media (max-width: 1023px) {
+  .side-extra { display: none; }
+}
