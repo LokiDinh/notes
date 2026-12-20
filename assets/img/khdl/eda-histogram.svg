@@ -77,9 +77,9 @@
   <line x1="324" y1="138" x2="324" y2="340" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 4" />
 
   
-  <text x="98" y="92" font-size="13.5" font-weight="700" fill="#1e3a8a">Đỉnh phân phối</text>
-  <text x="98" y="110" font-size="13" fill="#475569">(tập trung ở 10–15 tr)</text>
-  <line x1="205" y1="98" x2="220" y2="114" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-dark)" />
+  <text x="98" y="70" font-size="13.5" font-weight="700" fill="#1e3a8a">Đỉnh phân phối</text>
+  <text x="98" y="87" font-size="13" fill="#475569">(tập trung ở 10–15 tr)</text>
+  <line x1="190" y1="94" x2="218" y2="110" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-dark)" />
 
   
   <text x="344" y="92" font-size="13.5" font-weight="700" fill="#0f766e">Trung vị ≈ 16,5 tr</text>
