@@ -22,7 +22,7 @@
   buoi: "Buổi 4, 6, 7, 8, 10"
   mo_phong: "Hai biến lệch thang đo (thu nhập triệu đồng và tuổi); bật/tắt StandardScaler và biến đổi log rồi chạy kNN, K-means, PCA. Khi chưa chuẩn hóa, ranh giới, cụm và trục PC1 bị kéo hết theo biến có đơn vị lớn"
   rut_ra: "Vì sao thuật toán dựa trên khoảng cách và phương sai phải chuẩn hóa, còn mô hình cây thì không; chuẩn hóa đổi thang đo chứ không làm hết lệch"
-  trang_thai: chua
+  trang_thai: xong
 - stt: 3
   chang: 1
   slug: bias-variance-qua-khop
