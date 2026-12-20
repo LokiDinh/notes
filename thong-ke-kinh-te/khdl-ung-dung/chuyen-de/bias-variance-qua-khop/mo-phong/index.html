@@ -188,8 +188,10 @@ canvas{width:100%;height:265px;display:block;cursor:default}
     for (const p of st.val) {
       const preds = models.map(w => evalPoly(w, p.x));
       const mean = preds.reduce((a, b) => a + b, 0) / N_ENS;
-      b2 += (mean - fTrue(p.x)) ** 2;
-      vr += preds.reduce((a, v) => a + (v - mean) ** 2, 0) / N_ENS;
+      const s2 = preds.reduce((a, v) => a + (v - mean) ** 2, 0) / (N_ENS - 1);
+      // trừ s2/N_ENS: trung bình của 20 đường vẫn còn nhiễu, không trừ thì bias² bị thổi phồng ở bậc cao
+      b2 += Math.max(0, (mean - fTrue(p.x)) ** 2 - s2 / N_ENS);
+      vr += s2;
     }
     return (st.bv[d] = { models, b2: b2 / N_VA, vr: vr / N_VA });
   }
