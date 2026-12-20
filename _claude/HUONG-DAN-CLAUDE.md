@@ -4,7 +4,7 @@
 > Khi cấu trúc, quy ước hay quy trình thay đổi, Claude cập nhật file này qua kết nối GitHub (repo `LokiDinh/notes`, nhánh `main`, đường dẫn `_claude/HUONG-DAN-CLAUDE.md`) và ghi ngày vào mục "Nhật ký thay đổi" cuối file.
 > Thư mục `_claude/` bắt đầu bằng dấu gạch dưới nên Jekyll bỏ qua, file không xuất hiện trên website.
 
-Cập nhật lần cuối: 21/12/2026 (mô phỏng làm ở cuộc trò chuyện riêng)
+Cập nhật lần cuối: 21/12/2026 (hình SVG cũng làm ở cuộc trò chuyện riêng)
 
 ---
 
@@ -162,7 +162,7 @@ _Đang chuẩn bị._
 | Thẻ nhận diện `<THE>` | `chuyên đề KHDL` |
 | Kiểu trang tương tác | mô phỏng thuật toán (mục 5.4, kiểu A) |
 | Code mẫu | Python, scikit-learn (`~~~python`) |
-| Tiến độ | chuyên đề 1–3 xong (1 có lược đồ và 5 hình; 2 chưa có hình; 3 có 3 hình) |
+| Tiến độ | chuyên đề 1–4 xong (1 có lược đồ và 5 hình; 2 chưa có hình; 3 có 3 hình; 4 có 4 hình) |
 
 Thêm môn mới: thêm một cột vào bảng này (mục 5.2).
 
@@ -183,11 +183,11 @@ Người dùng sẽ mở một cuộc trò chuyện mới trong project và cho 
 ### 5.3. Làm một chuyên đề
 
 1. Đọc `_data/<MA>-chuyen-de.yml`, lấy chủ đề `chua` có `stt` nhỏ nhất (hoặc chủ đề người dùng chỉ định).
-2. Mở sổ Gemini của môn (Neon, Trung bình), **cuộc trò chuyện mới** cho mỗi chủ đề (dùng cho Prompt 1 và Prompt 3).
+2. Mở sổ Gemini của môn (Neon, Trung bình), **cuộc trò chuyện mới** cho mỗi chủ đề (dùng cho Prompt 1). Prompt 2 và Prompt 3 mỗi cái một cuộc trò chuyện mới khác. `localStorage` dùng chung giữa các tab Gemini nên lưu kết quả ở tab nào cũng lấy được ở tab khác.
 3. **Prompt 1, bài viết** (một dòng): nêu "bài chuyên đề số N cho sổ tay học tập môn <Tên môn>: <tên chủ đề>", buổi liên quan, tài liệu cần bỏ qua, giọng văn học thuật dễ hiểu và giải thích "vì sao" trước "làm thế nào", bố cục `##` (mở đầu; các mục nội dung riêng của chủ đề, trong đó có một mục quy trình hoặc các bước nếu chủ đề có; `## Đoạn code mẫu` nếu môn có code, hoặc `## Ví dụ tính toán` nếu không; `## Mô phỏng` chỉ có dòng `[MO_PHONG]`; `## Câu hỏi tự kiểm tra` 3 câu; `## Tóm lại`). Kèm các yêu cầu định dạng ở mục 4: một khối ```markdown duy nhất, không front matter, không tiêu đề cấp 1, code dùng `~~~<ngôn ngữ>`, công thức `$...$` với `\vert`, notice, ô câu hỏi nhiều dòng, không `[cite]`, độ dài 1.500–2.200 từ.
 4. Kiểm tra bằng script: các mục `##` đủ; đúng 1 dòng `[MO_PHONG]`; số `<details markdown="1">` = số `</details>` = 3, mỗi thẻ nằm riêng dòng; 0 ```; 0 `[cite`; 0 `{{` / `{%`; không có `|` trong công thức; số `$` trên mỗi dòng là số chẵn. Đọc thử một đoạn để xem có bám tài liệu không.
 5. **Prompt 2, trang tương tác** (một dòng), theo kiểu của môn (mục 5.4). **Luôn gửi ở một cuộc trò chuyện mới khác trong cùng sổ Gemini của môn** (không gửi tiếp trong cuộc trò chuyện của bài viết: ngữ cảnh bài dài làm Gemini chạy rất lâu và cắt ngang câu trả lời); prompt tự đủ thông tin, nêu tên chủ đề. Có thể gửi ngay sau Prompt 1 và để chạy song song với Prompt 3. Yêu cầu chung: code gọn, tổng dưới 12.000 ký tự; một file index.html tự chứa (JS thuần, SVG/canvas, không thư viện hay link ngoài), tiếng Việt, nền sáng, cao khoảng 620px, co giãn ngang; mô tả cụ thể người học thao tác gì, thấy gì thay đổi (lấy từ `mo_phong`); một dòng nhận xét tự đổi theo trạng thái; hộp "Điều cần thấy" (lấy từ `rut_ra`); trả về đúng một khối ```html.
-6. **Prompt 3, hình minh họa SVG** (một dòng): các hình SVG tĩnh, mỗi hình một khối ```svg, theo yêu cầu ở mục 4. Luôn có: (a) lược đồ quy trình hoặc các bước nếu bài có quy trình; (b) một hình cho mỗi khái niệm trực quan (loại biểu đồ, cơ chế, đồ thị, công thức có hình học). Yêu cầu chữ không đè nhau, không tràn khung. Lấy mã bằng cách bắt clipboard (mục 3).
+6. **Prompt 3, hình minh họa SVG** (một dòng), **cũng gửi ở một cuộc trò chuyện mới riêng** trong sổ Gemini của môn, prompt tự nêu tên bài và mô tả từng hình (gửi tiếp trong cuộc trò chuyện của bài từng treo 8 phút không ra gì): các hình SVG tĩnh, mỗi hình một khối ```svg, theo yêu cầu ở mục 4. Luôn có: (a) lược đồ quy trình hoặc các bước nếu bài có quy trình; (b) một hình cho mỗi khái niệm trực quan (loại biểu đồ, cơ chế, đồ thị, công thức có hình học). Yêu cầu chữ không đè nhau, không tràn khung. Lấy mã bằng cách bắt clipboard (mục 3), chỉ bấm nút "Sao chép tệp SVG", không bấm "Tải tệp SVG" (sẽ tải file về máy người dùng).
 7. Ghép bài trong tab Gemini: phần đầu (mục 4) + thân bài (đổi dấu phẩy thập phân, thay `[MO_PHONG]`, chèn hình dưới tiêu đề tương ứng) + `{% endraw %}`.
 8. Chuyển sang GitHub (mục 2.3): bài vào `_posts`, trang tương tác vào `<TRANG_MON>chuyen-de/<slug>/mo-phong/` (bỏ dấu `/` đầu khi làm đường dẫn upload), SVG vào `assets/img/<MA>/`. Trước khi đưa SVG lên, kiểm tra trong tab GitHub: phân tích không lỗi, không script hay link ngoài, chữ không tràn viewBox và không đè nhau (so getBoundingClientRect).
 9. Đổi `trang_thai` của chủ đề thành `xong` (kết nối GitHub).
@@ -248,3 +248,4 @@ Người dùng sẽ mở một cuộc trò chuyện mới trong project và cho 
 - 21/12/2026: tạo file; đã có chuyên đề 1 (EDA, kèm 5 hình minh họa) và chuyên đề 2 (chuẩn hóa).
 - 21/12/2026: tổng quát hóa cho nhiều môn: bảng thông số môn (5.1), quy trình bắt đầu môn mới (5.2), quy trình chuyên đề dùng chung (5.3), 5 kiểu trang tương tác theo loại môn (5.4), đoạn Liquid liệt kê chuyên đề dùng chung (mục 4).
 - 21/12/2026: xong chuyên đề 3 KHDL (bias–variance, 3 hình). Theo yêu cầu người dùng: Prompt 2 (trang tương tác) luôn làm ở một cuộc trò chuyện mới riêng trong sổ Gemini của môn (5.3 bước 5); thêm lưu ý khi Gemini chạy lâu, dùng Chrome thay trình duyệt tích hợp (mục 3); thêm 2 lỗi vào mục 7.
+- 21/12/2026: xong chuyên đề 4 KHDL (xác thực chéo, 4 hình, mô phỏng có chế độ thử 200 random_state). Prompt 3 (hình SVG) chuyển sang cuộc trò chuyện mới riêng (5.3 bước 2, 6); chỉ bấm "Sao chép tệp SVG".
