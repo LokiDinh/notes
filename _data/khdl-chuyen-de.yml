@@ -38,7 +38,7 @@
   buoi: "Buổi 1, 4, 5, 6, 10"
   mo_phong: "Dữ liệu 10% vỡ nợ; đổi số fold k, bật/tắt chia phân tầng và đổi random_state. Chia ngẫu nhiên thuần dễ tạo fold gần như không có ca vỡ nợ, điểm dao động mạnh; chia phân tầng giữ tỷ lệ đều"
   rut_ra: "CV đo cả mức điểm lẫn độ dao động; phân loại lệch lớp phải dùng Stratified CV"
-  trang_thai: chua
+  trang_thai: xong
 - stt: 5
   chang: 1
   slug: ro-ri-du-lieu-pipeline
