@@ -101,7 +101,12 @@ y = df["lai_suat"]
 
 **Từ khóa:** khoa học dữ liệu (data science), học máy (machine learning), kinh tế lượng (econometrics), dự báo (prediction), suy luận nhân quả (causal inference), học có giám sát (supervised learning), học không giám sát (unsupervised learning), biến mục tiêu (target/label).
 
-<details markdown="1"><summary>Câu hỏi: Dự báo số hồ sơ vay tháng tới thuộc loại bài toán nào, và có đưa mã hồ sơ vào mô hình không?</summary>Đây là bài toán hồi quy (học có giám sát) vì cần dự báo một con số liên tục từ dữ liệu quá khứ. Không đưa mã hồ sơ vào vì đó chỉ là cột định danh (ID), không có giá trị dự báo cho hồ sơ mới.</details>
+<details markdown="1">
+<summary>Câu hỏi: Dự báo số hồ sơ vay tháng tới thuộc loại bài toán nào, và có đưa mã hồ sơ vào mô hình không?</summary>
+
+Đây là bài toán hồi quy (học có giám sát) vì cần dự báo một con số liên tục từ dữ liệu quá khứ. Không đưa mã hồ sơ vào vì đó chỉ là cột định danh (ID), không có giá trị dự báo cho hồ sơ mới.
+
+</details>
 
 ### 1.2. Khung quy trình và nguyên tắc chống rò rỉ dữ liệu
 
@@ -155,7 +160,12 @@ pipe.fit(X_train, y_train)
 
 **Từ khóa:** quy trình CRISP-DM, rò rỉ dữ liệu (data leakage), tập huấn luyện (training set), tập kiểm tra (test set), dây chuyền xử lý (pipeline), kiểm tra chéo (cross-validation), chia phân tầng (stratified split), mô hình cơ sở (baseline model).
 
-<details markdown="1"><summary>Câu hỏi: Vì sao không nên dùng lệnh <code>X_train.fillna(X_train.median())</code> trước khi chạy kiểm tra chéo 5 phần?</summary>Lệnh này tính trung vị trên toàn bộ tập train, bao gồm cả phần đang đóng vai kiểm tra của từng fold. Nó làm thông tin bị rò rỉ giữa các fold. Đặt <code>SimpleImputer</code> vào pipeline giúp mỗi fold chỉ học trung vị từ phần huấn luyện của riêng nó.</details>
+<details markdown="1">
+<summary>Câu hỏi: Vì sao không nên dùng lệnh <code>X_train.fillna(X_train.median())</code> trước khi chạy kiểm tra chéo 5 phần?</summary>
+
+Lệnh này tính trung vị trên toàn bộ tập train, bao gồm cả phần đang đóng vai kiểm tra của từng fold. Nó làm thông tin bị rò rỉ giữa các fold. Đặt <code>SimpleImputer</code> vào pipeline giúp mỗi fold chỉ học trung vị từ phần huấn luyện của riêng nó.
+
+</details>
 
 ### 1.3. Tư duy lập trình và hệ sinh thái Python
 
@@ -214,7 +224,12 @@ Cùng một phép tính nhưng giá trị mặc định giữa hai thư viện c
 
 **Từ khóa:** biến (variable), hàm (function), tham số (parameter), giá trị biên (boundary value), tái lập kết quả (reproducibility), mảng nhiều chiều (ndarray), bảng dữ liệu (DataFrame), thư viện học máy (scikit-learn).
 
-<details markdown="1"><summary>Câu hỏi: Vì sao phải viết <code>if age is None</code> trước khi kiểm tra <code>if age &lt; 0 or age &gt; 100</code>?</summary>Trong Python, so sánh trực tiếp <code>None</code> với số bằng toán tử <code>&lt;</code> hoặc <code>&gt;</code> sẽ báo lỗi <code>TypeError</code> và dừng chương trình. Kiểm tra <code>is None</code> trước giúp tách riêng trường hợp thiếu dữ liệu an toàn.</details>
+<details markdown="1">
+<summary>Câu hỏi: Vì sao phải viết <code>if age is None</code> trước khi kiểm tra <code>if age &lt; 0 or age &gt; 100</code>?</summary>
+
+Trong Python, so sánh trực tiếp <code>None</code> với số bằng toán tử <code>&lt;</code> hoặc <code>&gt;</code> sẽ báo lỗi <code>TypeError</code> và dừng chương trình. Kiểm tra <code>is None</code> trước giúp tách riêng trường hợp thiếu dữ liệu an toàn.
+
+</details>
 
 ## Phần 2. Hiểu dữ liệu, tiền xử lý và tinh gọn không gian biến
 
@@ -283,7 +298,12 @@ ma_tran_r = df.corr(numeric_only=True)
 
 **Từ khóa:** khám phá dữ liệu (EDA), thống kê mô tả (descriptive statistics), trực quan hóa (visualization), ngoại lai (outlier), biểu đồ hộp (box plot), biểu đồ phân tán (scatterplot), ma trận tương quan (correlation matrix), bộ tứ Anscombe.
 
-<details markdown="1"><summary>Câu hỏi: Vì sao không thể chỉ xem trung bình và hệ số tương quan mà bỏ qua biểu đồ?</summary>Những bộ dữ liệu khác hẳn nhau về hình dạng vẫn có thể cho cùng trung bình, độ lệch chuẩn và tương quan (bộ tứ Anscombe). Vẽ biểu đồ giúp phát hiện ngoại lai, nhiều đỉnh, cụm tách biệt hay quan hệ phi tuyến mà con số dễ che giấu.</details>
+<details markdown="1">
+<summary>Câu hỏi: Vì sao không thể chỉ xem trung bình và hệ số tương quan mà bỏ qua biểu đồ?</summary>
+
+Những bộ dữ liệu khác hẳn nhau về hình dạng vẫn có thể cho cùng trung bình, độ lệch chuẩn và tương quan (bộ tứ Anscombe). Vẽ biểu đồ giúp phát hiện ngoại lai, nhiều đỉnh, cụm tách biệt hay quan hệ phi tuyến mà con số dễ che giấu.
+
+</details>
 
 ### 2.2. Làm sạch, biến đổi và chuẩn hóa trong Pipeline
 
@@ -340,7 +360,12 @@ tien_xu_ly = ColumnTransformer([("so", nhanh_so, cot_so), ("chu", nhanh_chu, cot
 
 **Từ khóa:** điền giá trị thiếu (imputation), chuẩn hóa (standardization), điểm z (z-score), mã hóa one-hot (one-hot encoding), biến đổi logarit (log transform), biến lệch phải (right-skewed), `ColumnTransformer`, `SimpleImputer`.
 
-<details markdown="1"><summary>Câu hỏi: Chuẩn hóa bằng <code>StandardScaler</code> có làm biến chi tiêu lệch phải trở nên đối xứng không?</summary>Không. Chuẩn hóa chỉ trừ trung bình và chia độ lệch chuẩn nên chỉ đổi thang đo; hình dạng phân bố lệch phải vẫn giữ nguyên. Muốn nén phần đuôi dài phải cân nhắc biến đổi logarit trước khi chuẩn hóa.</details>
+<details markdown="1">
+<summary>Câu hỏi: Chuẩn hóa bằng <code>StandardScaler</code> có làm biến chi tiêu lệch phải trở nên đối xứng không?</summary>
+
+Không. Chuẩn hóa chỉ trừ trung bình và chia độ lệch chuẩn nên chỉ đổi thang đo; hình dạng phân bố lệch phải vẫn giữ nguyên. Muốn nén phần đuôi dài phải cân nhắc biến đổi logarit trước khi chuẩn hóa.
+
+</details>
 
 ### 2.3. Giảm số chiều không giám sát bằng PCA
 
@@ -417,7 +442,12 @@ print(pipe_pca["pca"].explained_variance_ratio_.round(3))
 
 **Từ khóa:** phân tích thành phần chính (PCA), giảm số chiều (dimensionality reduction), thành phần chính (principal component), phương sai (variance), giá trị riêng (eigenvalue), quy tắc Kaiser, biểu đồ scree (scree plot), hệ số tải (loading).
 
-<details markdown="1"><summary>Câu hỏi: Vì sao 10 thành phần PCA từ 20 biến nợ thẻ vẫn có AUC thấp hơn chỉ 3 biến chọn tiến?</summary>PCA là học không giám sát nên chỉ gom hướng có phương sai đầu vào lớn nhất mà không nhìn nhãn vỡ nợ. Hướng biến thiên mạnh nhất có thể không liên quan nhiều đến rủi ro trả nợ, trong khi chọn tiến trực tiếp tối ưu khả năng dự báo nhãn.</details>
+<details markdown="1">
+<summary>Câu hỏi: Vì sao 10 thành phần PCA từ 20 biến nợ thẻ vẫn có AUC thấp hơn chỉ 3 biến chọn tiến?</summary>
+
+PCA là học không giám sát nên chỉ gom hướng có phương sai đầu vào lớn nhất mà không nhìn nhãn vỡ nợ. Hướng biến thiên mạnh nhất có thể không liên quan nhiều đến rủi ro trả nợ, trong khi chọn tiến trực tiếp tối ưu khả năng dự báo nhãn.
+
+</details>
 
 ### 2.4. Lựa chọn biến (Feature Selection) có giám sát
 
@@ -512,7 +542,12 @@ print(cross_val_score(pipe, X_train, y_train, cv=5, scoring="roc_auc").mean())
 
 **Từ khóa:** lựa chọn biến (feature selection), lọc (filter), bao bọc (wrapper), nhúng (embedded), chọn tiến (forward selection), loại lùi (backward elimination), đa cộng tuyến (multicollinearity), điều chuẩn (regularization), thông tin tương hỗ (mutual information), giá trị Shapley (SHAP).
 
-<details markdown="1"><summary>Câu hỏi: Vì sao một biến chấm riêng điểm thấp vẫn có thể được chọn tiến lấy rất sớm?</summary>Phương pháp lọc chỉ nhìn sức dự báo riêng lẻ từng biến, còn chọn tiến xem biến đó bổ sung thêm được gì cho các biến đã có. Ví dụ cột <code>han_muc</code> chỉ hạng 12 riêng lẻ nhưng được chọn ngay sau <code>tt_t9</code> vì cung cấp thông tin khác biệt thay vì lặp lại lịch sử trả nợ.</details>
+<details markdown="1">
+<summary>Câu hỏi: Vì sao một biến chấm riêng điểm thấp vẫn có thể được chọn tiến lấy rất sớm?</summary>
+
+Phương pháp lọc chỉ nhìn sức dự báo riêng lẻ từng biến, còn chọn tiến xem biến đó bổ sung thêm được gì cho các biến đã có. Ví dụ cột <code>han_muc</code> chỉ hạng 12 riêng lẻ nhưng được chọn ngay sau <code>tt_t9</code> vì cung cấp thông tin khác biệt thay vì lặp lại lịch sử trả nợ.
+
+</details>
 
 ## Phần 3. Mô hình hóa học có giám sát
 
@@ -580,7 +615,12 @@ gs.fit(X_train, y_train)
 
 **Từ khóa:** hồi quy tuyến tính (OLS), hồi quy đa thức (polynomial regression), điều chuẩn (regularization), phạt L2 (Ridge), phạt L1 (Lasso), đánh đổi chệch–phương sai (bias–variance tradeoff), quá khớp (overfitting), chưa khớp (underfitting), nhất quán (consistency).
 
-<details markdown="1"><summary>Câu hỏi: Vì sao một mô hình có tương quan <code>r²(y, ŷ) = 1,00</code> trên tập kiểm tra vẫn có thể cho <code>R²</code> âm?</summary>Hệ số <code>r²</code> chỉ đo mức độ cùng chiều tuyến tính nên không phạt việc đoán lệch hằng số về một phía. Ngược lại, <code>R² = 1 − RSS/TSS</code> so sai số thực tế với mô hình đoán bằng trung bình; nếu đoán lệch đều khiến <code>RSS</code> lớn hơn <code>TSS</code> thì <code>R²</code> bị âm.</details>
+<details markdown="1">
+<summary>Câu hỏi: Vì sao một mô hình có tương quan <code>r²(y, ŷ) = 1,00</code> trên tập kiểm tra vẫn có thể cho <code>R²</code> âm?</summary>
+
+Hệ số <code>r²</code> chỉ đo mức độ cùng chiều tuyến tính nên không phạt việc đoán lệch hằng số về một phía. Ngược lại, <code>R² = 1 − RSS/TSS</code> so sai số thực tế với mô hình đoán bằng trung bình; nếu đoán lệch đều khiến <code>RSS</code> lớn hơn <code>TSS</code> thì <code>R²</code> bị âm.
+
+</details>
 
 ### 3.2. Phân loại truyền thống và tổ hợp cây
 
@@ -647,7 +687,12 @@ print("AUC:", round(auc.mean(), 3), "DLC:", round(auc.std(), 3))
 
 **Từ khóa:** hồi quy Logistic (logistic regression), k hàng xóm gần nhất (kNN), cây quyết định (decision tree), cắt tỉa (pruning), lấy mẫu bootstrap, tổ hợp mô hình (ensemble), Bagging, Random Forest, Boosting, máy vectơ hỗ trợ (SVM).
 
-<details markdown="1"><summary>Câu hỏi: Điểm khác biệt cốt lõi giữa Random Forest và Boosting khi kết hợp nhiều cây là gì?</summary>Random Forest huấn luyện song song nhiều cây sâu độc lập (trên mẫu bootstrap và tập con biến ngẫu nhiên) rồi bỏ phiếu để giảm phương sai. Boosting huấn luyện nối tiếp nhiều cây nông, trong đó cây sau tập trung sửa lỗi của cây trước để giảm độ chệch.</details>
+<details markdown="1">
+<summary>Câu hỏi: Điểm khác biệt cốt lõi giữa Random Forest và Boosting khi kết hợp nhiều cây là gì?</summary>
+
+Random Forest huấn luyện song song nhiều cây sâu độc lập (trên mẫu bootstrap và tập con biến ngẫu nhiên) rồi bỏ phiếu để giảm phương sai. Boosting huấn luyện nối tiếp nhiều cây nông, trong đó cây sau tập trung sửa lỗi của cây trước để giảm độ chệch.
+
+</details>
 
 ### 3.3. Mạng neural truyền thẳng (MLP) và học sâu
 
@@ -742,7 +787,12 @@ print("AUC:", round(auc.mean(), 3), "DLC:", round(auc.std(), 3))
 
 **Từ khóa:** mạng neural (neural network), mạng truyền thẳng nhiều lớp (MLP), học sâu (deep learning), nơ-ron (neuron), độ lệch (bias), hàm kích hoạt (activation function), ReLU, lan truyền ngược (backpropagation), epoch, `adam`.
 
-<details markdown="1"><summary>Câu hỏi: Vì sao một mạng có 2 lớp ẩn nhưng dùng hàm kích hoạt tuyến tính vẫn không giải được bài toán XOR?</summary>Tổ hợp nhiều phép cộng và nhân tuyến tính liên tiếp vẫn rút gọn thành một đường thẳng duy nhất. Mạng cần phần "bẻ cong" của hàm kích hoạt phi tuyến (như ReLU hay Tanh) ở lớp ẩn thì mới ghép được ranh giới cong để tách các góc XOR.</details>
+<details markdown="1">
+<summary>Câu hỏi: Vì sao một mạng có 2 lớp ẩn nhưng dùng hàm kích hoạt tuyến tính vẫn không giải được bài toán XOR?</summary>
+
+Tổ hợp nhiều phép cộng và nhân tuyến tính liên tiếp vẫn rút gọn thành một đường thẳng duy nhất. Mạng cần phần "bẻ cong" của hàm kích hoạt phi tuyến (như ReLU hay Tanh) ở lớp ẩn thì mới ghép được ranh giới cong để tách các góc XOR.
+
+</details>
 
 ## Phần 4. Mô hình hóa học không giám sát
 
@@ -821,7 +871,12 @@ print(ho_so)
 
 **Từ khóa:** học không giám sát (unsupervised learning), phân cụm (clustering), K-means, tâm cụm (centroid), `inertia_`, `k-means++`, `MiniBatchKMeans`, phân cụm phân cấp (hierarchical clustering), DBSCAN, GMM.
 
-<details markdown="1"><summary>Câu hỏi: Vì sao không thể đưa trực tiếp <code>AgglomerativeClustering</code> vào pipeline dự báo khách hàng mới?</summary>Lớp <code>AgglomerativeClustering</code> trong <code>scikit-learn</code> không có lệnh <code>predict</code> để gán một quan sát mới vào cụm đã học, khác với <code>KMeans</code> vốn gán theo tâm cụm gần nhất.</details>
+<details markdown="1">
+<summary>Câu hỏi: Vì sao không thể đưa trực tiếp <code>AgglomerativeClustering</code> vào pipeline dự báo khách hàng mới?</summary>
+
+Lớp <code>AgglomerativeClustering</code> trong <code>scikit-learn</code> không có lệnh <code>predict</code> để gán một quan sát mới vào cụm đã học, khác với <code>KMeans</code> vốn gán theo tâm cụm gần nhất.
+
+</details>
 
 ### 4.2. Đánh giá phân cụm bằng 4 lớp bằng chứng
 
@@ -881,7 +936,12 @@ print("ARI:", round(adjusted_rand_score(nhan_cum, nhan_b), 3))
 
 **Từ khóa:** đánh giá nội tại (internal validation), độ ổn định (stability), phương pháp khuỷu tay (Elbow), hệ số Silhouette (`silhouette_score`), Davies–Bouldin, Calinski–Harabasz, `ARI` (`adjusted_rand_score`), hồ sơ cụm (cluster profile), biến đối chiếu giữ riêng.
 
-<details markdown="1"><summary>Câu hỏi: Vì sao một cách chia cụm đạt điểm nội tại tới 0,79 vẫn có thể vô dụng hơn cách chia đạt 0,29?</summary>Điểm cao đôi khi đến từ việc tách vài điểm ngoại lai thành một cụm siêu nhỏ (ví dụ tách 6 khách khỏi 434 khách). Phải xem kèm kích thước cụm, độ ổn định và khả năng hành động quản lý mới biết cách chia có dùng được hay không.</details>
+<details markdown="1">
+<summary>Câu hỏi: Vì sao một cách chia cụm đạt điểm nội tại tới 0,79 vẫn có thể vô dụng hơn cách chia đạt 0,29?</summary>
+
+Điểm cao đôi khi đến từ việc tách vài điểm ngoại lai thành một cụm siêu nhỏ (ví dụ tách 6 khách khỏi 434 khách). Phải xem kèm kích thước cụm, độ ổn định và khả năng hành động quản lý mới biết cách chia có dùng được hay không.
+
+</details>
 
 ## Phần 5. Đánh giá, ra quyết định quản lý và đạo đức triển khai
 
@@ -954,7 +1014,12 @@ print("F1:", round(f1_score(y_train, nhan_oof), 3), "AUC:", round(roc_auc_score(
 
 **Từ khóa:** ma trận nhầm lẫn (confusion matrix), Precision, Recall, Specificity, F1-score, đường cong ROC, diện tích AUC, kiểm tra chéo phân tầng (`StratifiedKFold`), `GridSearchCV`, mất cân bằng lớp (class imbalance).
 
-<details markdown="1"><summary>Câu hỏi: Hai mô hình có đường ROC cắt nhau thì có nên chỉ dựa vào AUC để chọn không?</summary>Không đủ nếu doanh nghiệp có ràng buộc cụ thể (như giới hạn tỷ lệ báo nhầm hoặc cần Recall tối thiểu). AUC chỉ tóm tắt chung; phải soi trực tiếp đường ROC để xem mô hình nào vượt trội đúng tại vùng vận hành mong muốn.</details>
+<details markdown="1">
+<summary>Câu hỏi: Hai mô hình có đường ROC cắt nhau thì có nên chỉ dựa vào AUC để chọn không?</summary>
+
+Không đủ nếu doanh nghiệp có ràng buộc cụ thể (như giới hạn tỷ lệ báo nhầm hoặc cần Recall tối thiểu). AUC chỉ tóm tắt chung; phải soi trực tiếp đường ROC để xem mô hình nào vượt trội đúng tại vùng vận hành mong muốn.
+
+</details>
 
 ### 5.2. Chọn ngưỡng theo chi phí và giới hạn nguồn lực
 
@@ -1011,7 +1076,12 @@ print("Nguong toi uu:", round(luoi_nguong[np.argmin(chi_phi)], 2), "Chi phi:", m
 
 **Từ khóa:** ngưỡng quyết định (threshold), chi phí sai lầm (misclassification cost), tỷ lệ chi phí FN/FP, dự báo ngoài mẫu (out-of-fold), độ khớp xác suất (calibration), đồ thị ngưỡng–chi phí, giới hạn nguồn lực, `TunedThresholdClassifierCV`.
 
-<details markdown="1"><summary>Câu hỏi: Vì sao ở tỷ lệ chi phí 5:1, ngưỡng mặc định 0,50 có thể tốn kém hơn cả việc gắn cờ toàn bộ khách hàng?</summary>Ngưỡng 0,50 coi hai loại sai đắt ngang nhau nên bỏ sót rất nhiều ca vỡ nợ (FN) với mức phạt gấp 5 lần báo nhầm (FP). Trong dữ liệu minh họa 2.000 khách, tổng chi phí tại 0,50 vọt lên 1.767, cao hơn mức 1.558 khi gắn cờ tất cả.</details>
+<details markdown="1">
+<summary>Câu hỏi: Vì sao ở tỷ lệ chi phí 5:1, ngưỡng mặc định 0,50 có thể tốn kém hơn cả việc gắn cờ toàn bộ khách hàng?</summary>
+
+Ngưỡng 0,50 coi hai loại sai đắt ngang nhau nên bỏ sót rất nhiều ca vỡ nợ (FN) với mức phạt gấp 5 lần báo nhầm (FP). Trong dữ liệu minh họa 2.000 khách, tổng chi phí tại 0,50 vọt lên 1.767, cao hơn mức 1.558 khi gắn cờ tất cả.
+
+</details>
 
 ### 5.3. Triển khai, giải thích, đạo đức và pháp lý
 
@@ -1075,7 +1145,12 @@ for ten, bang in kiem_tra.groupby("nhom"):
 
 **Từ khóa:** triển khai mô hình (deployment), giám sát (monitoring), giải thích được (explainability), biến đại diện (proxy variable), công bằng (fairness), `SHAP`, Datasheet, Model Card, đạo đức AI (AI ethics), Luật Bảo vệ dữ liệu cá nhân.
 
-<details markdown="1"><summary>Câu hỏi: Vì sao loại bỏ cột giới tính và tuổi khỏi dữ liệu đầu vào vẫn chưa chắc bảo đảm mô hình công bằng?</summary>Các biến còn lại (như khu vực sống, nghề nghiệp hay hành vi chi tiêu) có thể đóng vai biến đại diện và mang thông tin tương đương giới tính hoặc tuổi. Vì vậy, vẫn cần đo và so sánh tỷ lệ sai số giữa các nhóm sau khi mô hình dự báo.</details>
+<details markdown="1">
+<summary>Câu hỏi: Vì sao loại bỏ cột giới tính và tuổi khỏi dữ liệu đầu vào vẫn chưa chắc bảo đảm mô hình công bằng?</summary>
+
+Các biến còn lại (như khu vực sống, nghề nghiệp hay hành vi chi tiêu) có thể đóng vai biến đại diện và mang thông tin tương đương giới tính hoặc tuổi. Vì vậy, vẫn cần đo và so sánh tỷ lệ sai số giữa các nhóm sau khi mô hình dự báo.
+
+</details>
 
 ## Bảng tra cứu nhanh scikit-learn
 
