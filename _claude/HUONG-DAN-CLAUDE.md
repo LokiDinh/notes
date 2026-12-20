@@ -4,7 +4,7 @@
 > Khi cấu trúc, quy ước hay quy trình thay đổi, Claude cập nhật file này qua kết nối GitHub (repo `LokiDinh/notes`, nhánh `main`, đường dẫn `_claude/HUONG-DAN-CLAUDE.md`) và ghi ngày vào mục "Nhật ký thay đổi" cuối file.
 > Thư mục `_claude/` bắt đầu bằng dấu gạch dưới nên Jekyll bỏ qua, file không xuất hiện trên website.
 
-Cập nhật lần cuối: 21/12/2026 (hình SVG cũng làm ở cuộc trò chuyện riêng)
+Cập nhật lần cuối: 21/12/2026 (xong chuyên đề 5 KHDL)
 
 ---
 
@@ -72,6 +72,7 @@ Cập nhật lần cuối: 21/12/2026 (hình SVG cũng làm ở cuộc trò chuy
 - Kẹt ở "Đang kết nối với Gemini Notebook" quá lâu: tải lại trang và gửi lại.
 - Câu trả lời dài (mô phỏng, nhiều SVG) có thể "suy nghĩ" 3–8 phút và giao diện ngừng cập nhật giữa chừng dù vẫn đang chạy: chờ khoảng 1 phút rồi tải lại trang để xem bản đã lưu; đừng tải lại liên tục. Nếu bản lưu dừng hẳn mà không có `</html>` hay `</svg>`, bấm "Ngừng tạo câu trả lời" rồi yêu cầu viết lại gọn hơn (HTML dưới 12.000 ký tự, mỗi SVG dưới 5.000 ký tự) hoặc chỉ phần bị thiếu.
 - Cấp độ tư duy có thể tự trở về "Thấp" sau khi tải lại trang: kiểm tra nhãn nút chọn chế độ là "Neon Trung bình" trước khi gửi.
+- Cuộc trò chuyện trong sổ chỉ hiện trong danh sách sau khi Gemini bắt đầu trả lời, và mở thẳng `/app/<mã>` ở tab khác sẽ bị chuyển về trang chủ: đó **không** có nghĩa là cuộc trò chuyện đã mất. Muốn xem bản đã lưu thì mở trang sổ rồi bấm vào cuộc trò chuyện trong danh sách "Các cuộc trò chuyện trước đây"; đừng gửi lại prompt chỉ vì tưởng bị mất.
 - Dùng trình duyệt Chrome của người dùng (Claude in Chrome), không dùng trình duyệt tích hợp của app Claude: trình duyệt tích hợp chưa đăng nhập Google và Google yêu cầu xác minh video selfie.
 - Lưu kết quả đã lấy vào `localStorage` của tab Gemini (ví dụ `__cd3_bai`, `__cd3_sim`) để không mất khi tải lại trang.
 - Lấy code: `model-response` cuối → `code-block code` → `textContent`. Câu trả lời dài vẫn có thể đang chạy dù trông như xong: kiểm tra độ dài hai lần cách nhau 10 giây, và với HTML phải kết thúc bằng `</html>`.
@@ -162,7 +163,7 @@ _Đang chuẩn bị._
 | Thẻ nhận diện `<THE>` | `chuyên đề KHDL` |
 | Kiểu trang tương tác | mô phỏng thuật toán (mục 5.4, kiểu A) |
 | Code mẫu | Python, scikit-learn (`~~~python`) |
-| Tiến độ | chuyên đề 1–4 xong (1 có lược đồ và 5 hình; 2 chưa có hình; 3 có 3 hình; 4 có 4 hình) |
+| Tiến độ | chuyên đề 1–5 xong (1 có lược đồ và 5 hình; 2 chưa có hình; 3 có 3 hình; 4 có 4 hình; 5 có 4 hình do Claude vẽ) |
 
 Thêm môn mới: thêm một cột vào bảng này (mục 5.2).
 
@@ -233,11 +234,12 @@ Người dùng sẽ mở một cuộc trò chuyện mới trong project và cho 
 | File > 64 KB không gửi được qua kết nối GitHub | Dùng trang upload trong trình duyệt |
 | `create_or_update_file` với tham chiếu sha256 báo lỗi khi file < 2.000 ký tự | Viết nội dung thẳng |
 | Mô phỏng bị Gemini cắt ngang ở khoảng 21.000 ký tự khi gửi tiếp trong cuộc trò chuyện của bài | Gửi Prompt 2 ở cuộc trò chuyện mới, yêu cầu code dưới 12.000 ký tự |
+| Gemini vẽ SVG quá lâu (hơn 20 phút) hoặc trả lời "Tôi không thể trợ giúp về điều đó" | Chờ tối đa khoảng 10 phút; nếu vẫn chưa có, Claude tự vẽ hình SVG đơn giản trong máy làm việc (Python sinh mã, `rsvg-convert` xem ảnh, kiểm tra chữ tràn/đè bằng getBBox trên trang thật) rồi đẩy bằng kết nối GitHub |
 | Bias² ước lượng từ 20 lần lấy mẫu bị thổi phồng ở bậc cao (trung bình 20 đường còn nhiễu) | Trừ `s²/R` khỏi bias² và chia phương sai cho `R − 1`; nói chung: đối chiếu mọi con số mô phỏng với lý thuyết ở cả hai đầu thang |
 
 ## 8. Việc đang chờ (người dùng quyết định)
 
-- KHDL: chuyên đề 4 trở đi (danh sách ở `_data/khdl-chuyen-de.yml`); có thể đặt lịch chạy hằng ngày 05:00 giờ Việt Nam cho từng môn (lời nhắn của lịch chỉ cần nêu tên môn, đọc file này và làm mục 5.3).
+- KHDL: chuyên đề 6 trở đi (danh sách ở `_data/khdl-chuyen-de.yml`); có thể đặt lịch chạy hằng ngày 05:00 giờ Việt Nam cho từng môn (lời nhắn của lịch chỉ cần nêu tên môn, đọc file này và làm mục 5.3).
 - KHDL: bổ sung lược đồ và hình minh họa cho chuyên đề 2 (chuẩn hóa).
 - Các môn khác: chưa bắt đầu; người dùng sẽ mở cuộc trò chuyện riêng cho từng môn trong project Creator_Web (mục 5.2).
 - Trang ôn thi KHDL (mẫu A), xem lại mục 5.2/5.3 bài tổng hợp, link NotebookLM cho ask-ai-config, phần placeholder của portfolio, quyết định về WordPress cũ, xóa file tạm trên Drive ("Ban do cac nhom mo hinh - nguon cho Gemini").
@@ -249,3 +251,4 @@ Người dùng sẽ mở một cuộc trò chuyện mới trong project và cho 
 - 21/12/2026: tổng quát hóa cho nhiều môn: bảng thông số môn (5.1), quy trình bắt đầu môn mới (5.2), quy trình chuyên đề dùng chung (5.3), 5 kiểu trang tương tác theo loại môn (5.4), đoạn Liquid liệt kê chuyên đề dùng chung (mục 4).
 - 21/12/2026: xong chuyên đề 3 KHDL (bias–variance, 3 hình). Theo yêu cầu người dùng: Prompt 2 (trang tương tác) luôn làm ở một cuộc trò chuyện mới riêng trong sổ Gemini của môn (5.3 bước 5); thêm lưu ý khi Gemini chạy lâu, dùng Chrome thay trình duyệt tích hợp (mục 3); thêm 2 lỗi vào mục 7.
 - 21/12/2026: xong chuyên đề 4 KHDL (xác thực chéo, 4 hình, mô phỏng có chế độ thử 200 random_state). Prompt 3 (hình SVG) chuyển sang cuộc trò chuyện mới riêng (5.3 bước 2, 6); chỉ bấm "Sao chép tệp SVG".
+- 21/12/2026: xong chuyên đề 5 KHDL (rò rỉ dữ liệu và Pipeline). Bài và mô phỏng do Gemini soạn (mô phỏng: AUC 30 seed, cách sai ≈ 0,91, cách đúng ≈ 0,49; iframe cao 1000px vì ở bề rộng khoảng 700px nội dung cao khoảng 995px). Gemini vẽ SVG quá lâu và từ chối một lần nên Claude tự vẽ 4 hình. Thêm lưu ý mở lại cuộc trò chuyện từ danh sách của sổ (mục 3) và một lỗi vào mục 7.
