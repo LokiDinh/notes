@@ -65,6 +65,10 @@ EDA không phải là bước "vẽ cho đẹp" mang tính thủ tục. Đây l�
 | 8. Quan hệ dạng hình | Vẽ ma trận phân tán để quét nhanh, sau đó phóng to các cặp nổi bật | `matplotlib`, `seaborn` (`pairplot`, `scatter`) | Hình dạng quan hệ có khớp với hệ số tương quan không? |
 | 9. Dữ liệu nhiều chiều | So sánh các lớp trên toàn bộ thuộc tính cùng lúc (trục song song, Andrews curves) | `pandas`, `matplotlib` | Thuộc tính nào giúp tách các lớp tốt nhất? |
 
+![Lược đồ quy trình 9 bước EDA](/notes/assets/img/khdl/eda-quy-trinh-9-buoc.svg)
+*Hình 1. Lộ trình 9 bước khám phá dữ liệu: chuẩn bị → từng biến và nhóm → quan hệ giữa các biến.*
+{: .text-center}
+
 Lộ trình 9 bước là một kim chỉ nam linh hoạt chứ không phải quy trình cứng nhắc. Tùy vào đặc thù dữ liệu và mục tiêu bài toán, bạn hoàn toàn có thể bỏ qua bước không cần thiết hoặc đảo thứ tự thực hiện. Điều cốt lõi là luôn giữ tư duy đặt câu hỏi trước khi gõ lệnh vẽ biểu đồ.
 
 ## Thống kê mô tả và giới hạn của con số (bộ tứ Anscombe)
@@ -96,20 +100,36 @@ Mắt người rất nhạy trong việc nhận diện mẫu hình và điểm b
 
 ### 1. Biểu đồ tần suất (Histogram)
 
+![Histogram lệch phải có chú thích đỉnh, đuôi, trung vị và trung bình](/notes/assets/img/khdl/eda-histogram.svg)
+*Hình 2. Histogram lệch phải: trung bình bị đuôi dài kéo sang phải so với trung vị.*
+{: .text-center}
+
 * **Nhìn gì:** Xem hình dạng phân phối của một biến liên tục. Chú ý xem dữ liệu có dạng hình chuông đối xứng hay bị lệch trái/lệch phải (đuôi kéo dài về một phía), và đặc biệt là có bao nhiêu đỉnh. Nếu có nhãn lớp, hãy vẽ phân tầng theo lớp để xem mức độ chồng lấn.
 * **Cảnh giác gì:** Hình dạng histogram phụ thuộc khá nhiều vào số lượng khoảng chia (bins). Ngoài ra, một biểu đồ có hai hoặc nhiều đỉnh thường là dấu hiệu của nhiều nhóm khác nhau đang bị gộp chung. Ví dụ, histogram chiều dài cánh hoa của cả bộ Iris có hai đỉnh rõ rệt; khi tách màu theo loài, ta thấy ngay *setosa* đứng riêng một cụm còn *versicolor* và *virginica* chồng lấn nhau ở phía trên.
 
 ### 2. Biểu đồ hộp (Boxplot)
+
+![Boxplot có chú thích Q1, trung vị, Q3, IQR, râu và ngoại lai](/notes/assets/img/khdl/eda-boxplot.svg)
+*Hình 3. Cách đọc boxplot và so sánh hai nhóm.*
+{: .text-center}
 
 * **Nhìn gì:** Nắm nhanh năm mốc tóm tắt (giá trị nhỏ nhất, tứ phân vị Q1, trung vị, Q3, lớn nhất) và độ rộng của hộp (khoảng tứ phân vị IQR). Boxplot đặc biệt mạnh khi đặt cạnh nhau để so sánh phân phối giữa nhiều nhóm và phát hiện nhanh các điểm ngoại lai nằm ngoài hai đầu ria.
 * **Cảnh giác gì:** Boxplot che giấu cấu trúc chi tiết bên trong chiếc hộp. Một phân phối hình chuông và một phân phối hai đỉnh hoàn toàn có thể cho ra hai chiếc hộp trông giống nhau. Do đó, hãy dùng boxplot song hành với histogram thay vì thay thế hoàn toàn.
 
 ### 3. Biểu đồ phân tán (Scatterplot)
 
+![Bốn dạng quan hệ trên biểu đồ phân tán](/notes/assets/img/khdl/eda-scatter.svg)
+*Hình 4. Bốn dạng quan hệ thường gặp; r gần 0 không có nghĩa là không có quan hệ.*
+{: .text-center}
+
 * **Nhìn gì:** Quan sát mối liên hệ giữa hai biến liên tục. Nếu các điểm xếp dọc theo một đường thẳng, hai biến có tương quan tuyến tính; nếu rải đều không theo hướng nào, chúng ít liên hệ. Tô màu điểm theo nhãn lớp giúp thấy ngay các cụm tách biệt và những điểm nằm lạc khỏi xu hướng chung.
 * **Cảnh giác gì:** Một scatterplot tĩnh chỉ biểu diễn tốt hai biến số (thêm tối đa một biến phân loại qua màu sắc). Khi dữ liệu có quá nhiều quan sát, các điểm dễ đè lên nhau làm mờ mật độ thật. Khi cần quét nhanh nhiều biến, hãy dùng ma trận phân tán (scatter matrix / `pairplot`) để chọn ra các cặp đáng phóng to.
 
 ### 4. Bản đồ nhiệt tương quan (Correlation Heatmap)
+
+![Heatmap tương quan 5 biến](/notes/assets/img/khdl/eda-heatmap.svg)
+*Hình 5. Heatmap tương quan: ô màu đậm ngoài đường chéo báo hiệu thông tin trùng lặp.*
+{: .text-center}
 
 * **Nhìn gì:** Dùng màu sắc để quét nhanh toàn bộ ma trận hệ số tương quan Pearson giữa các cặp biến số. Những ô có màu đậm ($\vert{}r\vert{}$ gần 1) báo hiệu thông tin trùng lặp. Trên dữ liệu Iris, chiều dài và chiều rộng cánh hoa có $r = 0{,}96$, nghĩa là hai cột này mang gần như cùng một thông tin. Phát hiện này trực tiếp gợi ý cho bước giảm số chiều bằng PCA (Buổi 8) hoặc lựa chọn biến để tránh đa cộng tuyến (Buổi 4 và Buổi 9).
 * **Cảnh giác gì:** Vì dựa trên hệ số Pearson, heatmap chỉ bắt được quan hệ tuyến tính và hoàn toàn mù trước các quan hệ hình chữ U hay đường cong. Đừng vội loại bỏ một biến chỉ vì thấy ô tương quan của nó với biến mục tiêu có màu nhạt gần bằng 0.
