@@ -30,7 +30,7 @@
   buoi: "Buổi 1, 4, 6"
   mo_phong: "Thanh trượt độ phức tạp (bậc đa thức hoặc độ sâu cây) và nút 'Lấy mẫu train mới'. Mô hình đơn giản lệch đều khỏi đường thật; mô hình quá phức tạp đổi hình mỗi lần lấy mẫu; lỗi train giảm dần còn lỗi validation hình chữ U"
   rut_ra: "Thấy tận mắt chệch và phương sai, biết khi nào nên thêm dữ liệu hay giảm độ phức tạp"
-  trang_thai: chua
+  trang_thai: xong
 - stt: 4
   chang: 1
   slug: xac-thuc-cheo
