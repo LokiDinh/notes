@@ -246,7 +246,6 @@ svg{display:block;width:100%;height:auto}
     });
     const ey = sy(exp);
     s += `<line x1="${L}" y1="${ey}" x2="${420 - R}" y2="${ey}" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,3"/>`;
-    s += `<text x="${420 - R - 2}" y="${ey - 4}" text-anchor="end" font-size="10" font-weight="600" fill="#dc2626">10/k = ${fN(exp, 1)}</text>`;
     $('barSvg').innerHTML = s;
   }
 
