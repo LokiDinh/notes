@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" font-family="system-ui, sans-serif">
+  <defs>
+    <marker id="arrow-eda" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+    </marker>
+  </defs>
+
+  <rect width="960" height="520" fill="#ffffff" />
+
+  
+  <text x="480" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Quy trình 9 bước khám phá dữ liệu (EDA)</text>
+
+  
+  <g font-size="13.5" fill="#334155">
+    <rect x="172" y="50" width="16" height="16" rx="4" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8" />
+    <text x="196" y="63">Bước 1: Chuẩn bị dữ liệu</text>
+
+    <rect x="382" y="50" width="16" height="16" rx="4" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8" />
+    <text x="406" y="63">Bước 2–6: Từng biến và nhóm</text>
+
+    <rect x="618" y="50" width="16" height="16" rx="4" fill="#fff7ed" stroke="#f59e0b" stroke-width="1.8" />
+    <text x="642" y="63">Bước 7–9: Quan hệ giữa các biến</text>
+  </g>
+
+  
+  <g stroke="#64748b" stroke-width="2.2" fill="none" marker-end="url(#arrow-eda)">
+    
+    <line x1="302" y1="142" x2="341" y2="142" />
+    <line x1="613" y1="142" x2="652" y2="142" />
+    
+    <line x1="791" y1="194" x2="791" y2="231" />
+    
+    <line x1="658" y1="290" x2="619" y2="290" />
+    <line x1="347" y1="290" x2="308" y2="290" />
+    
+    <line x1="169" y1="342" x2="169" y2="379" />
+    
+    <line x1="302" y1="438" x2="341" y2="438" />
+    <line x1="613" y1="438" x2="652" y2="438" />
+  </g>
+
+  
+  
+  <g>
+    <rect x="36" y="90" width="266" height="104" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2" />
+    <circle cx="64" cy="120" r="15" fill="#059669" />
+    <text x="64" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
+    <text x="88" y="125" font-size="15.5" font-weight="700" fill="#0f172a">Tổ chức dữ liệu</text>
+    <text x="52" y="156" font-size="13" fill="#334155">Bảng phẳng, kiểm kiểu &amp; ô thiếu</text>
+    <text x="52" y="176" font-size="13" fill="#047857" font-weight="600">pandas: read_csv, isna, dtypes</text>
+  </g>
+
+  
+  <g>
+    <rect x="347" y="90" width="266" height="104" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
+    <circle cx="375" cy="120" r="15" fill="#2563eb" />
+    <text x="375" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
+    <text x="399" y="125" font-size="15.5" font-weight="700" fill="#0f172a">Điểm trung tâm</text>
+    <text x="363" y="156" font-size="13" fill="#334155">Giá trị điển hình của từng biến?</text>
+    <text x="363" y="176" font-size="13" fill="#1d4ed8" font-weight="600">Trung bình, trung vị, yếu vị</text>
+  </g>
+
+  
+  <g>
+    <rect x="658" y="90" width="266" height="104" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
+    <circle cx="686" cy="120" r="15" fill="#2563eb" />
+    <text x="686" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3</text>
+    <text x="710" y="125" font-size="15.5" font-weight="700" fill="#0f172a">Độ phân tán</text>
+    <text x="674" y="156" font-size="13" fill="#334155">Dữ liệu tụ quanh tâm hay trải rộng?</text>
+    <text x="674" y="176" font-size="13" fill="#1d4ed8" font-weight="600">Khoảng, phương sai, độ lệch chuẩn</text>
+  </g>
+
+  
+  
+  <g>
+    <rect x="658" y="238" width="266" height="104" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
+    <circle cx="686" cy="268" r="15" fill="#2563eb" />
+    <text x="686" y="273" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">4</text>
+    <text x="710" y="273" font-size="15.5" font-weight="700" fill="#0f172a">Phân phối một biến</text>
+    <text x="674" y="304" font-size="13" fill="#334155">Phân phối lệch hay có nhiều đỉnh?</text>
+    <text x="674" y="324" font-size="13" fill="#1d4ed8" font-weight="600">Histogram, phân tầng theo lớp</text>
+  </g>
+
+  
+  <g>
+    <rect x="347" y="238" width="266" height="104" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
+    <circle cx="375" cy="268" r="15" fill="#2563eb" />
+    <text x="375" y="273" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">5</text>
+    <text x="399" y="273" font-size="15.5" font-weight="700" fill="#0f172a">Bảng xoay (Pivot)</text>
+    <text x="363" y="304" font-size="13" fill="#334155">Các nhóm khác nhau ở biến nào?</text>
+    <text x="363" y="324" font-size="13" fill="#1d4ed8" font-weight="600">groupby, pivot_table, crosstab</text>
+  </g>
+
+  
+  <g>
+    <rect x="36" y="238" width="266" height="104" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
+    <circle cx="64" cy="268" r="15" fill="#2563eb" />
+    <text x="64" y="273" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">6</text>
+    <text x="88" y="273" font-size="15.5" font-weight="700" fill="#0f172a">Kiểm tra ngoại lai</text>
+    <text x="52" y="304" font-size="13" fill="#334155">Có điểm cực đoan làm méo số?</text>
+    <text x="52" y="324" font-size="13" fill="#1d4ed8" font-weight="600">Quy tắc IQR, boxplot, scatterplot</text>
+  </g>
+
+  
+  
+  <g>
+    <rect x="36" y="386" width="266" height="104" rx="12" fill="#fff7ed" stroke="#f59e0b" stroke-width="2" />
+    <circle cx="64" cy="416" r="15" fill="#d97706" />
+    <text x="64" y="421" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">7</text>
+    <text x="88" y="421" font-size="15.5" font-weight="700" fill="#0f172a">Quan hệ dạng số</text>
+    <text x="52" y="452" font-size="13" fill="#334155">Cặp biến nào biến động cùng nhau?</text>
+    <text x="52" y="472" font-size="13" fill="#b45309" font-weight="600">Ma trận tương quan, heatmap</text>
+  </g>
+
+  
+  <g>
+    <rect x="347" y="386" width="266" height="104" rx="12" fill="#fff7ed" stroke="#f59e0b" stroke-width="2" />
+    <circle cx="375" cy="416" r="15" fill="#d97706" />
+    <text x="375" y="421" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">8</text>
+    <text x="399" y="421" font-size="15.5" font-weight="700" fill="#0f172a">Quan hệ dạng hình</text>
+    <text x="363" y="452" font-size="13" fill="#334155">Hình dạng có khớp hệ số r không?</text>
+    <text x="363" y="472" font-size="13" fill="#b45309" font-weight="600">pairplot, scatterplot phân tầng</text>
+  </g>
+
+  
+  <g>
+    <rect x="658" y="386" width="266" height="104" rx="12" fill="#fff7ed" stroke="#f59e0b" stroke-width="2" />
+    <circle cx="686" cy="416" r="15" fill="#d97706" />
+    <text x="686" y="421" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">9</text>
+    <text x="710" y="421" font-size="15.5" font-weight="700" fill="#0f172a">Dữ liệu nhiều chiều</text>
+    <text x="674" y="452" font-size="13" fill="#334155">Biến nào tách các lớp tốt nhất?</text>
+    <text x="674" y="472" font-size="13" fill="#b45309" font-weight="600">Trục song song, Andrews curves</text>
+  </g>
+</svg>
