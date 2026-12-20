@@ -336,7 +336,8 @@ canvas{width:100%;height:265px;display:block;cursor:default}
     $('leg-ens').style.display = st.ens ? 'inline' : 'none';
     $('k-tr').textContent = fmt(cur.tr);
     $('k-va').textContent = fmt(cur.va);
-    $('k-bi').textContent = fmt(bv.b2);
+    // bias² nhỏ hơn sai số ước lượng (≈ variance·√2/N_BV) thì không phân biệt được với 0
+    $('k-bi').textContent = bv.b2 < 2 * Math.SQRT2 * bv.vr / N_BV ? '≈ 0' : fmt(bv.b2);
     $('k-vr').textContent = fmt(bv.vr);
 
     const m = $('msg');
