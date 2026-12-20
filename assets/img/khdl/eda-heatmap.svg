@@ -136,7 +136,7 @@
 
   
   <g transform="translate(706, 132)">
-    <rect width="154" height="176" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="1.8" />
+    <rect width="154" height="196" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="1.8" />
     <rect x="14" y="16" width="26" height="18" fill="#dc2626" stroke="#0f172a" stroke-width="3" />
     <rect x="14" y="16" width="26" height="18" fill="none" stroke="#facc15" stroke-width="1.6" />
     <text x="48" y="30" font-size="13.5" font-weight="700" fill="#854d0e">r = 0,91</text>
@@ -146,7 +146,8 @@
     <text x="14" y="104" font-size="13" fill="#334155">biến động gần như</text>
     <text x="14" y="124" font-size="13" fill="#334155">cùng nhau. Cân nhắc</text>
     <text x="14" y="144" font-size="13" fill="#334155">bỏ 1 biến hoặc dùng</text>
-    <text x="14" y="164" font-size="13" fill="#334155">PCA để tránh cộng tuyến.</text>
+    <text x="14" y="164" font-size="13" fill="#334155">PCA để tránh</text>
+    <text x="14" y="184" font-size="13" fill="#334155">cộng tuyến.</text>
   </g>
 
   
