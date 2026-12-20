@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mô phỏng Chuẩn hóa dữ liệu &amp; Biến đổi log</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #dbe3ee;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --success: #0f766e;
+      --info-bg: #f0f9ff;
+      --info-border: #0284c7;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.38;
+    }
+
+    .app {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    /* Thanh điều khiển trên cùng */
+    .topbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mode-group {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .mode-btn:hover {
+      color: var(--text);
+    }
+
+    .mode-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .seed-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .seed-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .seed-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .seed-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Lưới chính 2 cột */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(270px, 1fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Thanh thẻ thuật toán */
+    .tab-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #eef2f7;
+      padding-bottom: 7px;
+    }
+
+    .tabs {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      border: 1px solid transparent;
+      background: #f1f5f9;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: #e2e8f0;
+    }
+
+    .tab-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: #bfdbfe;
+    }
+
+    .ratio-badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #0f766e;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      padding: 2px 8px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    /* Biểu đồ phân tán */
+    .scatter-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .svg-box {
+      width: 100%;
+      display: block;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .legend-items {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .insight-bar {
+      background: #f1f5f9;
+      border-left: 3px solid var(--primary);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 0.8rem;
+      color: var(--text);
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Cột phải */
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sub-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .sub-title {
+      margin: 0;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .skew-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #fed7aa;
+    }
+
+    .skew-badge.low {
+      background: #f0fdf4;
+      color: #15803d;
+      border-color: #bbf7d0;
+    }
+
+    .hist-note {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin: -2px 0 0;
+    }
+
+    /* Bảng thông tin thẻ bên phải */
+    .info-panel {
+      flex: 1;
+    }
+
+    .selected-pill {
+      font-size: 0.77rem;
+      background: var(--primary-soft);
+      color: #1e3a8a;
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      padding: 5px 8px;
+    }
+
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mini-table th,
+    .mini-table td {
+      padding: 4px 5px;
+      border-bottom: 1px solid #eef2f7;
+      text-align: right;
+    }
+
+    .mini-table th:first-child,
+    .mini-table td:first-child {
+      text-align: left;
+    }
+
+    .mini-table th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.74rem;
+    }
+
+    .mini-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .tag-def {
+      display: inline-block;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .tag-yes {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .tag-no {
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .span-note {
+      font-size: 0.76rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 5px 8px;
+      margin-top: auto;
+    }
+
+    /* Thanh phương sai PCA */
+    .pca-bar-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 2px;
+    }
+
+    .pca-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .pca-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.79rem;
+      font-weight: 600;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+
+    /* Hộp Điều cần thấy */
+    .takeaway {
+      background: var(--info-bg);
+      border: 1px solid #bae6fd;
+      border-left: 4px solid var(--info-border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      color: #0c4a6e;
+    }
+
+    .takeaway strong {
+      color: #075985;
+    }
+
+    /* Tooltip */
+    .tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 0.74rem;
+      padding: 5px 8px;
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);
+      opacity: 0;
+      transition: opacity 0.1s;
+      z-index: 50;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 780px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="mode-group" role="tablist" aria-label="Chế độ tiền xử lý">
+        <button class="mode-btn active" type="button" data-mode="raw">Dữ liệu gốc</button>
+        <button class="mode-btn" type="button" data-mode="std">StandardScaler</button>
+        <button class="mode-btn" type="button" data-mode="log_std">Log thu nhập rồi StandardScaler</button>
+      </div>
+      <div class="seed-box">
+        <span id="seed-label" class="seed-label">Seed: 42 (n = 60)</span>
+        <button id="change-seed-btn" class="seed-btn" type="button">Đổi seed</button>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <!-- Cột trái: 3 thẻ + Biểu đồ phân tán tỉ lệ 1:1 -->
+      <section class="panel" aria-label="Biểu đồ phân tán trong không gian đã biến đổi">
+        <div class="tab-bar">
+          <div class="tabs" role="tablist" aria-label="Thuật toán minh họa">
+            <button class="tab-btn active" type="button" data-tab="knn">1. kNN (k = 5)</button>
+            <button class="tab-btn" type="button" data-tab="kmeans">2. K-means (k = 3)</button>
+            <button class="tab-btn" type="button" data-tab="pca">3. PCA</button>
+          </div>
+          <span class="ratio-badge">Tỉ lệ trục 1:1 (khoảng cách thật)</span>
+        </div>
+
+        <div class="scatter-wrap">
+          <svg id="scatter-svg" class="svg-box" viewBox="0 0 500 300" role="img" aria-label="Biểu đồ phân tán khách hàng"></svg>
+        </div>
+
+        <div class="legend-row">
+          <div id="scatter-legend" class="legend-items"></div>
+          <span id="scatter-hint" style="font-style:italic;"></span>
+        </div>
+
+        <div id="insight-bar" class="insight-bar"></div>
+      </section>
+
+      <!-- Cột phải: Histogram thu nhập + Chi tiết theo thẻ -->
+      <div class="right-col">
+        <section class="panel" aria-label="Phân phối thu nhập sau biến đổi">
+          <div class="sub-header">
+            <h2 class="sub-title">Phân phối Thu nhập (sau biến đổi)</h2>
+            <span id="skew-badge" class="skew-badge">Độ lệch: —</span>
+          </div>
+          <svg id="hist-svg" class="svg-box" viewBox="0 0 320 112" role="img" aria-label="Histogram biến thu nhập"></svg>
+          <p id="hist-note" class="hist-note"></p>
+        </section>
+
+        <section class="panel info-panel" aria-label="Chi tiết thuật toán">
+          <div class="sub-header">
+            <h2 id="detail-title" class="sub-title">5 láng giềng gần nhất</h2>
+            <span id="detail-sub" style="font-size:0.74rem;color:#475569;"></span>
+          </div>
+          <div id="detail-content" style="display:flex;flex-direction:column;gap:7px;flex:1;"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="takeaway">
+      <strong>Điều cần thấy:</strong> Thuật toán dựa trên khoảng cách (kNN, K-means) và phương sai (PCA) bị biến có đơn vị lớn chi phối mạnh. <strong>Chuẩn hóa</strong> chỉ đổi thang đo (giữ nguyên độ lệch), còn <strong>biến đổi log</strong> làm thay đổi hình dạng phân phối (nén đuôi phải). Riêng <strong>mô hình cây</strong> (Cây quyết định, Random Forest, Boosting) chỉ cắt theo thứ tự từng biến nên không bị ảnh hưởng bởi các phép biến đổi này.
+    </footer>
+  </div>
+
+  <div id="tooltip" class="tooltip"></div>
+
+  <script>
+    (function () {
+      const N = 60;
+      const CLUSTER_COLORS = ["#2563eb", "#059669", "#d97706"];
+
+      const state = {
+        seed: 42,
+        mode: "raw",    // "raw" | "std" | "log_std"
+        tab: "knn",     // "knn" | "kmeans" | "pca"
+        data: [],
+        selectedId: 0
+      };
+
+      // Bộ sinh số ngẫu nhiên có seed cố định (Mulberry32)
+      function mulberry32(a) {
+        return function () {
+          let t = (a += 0x6D2B79F5);
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function randn(rng) {
+        let u = 0, v = 0;
+        while (u === 0) u = rng();
+        while (v === 0) v = rng();
+        return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+      }
+
+      // Sinh dữ liệu 60 khách hàng: Thu nhập lệch phải (5..200 tr/tháng), Tuổi (20..65), nhãn vỡ nợ
+      function generateData(seed) {
+        const rng = mulberry32(seed);
+        const rows = [];
+
+        for (let i = 0; i < N; i++) {
+          const uAge = rng();
+          const age = Math.round(20 + uAge * 45);
+          const ageNorm = (age - 42.5) / 13;
+
+          // Thu nhập log-normal lệch phải, tương quan nhẹ với tuổi
+          const zInc = 0.30 * ageNorm + 0.954 * randn(rng);
+          let income = Math.exp(3.15 + 0.72 * zInc);
+          income = Math.max(5, Math.min(200, income));
+          income = Math.round(income * 10) / 10;
+
+          // Nhãn vỡ nợ: xác suất cao hơn khi thu nhập thấp và tuổi trẻ
+          const logit = -1.05 - 0.65 * ((Math.log(income) - 3.15) / 0.72) - 0.45 * ageNorm + 0.55 * randn(rng);
+          const pDef = 1 / (1 + Math.exp(-logit));
+          const isDefault = rng() < pDef ? 1 : 0;
+
+          rows.push({
+            id: i + 1,
+            income,
+            age,
+            isDefault
+          });
+        }
+
+        // Chọn khách mặc định cho kNN: gần thu nhập khoảng 25–40tr và tuổi khoảng 35–48 để minh họa rõ nhất
+        let bestIdx = 0;
+        let bestScore = Infinity;
+        rows.forEach((r, idx) => {
+          const score = Math.abs(r.income - 32) / 25 + Math.abs(r.age - 42) / 15;
+          if (score < bestScore) {
+            bestScore = score;
+            bestIdx = idx;
+          }
+        });
+
+        state.data = rows;
+        state.selectedId = rows[bestIdx].id;
+      }
+
+      // Thống kê cơ bản
+      function mean(arr) {
+        return arr.reduce((s, v) => s + v, 0) / arr.length;
+      }
+
+      function stdPop(arr, m) {
+        const v = arr.reduce((s, x) => s + (x - m) * (x - m), 0) / arr.length;
+        return Math.sqrt(v) || 1;
+      }
+
+      function skewness(arr) {
+        const m = mean(arr);
+        const sd = stdPop(arr, m);
+        const m3 = arr.reduce((s, x) => s + Math.pow((x - m) / sd, 3), 0) / arr.length;
+        return m3;
+      }
+
+      // Biến đổi dữ liệu theo chế độ hiện tại
+      function getTransformed(data, mode) {
+        const incRaw = data.map(d => d.income);
+        const ageRaw = data.map(d => d.age);
+        const logInc = data.map(d => Math.log(d.income));
+
+        const mInc = mean(incRaw), sInc = stdPop(incRaw, mInc);
+        const mAge = mean(ageRaw), sAge = stdPop(ageRaw, mAge);
+        const mLog = mean(logInc), sLog = stdPop(logInc, mLog);
+
+        return data.map((d, i) => {
+          let tx, ty;
+          if (mode === "raw") {
+            tx = d.income;
+            ty = d.age;
+          } else if (mode === "std") {
+            tx = (d.income - mInc) / sInc;
+            ty = (d.age - mAge) / sAge;
+          } else {
+            tx = (logInc[i] - mLog) / sLog;
+            ty = (d.age - mAge) / sAge;
+          }
+          return { ...d, tx, ty };
+        });
+      }
+
+      function dist2D(a, b) {
+        const dx = a.tx - b.tx;
+        const dy = a.ty - b.ty;
+        return Math.sqrt(dx * dx + dy * dy);
+      }
+
+      // K-means với k = 3, khởi tạo k-means++ theo seed
+      function runKMeans(points, k, seed) {
+        const rng = mulberry32(seed + 10007);
+        const n = points.length;
+        const centers = [];
+
+        // Chọn tâm đầu tiên theo seed
+        const firstIdx = Math.floor(rng() * n);
+        centers.push({ tx: points[firstIdx].tx, ty: points[firstIdx].ty });
+
+        // k-means++ cho các tâm còn lại
+        while (centers.length < k) {
+          const d2 = points.map(p => {
+            let minD = Infinity;
+            for (const c of centers) {
+              const d = (p.tx - c.tx) ** 2 + (p.ty - c.ty) ** 2;
+              if (d < minD) minD = d;
+            }
+            return minD;
+          });
+          const sumD2 = d2.reduce((s, v) => s + v, 0) || 1;
+          let r = rng() * sumD2;
+          let chosen = 0;
+          for (let i = 0; i < n; i++) {
+            r -= d2[i];
+            if (r <= 0) {
+              chosen = i;
+              break;
+            }
+          }
+          centers.push({ tx: points[chosen].tx, ty: points[chosen].ty });
+        }
+
+        const labels = new Array(n).fill(0);
+        for (let iter = 0; iter < 50; iter++) {
+          let changed = false;
+          for (let i = 0; i < n; i++) {
+            let bestC = 0;
+            let bestD = Infinity;
+            for (let c = 0; c < k; c++) {
+              const d = (points[i].tx - centers[c].tx) ** 2 + (points[i].ty - centers[c].ty) ** 2;
+              if (d < bestD) {
+                bestD = d;
+                bestC = c;
+              }
+            }
+            if (labels[i] !== bestC) {
+              labels[i] = bestC;
+              changed = true;
+            }
+          }
+          if (!changed && iter > 0) break;
+
+          for (let c = 0; c < k; c++) {
+            let sx = 0, sy = 0, cnt = 0;
+            for (let i = 0; i < n; i++) {
+              if (labels[i] === c) {
+                sx += points[i].tx;
+                sy += points[i].ty;
+                cnt++;
+              }
+            }
+            if (cnt > 0) {
+              centers[c] = { tx: sx / cnt, ty: sy / cnt };
+            }
+          }
+        }
+
+        // Sắp xếp lại mã cụm theo thu nhập gốc trung bình tăng dần cho dễ đọc
+        const order = [0, 1, 2].map(c => {
+          const members = points.filter((_, i) => labels[i] === c);
+          const avgInc = members.length ? mean(members.map(m => m.income)) : 0;
+          return { old: c, avgInc };
+        }).sort((a, b) => a.avgInc - b.avgInc);
+
+        const remap = {};
+        order.forEach((o, newIdx) => { remap[o.old] = newIdx; });
+
+        const sortedLabels = labels.map(l => remap[l]);
+        const sortedCenters = order.map(o => centers[o.old]);
+
+        return { labels: sortedLabels, centers: sortedCenters };
+      }
+
+      // PCA 2D chính xác từ ma trận hiệp phương sai
+      function runPCA(points) {
+        const n = points.length;
+        const mx = mean(points.map(p => p.tx));
+        const my = mean(points.map(p => p.ty));
+
+        let cxx = 0, cyy = 0, cxy = 0;
+        for (const p of points) {
+          const dx = p.tx - mx;
+          const dy = p.ty - my;
+          cxx += dx * dx;
+          cyy += dy * dy;
+          cxy += dx * dy;
+        }
+        cxx /= (n - 1);
+        cyy /= (n - 1);
+        cxy /= (n - 1);
+
+        const tr = cxx + cyy;
+        const disc = Math.sqrt(Math.max(0, (cxx - cyy) * (cxx - cyy) + 4 * cxy * cxy));
+        const lam1 = (tr + disc) / 2;
+        const lam2 = Math.max(0, (tr - disc) / 2);
+
+        let v1;
+        if (Math.abs(cxy) > 1e-12) {
+          v1 = [lam1 - cyy, cxy];
+          const norm = Math.hypot(v1[0], v1[1]) || 1;
+          v1 = [v1[0] / norm, v1[1] / norm];
+        } else {
+          v1 = cxx >= cyy ? [1, 0] : [0, 1];
+        }
+        if (v1[0] < 0) v1 = [-v1[0], -v1[1]];
+        const v2 = [-v1[1], v1[0]];
+
+        const total = lam1 + lam2 || 1;
+        return {
+          mean: { tx: mx, ty: my },
+          lam1,
+          lam2,
+          v1,
+          v2,
+          pct1: (lam1 / total) * 100,
+          pct2: (lam2 / total) * 100
+        };
+      }
+
+      // Hỗ trợ SVG và định dạng số tiếng Việt
+      function svgEl(tag, attrs = {}) {
+        const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          el.setAttribute(k, v);
+        }
+        return el;
+      }
+
+      function fmt(val, dec = 1) {
+        return val.toFixed(dec).replace(".", ",");
+      }
+
+      function niceStep(range, targetTicks = 6) {
+        const rough = range / targetTicks;
+        const pow = Math.pow(10, Math.floor(Math.log10(rough)));
+        const frac = rough / pow;
+        let nice = 1;
+        if (frac <= 1.5) nice = 1;
+        else if (frac <= 3) nice = 2;
+        else if (frac <= 7) nice = 5;
+        else nice = 10;
+        return nice * pow;
+      }
+
+      const tooltip = document.getElementById("tooltip");
+      function attachTooltip(el, text) {
+        el.addEventListener("mouseenter", e => {
+          tooltip.textContent = text;
+          tooltip.style.opacity = "1";
+          moveTooltip(e);
+        });
+        el.addEventListener("mousemove", moveTooltip);
+        el.addEventListener("mouseleave", () => {
+          tooltip.style.opacity = "0";
+        });
+      }
+
+      function moveTooltip(e) {
+        const x = Math.min(window.innerWidth - 230, e.clientX + 12);
+        const y = Math.max(8, e.clientY - 30);
+        tooltip.style.left = x + "px";
+        tooltip.style.top = y + "px";
+      }
+
+      // Vẽ biểu đồ phân tán với TỈ LỆ TRỤC 1:1 tuyệt đối
+      function renderScatter(points, knnInfo, kmInfo, pcaInfo) {
+        const svg = document.getElementById("scatter-svg");
+        svg.innerHTML = "";
+
+        const W = 500, H = 300;
+        const pad = { top: 14, right: 16, bottom: 36, left: 48 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        const xs = points.map(p => p.tx);
+        const ys = points.map(p => p.ty);
+        const minX = Math.min(...xs), maxX = Math.max(...xs);
+        const minY = Math.min(...ys), maxY = Math.max(...ys);
+
+        const spanX = (maxX - minX) * 1.16 || 1;
+        const spanY = (maxY - minY) * 1.16 || 1;
+
+        // Tỉ lệ 1:1 -> cùng số pixel trên 1 đơn vị cho cả X và Y
+        const pxPerUnit = Math.min(plotW / spanX, plotH / spanY);
+        const midX = (minX + maxX) / 2;
+        const midY = (minY + maxY) / 2;
+
+        const domXMin = midX - (plotW / 2) / pxPerUnit;
+        const domXMax = midX + (plotW / 2) / pxPerUnit;
+        const domYMin = midY - (plotH / 2) / pxPerUnit;
+        const domYMax = midY + (plotH / 2) / pxPerUnit;
+
+        const sx = x => pad.left + (x - domXMin) * pxPerUnit;
+        const sy = y => pad.top + plotH - (y - domYMin) * pxPerUnit;
+
+        // Defs: clipPath + đầu mũi tên PCA
+        const defs = svgEl("defs");
+        const clip = svgEl("clipPath", { id: "scatter-clip" });
+        clip.appendChild(svgEl("rect", { x: pad.left, y: pad.top, width: plotW, height: plotH }));
+        defs.appendChild(clip);
+
+        const mkArrow = (id, color) => {
+          const m = svgEl("marker", {
+            id, viewBox: "0 0 10 10", refX: 8, refY: 5,
+            markerWidth: 6.5, markerHeight: 6.5, orient: "auto-start-reverse"
+          });
+          m.appendChild(svgEl("path", { d: "M 0 1 L 10 5 L 0 9 z", fill: color }));
+          defs.appendChild(m);
+        };
+        mkArrow("arrow-pc1", "#dc2626");
+        mkArrow("arrow-pc2", "#0f766e");
+        svg.appendChild(defs);
+
+        // Khung vùng vẽ
+        svg.appendChild(svgEl("rect", {
+          x: pad.left, y: pad.top, width: plotW, height: plotH,
+          fill: "#ffffff", stroke: "#cbd5e1", "stroke-width": 1
+        }));
+
+        // Lưới cùng bước nhảy trên cả hai trục để mắt thấy rõ tỉ lệ 1:1
+        const step = niceStep(domXMax - domXMin, 6);
+        const startX = Math.ceil(domXMin / step) * step;
+        for (let xv = startX; xv <= domXMax + 1e-9; xv += step) {
+          const px = sx(xv);
+          if (px < pad.left - 1 || px > pad.left + plotW + 1) continue;
+          svg.appendChild(svgEl("line", {
+            x1: px, y1: pad.top, x2: px, y2: pad.top + plotH,
+            stroke: Math.abs(xv) < 1e-9 ? "#cbd5e1" : "#f1f5f9",
+            "stroke-width": Math.abs(xv) < 1e-9 ? 1.2 : 1
+          }));
+          const t = svgEl("text", {
+            x: px, y: pad.top + plotH + 14,
+            "text-anchor": "middle", "font-size": "10", fill: "#475569"
+          });
+          t.textContent = step < 1 ? fmt(xv, 1) : Math.round(xv);
+          svg.appendChild(t);
+        }
+
+        const startY = Math.ceil(domYMin / step) * step;
+        for (let yv = startY; yv <= domYMax + 1e-9; yv += step) {
+          const py = sy(yv);
+          if (py < pad.top - 1 || py > pad.top + plotH + 1) continue;
+          svg.appendChild(svgEl("line", {
+            x1: pad.left, y1: py, x2: pad.left + plotW, y2: py,
+            stroke: Math.abs(yv) < 1e-9 ? "#cbd5e1" : "#f1f5f9",
+            "stroke-width": Math.abs(yv) < 1e-9 ? 1.2 : 1
+          }));
+          const t = svgEl("text", {
+            x: pad.left - 7, y: py + 3.5,
+            "text-anchor": "end", "font-size": "10", fill: "#475569"
+          });
+          t.textContent = step < 1 ? fmt(yv, 1) : Math.round(yv);
+          svg.appendChild(t);
+        }
+
+        // Tên trục theo chế độ
+        const xAxisName = state.mode === "raw"
+          ? "Thu nhập (triệu đồng/tháng)"
+          : state.mode === "std"
+            ? "Thu nhập (z-score)"
+            : "Log(Thu nhập) sau z-score";
+        const yAxisName = state.mode === "raw" ? "Tuổi (năm)" : "Tuổi (z-score)";
+
+        const xLbl = svgEl("text", {
+          x: pad.left + plotW / 2, y: H - 4,
+          "text-anchor": "middle", "font-size": "11", "font-weight": "600", fill: "#334155"
+        });
+        xLbl.textContent = xAxisName;
+        svg.appendChild(xLbl);
+
+        const yLbl = svgEl("text", {
+          x: 13, y: pad.top + plotH / 2,
+          "text-anchor": "middle", "font-size": "11", "font-weight": "600", fill: "#334155",
+          transform: `rotate(-90 13 ${pad.top + plotH / 2})`
+        });
+        yLbl.textContent = yAxisName;
+        svg.appendChild(yLbl);
+
+        const plotGroup = svgEl("g", { "clip-path": "url(#scatter-clip)" });
+        svg.appendChild(plotGroup);
+
+        // Lớp phụ theo từng thẻ
+        if (state.tab === "knn") {
+          const sel = knnInfo.selected;
+          const rPx = knnInfo.radius * pxPerUnit;
+          // Vòng tròn bán kính tới láng giềng thứ 5
+          plotGroup.appendChild(svgEl("circle", {
+            cx: sx(sel.tx), cy: sy(sel.ty), r: Math.max(2, rPx),
+            fill: "rgba(37, 99, 235, 0.08)",
+            stroke: "#2563eb", "stroke-width": 1.6, "stroke-dasharray": "4 3"
+          }));
+
+          // Nối đường mảnh từ khách chọn đến 5 láng giềng
+          knnInfo.neighbors.forEach(nb => {
+            plotGroup.appendChild(svgEl("line", {
+              x1: sx(sel.tx), y1: sy(sel.ty),
+              x2: sx(nb.point.tx), y2: sy(nb.point.ty),
+              stroke: "#60a5fa", "stroke-width": 1.2
+            }));
+          });
+        }
+
+        // Vẽ các điểm dữ liệu
+        const neighborIds = new Set(knnInfo.neighbors.map(n => n.point.id));
+
+        points.forEach((p, idx) => {
+          let fill = p.isDefault ? "#dc2626" : "#2563eb";
+          let stroke = "#ffffff";
+          let strokeW = 1.2;
+          let r = 4.4;
+          let opacity = 0.85;
+
+          if (state.tab === "knn") {
+            if (p.id === state.selectedId) {
+              fill = "#0f172a";
+              stroke = "#facc15";
+              strokeW = 2.4;
+              r = 6.2;
+              opacity = 1;
+            } else if (neighborIds.has(p.id)) {
+              stroke = "#1d4ed8";
+              strokeW = 2.2;
+              r = 5.8;
+              opacity = 1;
+            } else {
+              opacity = 0.35;
+            }
+          } else if (state.tab === "kmeans") {
+            fill = CLUSTER_COLORS[kmInfo.labels[idx]];
+            opacity = 0.85;
+            r = 4.6;
+          } else if (state.tab === "pca") {
+            opacity = 0.72;
+          }
+
+          const c = svgEl("circle", {
+            cx: sx(p.tx), cy: sy(p.ty), r,
+            fill, "fill-opacity": opacity,
+            stroke, "stroke-width": strokeW,
+            style: state.tab === "knn" ? "cursor:pointer" : "cursor:default"
+          });
+
+          const tipText = `KH #${p.id} | Thu nhập: ${fmt(p.income, 1)} tr | Tuổi: ${p.age} | ${p.isDefault ? "Vỡ nợ" : "Không vỡ nợ"}`;
+          attachTooltip(c, tipText);
+
+          if (state.tab === "knn") {
+            c.addEventListener("click", () => {
+              state.selectedId = p.id;
+              renderAll();
+            });
+          }
+
+          plotGroup.appendChild(c);
+        });
+
+        // Tâm cụm K-means
+        if (state.tab === "kmeans") {
+          kmInfo.centers.forEach((ct, ci) => {
+            const cx = sx(ct.tx);
+            const cy = sy(ct.ty);
+            const g = svgEl("g", { style: "cursor:pointer" });
+            g.appendChild(svgEl("circle", {
+              cx, cy, r: 7.5,
+              fill: "#ffffff", stroke: CLUSTER_COLORS[ci], "stroke-width": 2.4
+            }));
+            g.appendChild(svgEl("path", {
+              d: `M ${cx - 4} ${cy - 4} L ${cx + 4} ${cy + 4} M ${cx + 4} ${cy - 4} L ${cx - 4} ${cy + 4}`,
+              stroke: CLUSTER_COLORS[ci], "stroke-width": 2.2, "stroke-linecap": "round"
+            }));
+            attachTooltip(g, `Tâm Cụm ${ci + 1}`);
+            plotGroup.appendChild(g);
+          });
+        }
+
+        // Mũi tên PCA (PC1 & PC2)
+        if (state.tab === "pca") {
+          const ox = sx(pcaInfo.mean.tx);
+          const oy = sy(pcaInfo.mean.ty);
+
+          // Độ dài mũi tên tỉ lệ với 2 * độ lệch chuẩn dọc từng trục chính
+          const scaleFactor = 1.95;
+          const len1 = scaleFactor * Math.sqrt(pcaInfo.lam1);
+          const len2 = scaleFactor * Math.sqrt(pcaInfo.lam2);
+
+          const x1End = sx(pcaInfo.mean.tx + pcaInfo.v1[0] * len1);
+          const y1End = sy(pcaInfo.mean.ty + pcaInfo.v1[1] * len1);
+
+          const x2End = sx(pcaInfo.mean.tx + pcaInfo.v2[0] * len2);
+          const y2End = sy(pcaInfo.mean.ty + pcaInfo.v2[1] * len2);
+
+          // Vẽ PC2 trước
+          plotGroup.appendChild(svgEl("line", {
+            x1: ox, y1: oy, x2: x2End, y2: y2End,
+            stroke: "#0f766e", "stroke-width": 2.5,
+            "marker-end": "url(#arrow-pc2)"
+          }));
+
+          // Vẽ PC1 nổi bật
+          plotGroup.appendChild(svgEl("line", {
+            x1: ox, y1: oy, x2: x1End, y2: y1End,
+            stroke: "#dc2626", "stroke-width": 3,
+            "marker-end": "url(#arrow-pc1)"
+          }));
+
+          // Tâm trung bình
+          plotGroup.appendChild(svgEl("circle", {
+            cx: ox, cy: oy, r: 3.5, fill: "#0f172a", stroke: "#ffffff", "stroke-width": 1.2
+          }));
+
+          // Nhãn PC1 & PC2
+          const l1 = svgEl("text", {
+            x: Math.min(pad.left + plotW - 62, x1End + 6),
+            y: Math.max(pad.top + 14, y1End - 6),
+            "font-size": "10.5", "font-weight": "700", fill: "#b91c1c"
+          });
+          l1.textContent = `PC1 (${fmt(pcaInfo.pct1, 1)}%)`;
+          plotGroup.appendChild(l1);
+
+          const l2 = svgEl("text", {
+            x: Math.max(pad.left + 6, Math.min(pad.left + plotW - 66, x2End + 6)),
+            y: Math.max(pad.top + 14, y2End - 5),
+            "font-size": "10.5", "font-weight": "700", fill: "#0f766e"
+          });
+          l2.textContent = `PC2 (${fmt(pcaInfo.pct2, 1)}%)`;
+          plotGroup.appendChild(l2);
+        }
+
+        // Chú thích phía dưới scatter
+        const legendEl = document.getElementById("scatter-legend");
+        const hintEl = document.getElementById("scatter-hint");
+        if (state.tab === "knn") {
+          legendEl.innerHTML =
+            `<span><span class="dot" style="background:#0f172a;border:1.5px solid #facc15;"></span>Khách đang chọn</span>` +
+            `<span><span class="dot" style="background:#2563eb;"></span>Không vỡ nợ</span>` +
+            `<span><span class="dot" style="background:#dc2626;"></span>Vỡ nợ</span>`;
+          hintEl.textContent = "Bấm vào một điểm bất kỳ để đổi khách";
+        } else if (state.tab === "kmeans") {
+          legendEl.innerHTML =
+            `<span><span class="dot" style="background:${CLUSTER_COLORS[0]};"></span>Cụm 1</span>` +
+            `<span><span class="dot" style="background:${CLUSTER_COLORS[1]};"></span>Cụm 2</span>` +
+            `<span><span class="dot" style="background:${CLUSTER_COLORS[2]};"></span>Cụm 3</span>` +
+            `<span>⊗ Tâm cụm</span>`;
+          hintEl.textContent = "Khởi tạo theo seed hiện tại";
+        } else {
+          legendEl.innerHTML =
+            `<span><span class="dot" style="background:#dc2626;"></span>PC1 (phương sai lớn nhất)</span>` +
+            `<span><span class="dot" style="background:#0f766e;"></span>PC2 (vuông góc PC1)</span>`;
+          hintEl.textContent = "Độ dài mũi tên tỉ lệ độ lệch chuẩn";
+        }
+      }
+
+      // Vẽ Histogram nhỏ của biến Thu nhập sau biến đổi + độ lệch (skewness)
+      function renderHistogram(points) {
+        const svg = document.getElementById("hist-svg");
+        svg.innerHTML = "";
+
+        const vals = points.map(p => p.tx);
+        const sk = skewness(vals);
+
+        const skewBadge = document.getElementById("skew-badge");
+        skewBadge.textContent = `Độ lệch: ${fmt(sk, 2)}`;
+        skewBadge.classList.toggle("low", Math.abs(sk) < 0.5);
+
+        const histNote = document.getElementById("hist-note");
+        if (state.mode === "raw") {
+          histNote.textContent = "Thu nhập lệch phải rõ: đa số khách ở mức thấp, vài khách rất cao.";
+        } else if (state.mode === "std") {
+          histNote.textContent = "StandardScaler chỉ đổi trục về trung bình 0, độ lệch giữ nguyên y hệt dữ liệu gốc.";
+        } else {
+          histNote.textContent = "Lấy log nén mạnh đuôi phải nên độ lệch giảm rõ rệt, phân phối cân đối hơn.";
+        }
+
+        const W = 320, H = 112;
+        const pad = { top: 8, right: 10, bottom: 24, left: 26 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        const minV = Math.min(...vals);
+        const maxV = Math.max(...vals);
+        const bins = 12;
+        const step = (maxV - minV) / bins || 1;
+        const counts = new Array(bins).fill(0);
+
+        vals.forEach(v => {
+          let b = Math.floor((v - minV) / step);
+          if (b >= bins) b = bins - 1;
+          if (b < 0) b = 0;
+          counts[b]++;
+        });
+
+        const maxCount = Math.max(...counts, 1);
+        const barW = plotW / bins;
+
+        // Trục đáy
+        svg.appendChild(svgEl("line", {
+          x1: pad.left, y1: pad.top + plotH, x2: pad.left + plotW, y2: pad.top + plotH,
+          stroke: "#cbd5e1", "stroke-width": 1
+        }));
+
+        // Cột histogram
+        counts.forEach((cnt, i) => {
+          const bh = (cnt / maxCount) * plotH;
+          const bx = pad.left + i * barW + 1;
+          const by = pad.top + plotH - bh;
+          const rect = svgEl("rect", {
+            x: bx, y: by, width: Math.max(1, barW - 2), height: bh,
+            fill: state.mode === "log_std" ? "#0d9488" : "#3b82f6",
+            "fill-opacity": 0.82, rx: 2
+          });
+          const lo = minV + i * step;
+          const hi = lo + step;
+          attachTooltip(rect, `Khoảng [${fmt(lo, 1)}; ${fmt(hi, 1)}]: ${cnt} khách`);
+          svg.appendChild(rect);
+        });
+
+        // Nhãn min, giữa, max
+        [
+          { x: pad.left, text: fmt(minV, state.mode === "raw" ? 0 : 1), anchor: "start" },
+          { x: pad.left + plotW / 2, text: fmt((minV + maxV) / 2, state.mode === "raw" ? 0 : 1), anchor: "middle" },
+          { x: pad.left + plotW, text: fmt(maxV, state.mode === "raw" ? 0 : 1), anchor: "end" }
+        ].forEach(lbl => {
+          const t = svgEl("text", {
+            x: lbl.x, y: H - 6, "text-anchor": lbl.anchor, "font-size": "9.5", fill: "#475569"
+          });
+          t.textContent = lbl.text;
+          svg.appendChild(t);
+        });
+
+        // Nhãn trục tung (0 và maxCount)
+        const tyMax = svgEl("text", {
+          x: pad.left - 5, y: pad.top + 8, "text-anchor": "end", "font-size": "9.5", fill: "#64748b"
+        });
+        tyMax.textContent = maxCount;
+        svg.appendChild(tyMax);
+
+        const tyZero = svgEl("text", {
+          x: pad.left - 5, y: pad.top + plotH, "text-anchor": "end", "font-size": "9.5", fill: "#64748b"
+        });
+        tyZero.textContent = "0";
+        svg.appendChild(tyZero);
+      }
+
+      // Hiển thị chi tiết bên phải + dòng nhận xét động
+      function renderDetailsAndInsight(points, knnInfo, kmInfo, pcaInfo) {
+        const titleEl = document.getElementById("detail-title");
+        const subEl = document.getElementById("detail-sub");
+        const contentEl = document.getElementById("detail-content");
+        const insightEl = document.getElementById("insight-bar");
+
+        if (state.tab === "knn") {
+          const sel = knnInfo.selected;
+          const nbs = knnInfo.neighbors;
+          const ageDiffs = nbs.map(n => Math.abs(n.point.age - sel.age));
+          const maxAgeDiff = Math.max(...ageDiffs);
+          const minAge = Math.min(...nbs.map(n => n.point.age));
+          const maxAge = Math.max(...nbs.map(n => n.point.age));
+          const defVotes = nbs.filter(n => n.point.isDefault === 1).length;
+
+          titleEl.textContent = "5 láng giềng gần nhất (đơn vị gốc)";
+          subEl.textContent = `Dự đoán: ${defVotes >= 3 ? "Vỡ nợ" : "Không vỡ nợ"} (${defVotes}/5)`;
+
+          let rowsHtml = nbs.map((n, i) => `
+            <tr>
+              <td>#${i + 1} (KH ${n.point.id})</td>
+              <td>${fmt(n.point.income, 1)} tr</td>
+              <td>${n.point.age}</td>
+              <td><span class="tag-def ${n.point.isDefault ? "tag-yes" : "tag-no"}">${n.point.isDefault ? "Vỡ nợ" : "Không"}</span></td>
+            </tr>
+          `).join("");
+
+          contentEl.innerHTML = `
+            <div class="selected-pill">
+              <strong>Đang chọn KH #${sel.id}:</strong> Thu nhập <strong>${fmt(sel.income, 1)} tr</strong>, Tuổi <strong>${sel.age}</strong>
+            </div>
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Láng giềng</th>
+                  <th>Thu nhập</th>
+                  <th>Tuổi</th>
+                  <th>Nhãn</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+            <div class="span-note">
+              Tuổi của 5 láng giềng trải từ <strong>${minAge}</strong> đến <strong>${maxAge}</strong> (lệch tối đa <strong>${maxAgeDiff} tuổi</strong> so với khách đang chọn).
+            </div>
+          `;
+
+          if (state.mode === "raw") {
+            insightEl.textContent = `Dữ liệu gốc: Biên độ thu nhập (tới 200) lớn gấp nhiều lần tuổi, nên 5 láng giềng gần như chỉ chọn theo thu nhập và có thể lệch tới ${maxAgeDiff} tuổi.`;
+          } else if (state.mode === "std") {
+            insightEl.textContent = `StandardScaler: Hai biến cùng thang đo nên láng giềng đã gần cả thu nhập lẫn tuổi (lệch tối đa ${maxAgeDiff} tuổi), nhưng vài khách thu nhập rất cao vẫn kéo giãn phần đuôi.`;
+          } else {
+            insightEl.textContent = `Log + StandardScaler: Đuôi thu nhập được nén lại giúp khoảng cách cân bằng theo tỷ lệ phần trăm thu nhập và độ tuổi (lệch tối đa ${maxAgeDiff} tuổi).`;
+          }
+        } else if (state.tab === "kmeans") {
+          titleEl.textContent = "Hồ sơ 3 cụm K-means (đơn vị gốc)";
+          subEl.textContent = "k = 3";
+
+          const summaries = [0, 1, 2].map(ci => {
+            const mem = points.filter((_, idx) => kmInfo.labels[idx] === ci);
+            const avgInc = mem.length ? mean(mem.map(m => m.income)) : 0;
+            const avgAge = mem.length ? mean(mem.map(m => m.age)) : 0;
+            const minInc = mem.length ? Math.min(...mem.map(m => m.income)) : 0;
+            const maxInc = mem.length ? Math.max(...mem.map(m => m.income)) : 0;
+            return { ci, count: mem.length, avgInc, avgAge, minInc, maxInc };
+          });
+
+          const rowsHtml = summaries.map(s => `
+            <tr>
+              <td><span class="dot" style="background:${CLUSTER_COLORS[s.ci]};"></span><strong>Cụm ${s.ci + 1}</strong></td>
+              <td>${s.count}</td>
+              <td>${fmt(s.avgInc, 1)} tr</td>
+              <td>${fmt(s.avgAge, 1)}</td>
+            </tr>
+          `).join("");
+
+          contentEl.innerHTML = `
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Cụm</th>
+                  <th>Số KH</th>
+                  <th>TB Thu nhập</th>
+                  <th>TB Tuổi</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+            <div class="span-note">
+              Dải thu nhập các cụm: Cụm 1 (${fmt(summaries[0].minInc, 0)}–${fmt(summaries[0].maxInc, 0)} tr), Cụm 2 (${fmt(summaries[1].minInc, 0)}–${fmt(summaries[1].maxInc, 0)} tr), Cụm 3 (${fmt(summaries[2].minInc, 0)}–${fmt(summaries[2].maxInc, 0)} tr).
+            </div>
+          `;
+
+          if (state.mode === "raw") {
+            insightEl.textContent = "Dữ liệu gốc: Các cụm K-means bị cắt gần như thành 3 dải dọc theo thu nhập (thấp – trung bình – cao), bỏ qua sự khác biệt về tuổi.";
+          } else if (state.mode === "std") {
+            insightEl.textContent = "StandardScaler: Cụm đã tách theo cả tuổi và thu nhập, nhưng một cụm nhỏ thường bị tách riêng để ôm nhóm vài khách có thu nhập cực cao.";
+          } else {
+            insightEl.textContent = "Log + StandardScaler: Sau khi nén đuôi phải bằng log, 3 cụm phân bổ đều hơn và phản ánh đồng thời cả mức thu nhập lẫn độ tuổi.";
+          }
+        } else {
+          titleEl.textContent = "Phương sai giải thích & Hệ số tải";
+          subEl.textContent = "2 thành phần chính";
+
+          contentEl.innerHTML = `
+            <div class="pca-bar-group">
+              <div class="pca-row">
+                <div class="pca-label-row">
+                  <span style="color:#b91c1c;">PC1</span>
+                  <span>${fmt(pcaInfo.pct1, 1)}%</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width:${pcaInfo.pct1.toFixed(1)}%;background:#dc2626;"></div>
+                </div>
+              </div>
+              <div class="pca-row">
+                <div class="pca-label-row">
+                  <span style="color:#0f766e;">PC2</span>
+                  <span>${fmt(pcaInfo.pct2, 1)}%</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width:${pcaInfo.pct2.toFixed(1)}%;background:#0f766e;"></div>
+                </div>
+              </div>
+            </div>
+            <table class="mini-table" style="margin-top:4px;">
+              <thead>
+                <tr>
+                  <th>Trục chính</th>
+                  <th>Trọng số Thu nhập</th>
+                  <th>Trọng số Tuổi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>PC1</strong></td>
+                  <td>${fmt(pcaInfo.v1[0], 2)}</td>
+                  <td>${fmt(pcaInfo.v1[1], 2)}</td>
+                </tr>
+                <tr>
+                  <td><strong>PC2</strong></td>
+                  <td>${fmt(pcaInfo.v2[0], 2)}</td>
+                  <td>${fmt(pcaInfo.v2[1], 2)}</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="span-note">
+              Góc nghiêng của PC1 so với trục Thu nhập: <strong>${fmt(Math.abs(Math.atan2(pcaInfo.v1[1], pcaInfo.v1[0]) * 180 / Math.PI), 1)}°</strong>.
+            </div>
+          `;
+
+          if (state.mode === "raw") {
+            insightEl.textContent = `Dữ liệu gốc: PC1 gần như trùng khít trục thu nhập và hút tới ${fmt(pcaInfo.pct1, 1)}% phương sai vì phương sai của thu nhập lớn áp đảo tuổi.`;
+          } else if (state.mode === "std") {
+            insightEl.textContent = `StandardScaler: Hai biến có phương sai bằng nhau nên PC1 (${fmt(pcaInfo.pct1, 1)}%) nghiêng chéo thể hiện xu hướng cùng tăng của tuổi và thu nhập.`;
+          } else {
+            insightEl.textContent = `Log + StandardScaler: Giảm ảnh hưởng của vài khách thu nhập quá lớn giúp PC1 (${fmt(pcaInfo.pct1, 1)}%) và PC2 (${fmt(pcaInfo.pct2, 1)}%) phản ánh mối quan hệ thực chất hơn.`;
+          }
+        }
+      }
+
+      function renderAll() {
+        document.getElementById("seed-label").textContent = `Seed: ${state.seed} (n = ${N})`;
+
+        document.querySelectorAll(".mode-btn").forEach(b => {
+          b.classList.toggle("active", b.dataset.mode === state.mode);
+        });
+        document.querySelectorAll(".tab-btn").forEach(b => {
+          b.classList.toggle("active", b.dataset.tab === state.tab);
+        });
+
+        const points = getTransformed(state.data, state.mode);
+
+        // Tính kNN (k = 5)
+        const selected = points.find(p => p.id === state.selectedId) || points[0];
+        const neighbors = points
+          .filter(p => p.id !== selected.id)
+          .map(p => ({ point: p, dist: dist2D(selected, p) }))
+          .sort((a, b) => a.dist - b.dist)
+          .slice(0, 5);
+        const knnInfo = {
+          selected,
+          neighbors,
+          radius: neighbors[neighbors.length - 1].dist
+        };
+
+        // Tính K-means (k = 3)
+        const kmInfo = runKMeans(points, 3, state.seed);
+
+        // Tính PCA
+        const pcaInfo = runPCA(points);
+
+        renderScatter(points, knnInfo, kmInfo, pcaInfo);
+        renderHistogram(points);
+        renderDetailsAndInsight(points, knnInfo, kmInfo, pcaInfo);
+      }
+
+      // Gắn sự kiện
+      document.querySelectorAll(".mode-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.mode = btn.dataset.mode;
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.tab = btn.dataset.tab;
+          renderAll();
+        });
+      });
+
+      document.getElementById("change-seed-btn").addEventListener("click", () => {
+        state.seed = ((state.seed * 37 + 17) % 900) + 10;
+        generateData(state.seed);
+        renderAll();
+      });
+
+      // Khởi chạy với seed cố định 42
+      generateData(state.seed);
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
