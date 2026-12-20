@@ -46,7 +46,7 @@
   buoi: "Buổi 4, 5, 6, 9"
   mo_phong: "Dữ liệu toàn nhiễu ngẫu nhiên; công tắc giữa 'chuẩn hóa/chọn biến trước khi chia' và 'đưa vào Pipeline trong từng fold'. Làm sai thì AUC ảo lên khoảng 0,85; làm đúng thì về khoảng 0,50"
   rut_ra: "Rò rỉ dữ liệu làm kết quả kiểm định đẹp giả tạo đến mức nào"
-  trang_thai: chua
+  trang_thai: xong
 
 # ---------- Chặng 2: Hồi quy, phân loại và thước đo quyết định ----------
 - stt: 6
