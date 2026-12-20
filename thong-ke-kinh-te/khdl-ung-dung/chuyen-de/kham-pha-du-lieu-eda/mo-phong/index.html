@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mô phỏng Bộ tứ Anscombe — Khám phá dữ liệu (EDA)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #dbe3ee;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #dc2626;
+      --accent-soft: #fef2f2;
+      --info-bg: #f0f9ff;
+      --info-border: #0284c7;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .app {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Thanh trên cùng */
+    .topbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .subtitle {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-group {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+
+    .ds-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .ds-btn:hover {
+      color: var(--text);
+    }
+
+    .ds-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Công tắc bỏ điểm bất thường */
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .switch-input {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 36px;
+      height: 20px;
+      background: #cbd5e1;
+      border-radius: 99px;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin: 0;
+      flex-shrink: 0;
+    }
+
+    .switch-input::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s;
+    }
+
+    .switch-input:checked {
+      background: var(--accent);
+    }
+
+    .switch-input:checked::after {
+      transform: translateX(16px);
+    }
+
+    /* Nội dung chính 2 cột */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .badge-n {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+
+    .badge-n.trimmed {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Bảng thống kê */
+    .stats-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 10px;
+    }
+
+    .stats-table th,
+    .stats-table td {
+      padding: 7px 6px;
+      border-bottom: 1px solid #eef2f7;
+      font-size: 0.85rem;
+    }
+
+    .stats-table tr:last-child th,
+    .stats-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .stats-table th {
+      text-align: left;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .stats-table td {
+      text-align: right;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .stats-table td.changed {
+      color: var(--accent);
+    }
+
+    .removed-info {
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #fecaca;
+      border-radius: 6px;
+      padding: 6px 8px;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    .removed-info.show {
+      display: block;
+    }
+
+    .toggle-chart-btn {
+      margin-top: auto;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .toggle-chart-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .guess-hint {
+      margin: 6px 0 0;
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Cột phải: Biểu đồ */
+    .chart-wrapper {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .svg-box {
+      width: 100%;
+      display: block;
+    }
+
+    .chart-hidden-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(248, 250, 252, 0.96);
+      border: 1.5px dashed #94a3b8;
+      border-radius: 8px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      gap: 8px;
+      z-index: 5;
+    }
+
+    .chart-hidden-overlay.show {
+      display: flex;
+    }
+
+    .overlay-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .overlay-desc {
+      font-size: 0.83rem;
+      color: var(--muted);
+      max-width: 340px;
+      margin: 0;
+    }
+
+    .insight-line {
+      margin-top: 6px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: var(--text);
+      font-size: 0.82rem;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+    }
+
+    .insight-line.muted {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* Tooltip điểm */
+    .tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 0.76rem;
+      padding: 4px 8px;
+      border-radius: 5px;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
+      opacity: 0;
+      transition: opacity 0.1s;
+      z-index: 20;
+      white-space: nowrap;
+    }
+
+    /* Hộp Điều cần thấy */
+    .takeaway {
+      background: var(--info-bg);
+      border: 1px solid #bae6fd;
+      border-left: 4px solid var(--info-border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      color: #0c4a6e;
+    }
+
+    .takeaway strong {
+      color: #075985;
+    }
+
+    /* Co giãn trên điện thoại */
+    @media (max-width: 720px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="title-group">
+        <h1>Bộ tứ Anscombe</h1>
+        <span class="subtitle">So sánh bảng thống kê và biểu đồ thực tế</span>
+      </div>
+      <div class="controls-row">
+        <div class="btn-group" role="tablist" aria-label="Chọn bộ dữ liệu">
+          <button class="ds-btn active" type="button" data-set="I">Bộ I</button>
+          <button class="ds-btn" type="button" data-set="II">Bộ II</button>
+          <button class="ds-btn" type="button" data-set="III">Bộ III</button>
+          <button class="ds-btn" type="button" data-set="IV">Bộ IV</button>
+        </div>
+        <label class="switch-label">
+          <input id="drop-outlier-toggle" class="switch-input" type="checkbox" />
+          <span>Bỏ điểm bất thường nhất</span>
+        </label>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <!-- Bảng thống kê bên trái -->
+      <section class="panel" aria-label="Bảng thống kê mô tả">
+        <div class="panel-header">
+          <h2 class="panel-title">Thống kê mô tả (<span id="active-set-label">Bộ I</span>)</h2>
+          <span id="sample-badge" class="badge-n">n = 11</span>
+        </div>
+
+        <table class="stats-table">
+          <tbody>
+            <tr>
+              <th>Trung bình x</th>
+              <td id="stat-mean-x">—</td>
+            </tr>
+            <tr>
+              <th>Trung bình y</th>
+              <td id="stat-mean-y">—</td>
+            </tr>
+            <tr>
+              <th>Phương sai x (s²)</th>
+              <td id="stat-var-x">—</td>
+            </tr>
+            <tr>
+              <th>Phương sai y (s²)</th>
+              <td id="stat-var-y">—</td>
+            </tr>
+            <tr>
+              <th>Hệ số tương quan r</th>
+              <td id="stat-r">—</td>
+            </tr>
+            <tr>
+              <th>Đường hồi quy</th>
+              <td id="stat-reg">—</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div id="removed-info" class="removed-info"></div>
+
+        <button id="toggle-chart-btn" class="toggle-chart-btn" type="button">
+          Ẩn biểu đồ để tự đoán
+        </button>
+        <p class="guess-hint">Mẹo: Ẩn biểu đồ, đổi qua lại 4 bộ rồi đoán hình dạng trước khi mở.</p>
+      </section>
+
+      <!-- Biểu đồ bên phải -->
+      <section class="panel" aria-label="Biểu đồ phân tán và boxplot">
+        <div class="panel-header">
+          <h2 class="panel-title">Biểu đồ phân tán (trục cố định) &amp; Boxplot của y</h2>
+          <span id="legend-mini" style="font-size:0.75rem;color:#475569;">
+            <span style="color:#1d4ed8;">●</span> Dữ liệu &nbsp;
+            <span style="color:#1d4ed8;">—</span> Hồi quy
+          </span>
+        </div>
+
+        <div class="chart-wrapper">
+          <svg id="scatter-svg" class="svg-box" viewBox="0 0 500 250" role="img" aria-label="Biểu đồ phân tán bộ tứ Anscombe"></svg>
+          <svg id="box-svg" class="svg-box" viewBox="0 0 500 62" role="img" aria-label="Biểu đồ hộp của biến y"></svg>
+
+          <div id="chart-overlay" class="chart-hidden-overlay">
+            <p class="overlay-title">Biểu đồ đang tạm ẩn</p>
+            <p class="overlay-desc">
+              Hãy nhìn bảng thống kê bên trái và hình dung đám mây điểm của <strong id="overlay-set-name">Bộ I</strong> trông ra sao, sau đó nhấn <strong>Hiện biểu đồ</strong> để kiểm chứng.
+            </p>
+          </div>
+        </div>
+
+        <div id="insight-line" class="insight-line"></div>
+      </section>
+    </main>
+
+    <footer class="takeaway">
+      <strong>Điều cần thấy:</strong> Bốn bộ dữ liệu có bảng số thống kê gần như trùng khớp (trung bình, phương sai, tương quan r và đường hồi quy đều giống nhau), nhưng hình dạng thực tế lại khác hẳn. Luôn vẽ biểu đồ trước khi kết luận hay xây dựng mô hình.
+    </footer>
+  </div>
+
+  <div id="tooltip" class="tooltip"></div>
+
+  <script>
+    (function () {
+      // Dữ liệu gốc của Bộ tứ Anscombe (1973)
+      const DATASETS = {
+        I: {
+          name: "Bộ I",
+          points: [
+            { x: 10, y: 8.04 }, { x: 8, y: 6.95 }, { x: 13, y: 7.58 },
+            { x: 9, y: 8.81 }, { x: 11, y: 8.33 }, { x: 14, y: 9.96 },
+            { x: 6, y: 7.24 }, { x: 4, y: 4.26 }, { x: 12, y: 10.84 },
+            { x: 7, y: 4.82 }, { x: 5, y: 5.68 }
+          ],
+          noteFull: "Bộ I: Quan hệ tuyến tính đi lên có nhiễu ngẫu nhiên xung quanh — đây là trường hợp duy nhất đường hồi quy tuyến tính phản ánh đúng bản chất.",
+          noteTrim: "Bộ I (đã bỏ điểm lệch nhất): Đường hồi quy và r chỉ thay đổi nhẹ vì dữ liệu vốn phân bố đều quanh xu hướng thẳng."
+        },
+        II: {
+          name: "Bộ II",
+          points: [
+            { x: 10, y: 9.14 }, { x: 8, y: 8.14 }, { x: 13, y: 8.74 },
+            { x: 9, y: 8.77 }, { x: 11, y: 9.26 }, { x: 14, y: 8.10 },
+            { x: 6, y: 6.13 }, { x: 4, y: 3.10 }, { x: 12, y: 9.13 },
+            { x: 7, y: 7.26 }, { x: 5, y: 4.74 }
+          ],
+          noteFull: "Bộ II: Quan hệ phi tuyến dạng đường cong parabol trơn; hệ số r = 0,82 và đường thẳng hồi quy đã mô tả sai dạng dữ liệu.",
+          noteTrim: "Bộ II (đã bỏ điểm có phần dư lớn nhất): Dữ liệu vẫn cong rõ rệt — vấn đề ở đây là sai dạng mô hình chứ không phải do ngoại lai."
+        },
+        III: {
+          name: "Bộ III",
+          points: [
+            { x: 10, y: 7.46 }, { x: 8, y: 6.77 }, { x: 13, y: 12.74 },
+            { x: 9, y: 7.11 }, { x: 11, y: 7.81 }, { x: 14, y: 8.84 },
+            { x: 6, y: 6.08 }, { x: 4, y: 5.39 }, { x: 12, y: 8.15 },
+            { x: 7, y: 6.42 }, { x: 5, y: 5.73 }
+          ],
+          noteFull: "Bộ III: Mười điểm nằm gần như thẳng tắp, nhưng duy nhất một điểm ngoại lai (13; 12,74) đã kéo lệch độ dốc đường hồi quy và hạ r xuống 0,82.",
+          noteTrim: "Bộ III (đã bỏ ngoại lai 13; 12,74): r vọt lên 1,00 và đường hồi quy khớp gần như tuyệt đối với 10 điểm còn lại."
+        },
+        IV: {
+          name: "Bộ IV",
+          points: [
+            { x: 8, y: 6.58 }, { x: 8, y: 5.76 }, { x: 8, y: 7.71 },
+            { x: 8, y: 8.84 }, { x: 8, y: 8.47 }, { x: 8, y: 7.04 },
+            { x: 8, y: 5.25 }, { x: 19, y: 12.50 }, { x: 8, y: 5.56 },
+            { x: 8, y: 7.91 }, { x: 8, y: 6.89 }
+          ],
+          noteFull: "Bộ IV: Mười điểm chồng dọc tại x = 8; chỉ một điểm đòn bẩy (19; 12,50) đứng tách hẳn ra xa đã tự tạo ra toàn bộ đường hồi quy và r = 0,82.",
+          noteTrim: "Bộ IV (đã bỏ điểm đòn bẩy 19; 12,50): Mọi điểm còn lại đều có x = 8 (phương sai x = 0), nên r và đường hồi quy hoàn toàn không xác định."
+        }
+      };
+
+      const state = {
+        activeSet: "I",
+        hideChart: false,
+        dropOutlier: false
+      };
+
+      // Các phần tử DOM
+      const dsButtons = document.querySelectorAll(".ds-btn");
+      const dropToggle = document.getElementById("drop-outlier-toggle");
+      const toggleChartBtn = document.getElementById("toggle-chart-btn");
+      const activeSetLabel = document.getElementById("active-set-label");
+      const sampleBadge = document.getElementById("sample-badge");
+      const removedInfo = document.getElementById("removed-info");
+      const chartOverlay = document.getElementById("chart-overlay");
+      const overlaySetName = document.getElementById("overlay-set-name");
+      const insightLine = document.getElementById("insight-line");
+      const scatterSvg = document.getElementById("scatter-svg");
+      const boxSvg = document.getElementById("box-svg");
+      const tooltip = document.getElementById("tooltip");
+
+      const statEls = {
+        meanX: document.getElementById("stat-mean-x"),
+        meanY: document.getElementById("stat-mean-y"),
+        varX: document.getElementById("stat-var-x"),
+        varY: document.getElementById("stat-var-y"),
+        r: document.getElementById("stat-r"),
+        reg: document.getElementById("stat-reg")
+      };
+
+      // Định dạng số tiếng Việt (2 chữ số thập phân)
+      function fmt(val) {
+        if (val === null || Number.isNaN(val) || !Number.isFinite(val)) return "Không xác định";
+        return val.toFixed(2).replace(".", ",");
+      }
+
+      // Tính toán thống kê trực tiếp từ mảng điểm
+      function computeStats(points) {
+        const n = points.length;
+        const meanX = points.reduce((s, p) => s + p.x, 0) / n;
+        const meanY = points.reduce((s, p) => s + p.y, 0) / n;
+
+        let sxx = 0, syy = 0, sxy = 0;
+        for (const p of points) {
+          const dx = p.x - meanX;
+          const dy = p.y - meanY;
+          sxx += dx * dx;
+          syy += dy * dy;
+          sxy += dx * dy;
+        }
+
+        const varX = sxx / (n - 1);
+        const varY = syy / (n - 1);
+
+        let r = null, b = null, a = null;
+        if (sxx > 1e-12 && syy > 1e-12) {
+          r = sxy / Math.sqrt(sxx * syy);
+          b = sxy / sxx;
+          a = meanY - b * meanX;
+        }
+
+        return { n, meanX, meanY, varX, varY, sxx, r, a, b };
+      }
+
+      // Tìm điểm bất thường nhất: ưu tiên điểm đòn bẩy cực cao (h_i > 0.5), nếu không lấy điểm có phần dư lớn nhất
+      function findMostUnusualIndex(points, stats) {
+        const n = points.length;
+        let maxLev = -1;
+        let maxLevIdx = 0;
+
+        for (let i = 0; i < n; i++) {
+          const h = (1 / n) + (stats.sxx > 1e-12 ? Math.pow(points[i].x - stats.meanX, 2) / stats.sxx : 0);
+          if (h > maxLev) {
+            maxLev = h;
+            maxLevIdx = i;
+          }
+        }
+
+        if (maxLev > 0.5) {
+          return { index: maxLevIdx, reason: "điểm đòn bẩy cao" };
+        }
+
+        let maxRes = -1;
+        let maxResIdx = 0;
+        for (let i = 0; i < n; i++) {
+          const yHat = stats.a + stats.b * points[i].x;
+          const res = Math.abs(points[i].y - yHat);
+          if (res > maxRes) {
+            maxRes = res;
+            maxResIdx = i;
+          }
+        }
+        return { index: maxResIdx, reason: "phần dư lớn nhất" };
+      }
+
+      // Tính phân vị theo nội suy tuyến tính
+      function quantile(sorted, q) {
+        const pos = (sorted.length - 1) * q;
+        const base = Math.floor(pos);
+        const rest = pos - base;
+        if (sorted[base + 1] !== undefined) {
+          return sorted[base] + rest * (sorted[base + 1] - sorted[base]);
+        }
+        return sorted[base];
+      }
+
+      function computeBoxplot(values) {
+        const sorted = [...values].sort((a, b) => a - b);
+        const q1 = quantile(sorted, 0.25);
+        const med = quantile(sorted, 0.5);
+        const q3 = quantile(sorted, 0.75);
+        const iqr = q3 - q1;
+        const lowFence = q1 - 1.5 * iqr;
+        const highFence = q3 + 1.5 * iqr;
+
+        const inliers = sorted.filter(v => v >= lowFence && v <= highFence);
+        const outliers = sorted.filter(v => v < lowFence || v > highFence);
+
+        return {
+          q1, med, q3,
+          whiskerLow: inliers.length ? inliers[0] : sorted[0],
+          whiskerHigh: inliers.length ? inliers[inliers.length - 1] : sorted[sorted.length - 1],
+          outliers
+        };
+      }
+
+      function svgEl(tag, attrs = {}) {
+        const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          el.setAttribute(k, v);
+        }
+        return el;
+      }
+
+      // Vẽ biểu đồ phân tán (trục cố định x: 2-20, y: 2-14)
+      function renderScatter(fullPoints, activePoints, removedPoint, fullStats, activeStats) {
+        scatterSvg.innerHTML = "";
+        const W = 500, H = 250;
+        const pad = { top: 14, right: 18, bottom: 34, left: 42 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        const xMin = 2, xMax = 20;
+        const yMin = 2, yMax = 14;
+
+        const sx = x => pad.left + ((x - xMin) / (xMax - xMin)) * plotW;
+        const sy = y => pad.top + plotH - ((y - yMin) / (yMax - yMin)) * plotH;
+
+        // Nền vùng vẽ
+        scatterSvg.appendChild(svgEl("rect", {
+          x: pad.left, y: pad.top, width: plotW, height: plotH,
+          fill: "#ffffff", stroke: "#cbd5e1", "stroke-width": 1
+        }));
+
+        // Lưới & nhãn trục X
+        for (let xv = 2; xv <= 20; xv += 2) {
+          const px = sx(xv);
+          scatterSvg.appendChild(svgEl("line", {
+            x1: px, y1: pad.top, x2: px, y2: pad.top + plotH,
+            stroke: "#f1f5f9", "stroke-width": 1
+          }));
+          const t = svgEl("text", {
+            x: px, y: pad.top + plotH + 15,
+            "text-anchor": "middle", "font-size": "10.5", fill: "#475569"
+          });
+          t.textContent = xv;
+          scatterSvg.appendChild(t);
+        }
+
+        // Lưới & nhãn trục Y
+        for (let yv = 2; yv <= 14; yv += 2) {
+          const py = sy(yv);
+          scatterSvg.appendChild(svgEl("line", {
+            x1: pad.left, y1: py, x2: pad.left + plotW, y2: py,
+            stroke: "#f1f5f9", "stroke-width": 1
+          }));
+          const t = svgEl("text", {
+            x: pad.left - 8, y: py + 3.5,
+            "text-anchor": "end", "font-size": "10.5", fill: "#475569"
+          });
+          t.textContent = yv;
+          scatterSvg.appendChild(t);
+        }
+
+        // Tên trục
+        const xTitle = svgEl("text", {
+          x: pad.left + plotW / 2, y: H - 3,
+          "text-anchor": "middle", "font-size": "11", "font-weight": "600", fill: "#334155"
+        });
+        xTitle.textContent = "Biến x (cố định 2 – 20)";
+        scatterSvg.appendChild(xTitle);
+
+        const yTitle = svgEl("text", {
+          x: 13, y: pad.top + plotH / 2,
+          "text-anchor": "middle", "font-size": "11", "font-weight": "600", fill: "#334155",
+          transform: `rotate(-90 13 ${pad.top + plotH / 2})`
+        });
+        yTitle.textContent = "Biến y (2 – 14)";
+        scatterSvg.appendChild(yTitle);
+
+        // Clip path cho đường hồi quy
+        const clipId = "plot-clip";
+        const defs = svgEl("defs");
+        const clipPath = svgEl("clipPath", { id: clipId });
+        clipPath.appendChild(svgEl("rect", { x: pad.left, y: pad.top, width: plotW, height: plotH }));
+        defs.appendChild(clipPath);
+        scatterSvg.appendChild(defs);
+
+        const lineGroup = svgEl("g", { "clip-path": `url(#${clipId})` });
+
+        // Nếu đang bật bỏ điểm bất thường, vẽ đường hồi quy gốc mờ để dễ so sánh
+        if (state.dropOutlier && fullStats.b !== null) {
+          lineGroup.appendChild(svgEl("line", {
+            x1: sx(xMin), y1: sy(fullStats.a + fullStats.b * xMin),
+            x2: sx(xMax), y2: sy(fullStats.a + fullStats.b * xMax),
+            stroke: "#94a3b8", "stroke-width": 1.6, "stroke-dasharray": "5 4"
+          }));
+        }
+
+        // Đường hồi quy hiện tại
+        if (activeStats.b !== null) {
+          lineGroup.appendChild(svgEl("line", {
+            x1: sx(xMin), y1: sy(activeStats.a + activeStats.b * xMin),
+            x2: sx(xMax), y2: sy(activeStats.a + activeStats.b * xMax),
+            stroke: state.dropOutlier ? "#dc2626" : "#1d4ed8",
+            "stroke-width": 2.2
+          }));
+        } else {
+          // Trường hợp Bộ IV sau khi bỏ điểm đòn bẩy: x cố định = 8
+          const vx = sx(activeStats.meanX);
+          lineGroup.appendChild(svgEl("line", {
+            x1: vx, y1: pad.top, x2: vx, y2: pad.top + plotH,
+            stroke: "#dc2626", "stroke-width": 1.6, "stroke-dasharray": "4 4"
+          }));
+        }
+        scatterSvg.appendChild(lineGroup);
+
+        // Nếu đang bỏ 1 điểm, vẽ điểm bị loại bằng vòng tròn rỗng đỏ đứt nét
+        if (removedPoint) {
+          const cx = sx(removedPoint.x);
+          const cy = sy(removedPoint.y);
+          const ghost = svgEl("circle", {
+            cx, cy, r: 6.5,
+            fill: "#fef2f2", stroke: "#dc2626", "stroke-width": 1.8, "stroke-dasharray": "2 2",
+            style: "cursor:pointer"
+          });
+          attachTooltip(ghost, `Điểm đã bỏ: x = ${fmt(removedPoint.x)}, y = ${fmt(removedPoint.y)}`);
+          scatterSvg.appendChild(ghost);
+
+          const lbl = svgEl("text", {
+            x: cx > W - 70 ? cx - 10 : cx + 10,
+            y: cy + 3,
+            "text-anchor": cx > W - 70 ? "end" : "start",
+            "font-size": "10", "font-weight": "600", fill: "#dc2626"
+          });
+          lbl.textContent = "Đã bỏ";
+          scatterSvg.appendChild(lbl);
+        }
+
+        // Vẽ các điểm dữ liệu đang hoạt động
+        activePoints.forEach((p, idx) => {
+          const c = svgEl("circle", {
+            cx: sx(p.x), cy: sy(p.y), r: 5,
+            fill: "#2563eb", fill_opacity: "0.85",
+            stroke: "#ffffff", "stroke-width": 1.4,
+            style: "cursor:pointer"
+          });
+          c.setAttribute("fill-opacity", "0.88");
+          attachTooltip(c, `Điểm #${idx + 1}: x = ${fmt(p.x)}, y = ${fmt(p.y)}`);
+          scatterSvg.appendChild(c);
+        });
+      }
+
+      // Vẽ boxplot nhỏ của biến y bên dưới (cùng dải 2–14)
+      function renderBoxplot(activePoints) {
+        boxSvg.innerHTML = "";
+        const W = 500, H = 62;
+        const pad = { left: 42, right: 18 };
+        const plotW = W - pad.left - pad.right;
+        const yMin = 2, yMax = 14;
+        const sx = v => pad.left + ((v - yMin) / (yMax - yMin)) * plotW;
+
+        const ys = activePoints.map(p => p.y);
+        const bp = computeBoxplot(ys);
+        const cy = 22;
+
+        // Nhãn bên trái
+        const leftLbl = svgEl("text", {
+          x: pad.left - 8, y: cy + 3.5,
+          "text-anchor": "end", "font-size": "10.5", "font-weight": "600", fill: "#334155"
+        });
+        leftLbl.textContent = "Box y";
+        boxSvg.appendChild(leftLbl);
+
+        // Đường trục đáy
+        boxSvg.appendChild(svgEl("line", {
+          x1: pad.left, y1: 42, x2: pad.left + plotW, y2: 42,
+          stroke: "#cbd5e1", "stroke-width": 1
+        }));
+
+        for (let v = 2; v <= 14; v += 2) {
+          const px = sx(v);
+          boxSvg.appendChild(svgEl("line", {
+            x1: px, y1: 42, x2: px, y2: 46, stroke: "#94a3b8", "stroke-width": 1
+          }));
+          const t = svgEl("text", {
+            x: px, y: 57, "text-anchor": "middle", "font-size": "10", fill: "#475569"
+          });
+          t.textContent = v;
+          boxSvg.appendChild(t);
+        }
+
+        // Hai ria (whiskers)
+        boxSvg.appendChild(svgEl("line", {
+          x1: sx(bp.whiskerLow), y1: cy, x2: sx(bp.whiskerHigh), y2: cy,
+          stroke: "#334155", "stroke-width": 1.5
+        }));
+        [bp.whiskerLow, bp.whiskerHigh].forEach(w => {
+          boxSvg.appendChild(svgEl("line", {
+            x1: sx(w), y1: cy - 6, x2: sx(w), y2: cy + 6,
+            stroke: "#334155", "stroke-width": 1.5
+          }));
+        });
+
+        // Hộp Q1 - Q3
+        const boxRect = svgEl("rect", {
+          x: sx(bp.q1), y: cy - 9,
+          width: Math.max(2, sx(bp.q3) - sx(bp.q1)), height: 18,
+          fill: "#dbeafe", stroke: "#1d4ed8", "stroke-width": 1.6, rx: 2,
+          style: "cursor:pointer"
+        });
+        attachTooltip(boxRect, `Boxplot y: Q1 = ${fmt(bp.q1)} | Trung vị = ${fmt(bp.med)} | Q3 = ${fmt(bp.q3)}`);
+        boxSvg.appendChild(boxRect);
+
+        // Vạch trung vị
+        boxSvg.appendChild(svgEl("line", {
+          x1: sx(bp.med), y1: cy - 9, x2: sx(bp.med), y2: cy + 9,
+          stroke: "#1e3a8a", "stroke-width": 2.4
+        }));
+
+        // Điểm ngoại lai của y (nếu có)
+        bp.outliers.forEach(ov => {
+          const oc = svgEl("circle", {
+            cx: sx(ov), cy, r: 4,
+            fill: "#dc2626", stroke: "#ffffff", "stroke-width": 1,
+            style: "cursor:pointer"
+          });
+          attachTooltip(oc, `Ngoại lai trên y: ${fmt(ov)}`);
+          boxSvg.appendChild(oc);
+        });
+      }
+
+      function attachTooltip(el, text) {
+        el.addEventListener("mouseenter", e => {
+          tooltip.textContent = text;
+          tooltip.style.opacity = "1";
+          moveTooltip(e);
+        });
+        el.addEventListener("mousemove", moveTooltip);
+        el.addEventListener("mouseleave", () => {
+          tooltip.style.opacity = "0";
+        });
+      }
+
+      function moveTooltip(e) {
+        const offset = 12;
+        tooltip.style.left = Math.min(window.innerWidth - 220, e.clientX + offset) + "px";
+        tooltip.style.top = Math.max(8, e.clientY - 28) + "px";
+      }
+
+      function updateUI() {
+        const ds = DATASETS[state.activeSet];
+        const fullStats = computeStats(ds.points);
+        const unusual = findMostUnusualIndex(ds.points, fullStats);
+
+        let activePoints = ds.points;
+        let removedPoint = null;
+
+        if (state.dropOutlier) {
+          removedPoint = ds.points[unusual.index];
+          activePoints = ds.points.filter((_, i) => i !== unusual.index);
+        }
+
+        const activeStats = state.dropOutlier ? computeStats(activePoints) : fullStats;
+
+        // Cập nhật nhãn & nút
+        activeSetLabel.textContent = ds.name;
+        overlaySetName.textContent = ds.name;
+        sampleBadge.textContent = `n = ${activeStats.n}`;
+        sampleBadge.classList.toggle("trimmed", state.dropOutlier);
+
+        dsButtons.forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.set === state.activeSet);
+        });
+
+        // Cập nhật bảng thống kê
+        statEls.meanX.textContent = fmt(activeStats.meanX);
+        statEls.meanY.textContent = fmt(activeStats.meanY);
+        statEls.varX.textContent = fmt(activeStats.varX);
+        statEls.varY.textContent = fmt(activeStats.varY);
+        statEls.r.textContent = activeStats.r === null ? "Không xác định" : fmt(activeStats.r);
+
+        if (activeStats.b === null) {
+          statEls.reg.textContent = "Không xác định";
+        } else {
+          const sign = activeStats.b >= 0 ? "+" : "−";
+          statEls.reg.textContent = `y = ${fmt(activeStats.a)} ${sign} ${fmt(Math.abs(activeStats.b))}x`;
+        }
+
+        // Tô đỏ các ô thay đổi rõ rệt khi bật bỏ ngoại lai
+        const markChanged = (el, v1, v2) => {
+          const diff = state.dropOutlier && (v2 === null || Math.abs(v1 - v2) > 0.05);
+          el.classList.toggle("changed", diff);
+        };
+        markChanged(statEls.meanX, fullStats.meanX, activeStats.meanX);
+        markChanged(statEls.meanY, fullStats.meanY, activeStats.meanY);
+        markChanged(statEls.varX, fullStats.varX, activeStats.varX);
+        markChanged(statEls.varY, fullStats.varY, activeStats.varY);
+        markChanged(statEls.r, fullStats.r, activeStats.r);
+        markChanged(statEls.reg, fullStats.b, activeStats.b);
+
+        if (removedPoint) {
+          removedInfo.textContent = `Đã bỏ điểm (${fmt(removedPoint.x)}; ${fmt(removedPoint.y)}) — ${unusual.reason}.`;
+          removedInfo.classList.add("show");
+        } else {
+          removedInfo.classList.remove("show");
+        }
+
+        // Ẩn/hiện biểu đồ & dòng nhận xét
+        chartOverlay.classList.toggle("show", state.hideChart);
+        toggleChartBtn.textContent = state.hideChart ? "Hiện biểu đồ" : "Ẩn biểu đồ để tự đoán";
+
+        if (state.hideChart) {
+          insightLine.textContent = "Nhận xét đang tạm ẩn — hãy đoán hình dạng trước khi bấm Hiện biểu đồ.";
+          insightLine.classList.add("muted");
+        } else {
+          insightLine.textContent = state.dropOutlier ? ds.noteTrim : ds.noteFull;
+          insightLine.classList.remove("muted");
+        }
+
+        // Vẽ biểu đồ
+        renderScatter(ds.points, activePoints, removedPoint, fullStats, activeStats);
+        renderBoxplot(activePoints);
+      }
+
+      // Sự kiện
+      dsButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeSet = btn.dataset.set;
+          updateUI();
+        });
+      });
+
+      dropToggle.addEventListener("change", () => {
+        state.dropOutlier = dropToggle.checked;
+        updateUI();
+      });
+
+      toggleChartBtn.addEventListener("click", () => {
+        state.hideChart = !state.hideChart;
+        updateUI();
+      });
+
+      updateUI();
+    })();
+  </script>
+</body>
+</html>
