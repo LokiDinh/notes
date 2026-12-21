@@ -389,6 +389,29 @@
       .topbar {
         align-items: flex-start;
       }
+
+      /* Xếp chồng: bảng thống kê chia 2 cột cho gọn chiều cao */
+      .stats-table tbody {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 18px;
+      }
+
+      .stats-table tr {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .guess-hint {
+        display: none;
+      }
+
+      .chart-wrapper {
+        width: 100%;
+        max-width: 440px;
+        margin: 0 auto;
+      }
     }
   </style>
 </head>
@@ -504,7 +527,7 @@
             { x: 7, y: 4.82 }, { x: 5, y: 5.68 }
           ],
           noteFull: "Bộ I: Quan hệ tuyến tính đi lên có nhiễu ngẫu nhiên xung quanh — đây là trường hợp duy nhất đường hồi quy tuyến tính phản ánh đúng bản chất.",
-          noteTrim: "Bộ I (đã bỏ điểm lệch nhất): Đường hồi quy và r chỉ thay đổi nhẹ vì dữ liệu vốn phân bố đều quanh xu hướng thẳng."
+          noteTrim: "Bộ I (đã bỏ điểm lệch nhất): r và độ dốc đổi vừa phải (r 0,82 → 0,89) nhưng dữ liệu vẫn là một đường thẳng có nhiễu; khác hẳn Bộ III và Bộ IV."
         },
         II: {
           name: "Bộ II",
@@ -536,7 +559,7 @@
             { x: 8, y: 5.25 }, { x: 19, y: 12.50 }, { x: 8, y: 5.56 },
             { x: 8, y: 7.91 }, { x: 8, y: 6.89 }
           ],
-          noteFull: "Bộ IV: Mười điểm chồng dọc tại x = 8; chỉ một điểm đòn bẩy (19; 12,50) đứng tách hẳn ra xa đã tự tạo ra toàn bộ đường hồi quy và r = 0,82.",
+          noteFull: "Bộ IV: Mười điểm chồng dọc tại x = 8; chỉ một điểm đòn bẩy (19; 12,50), tức điểm có x nằm rất xa các điểm khác, đã tự tạo ra toàn bộ đường hồi quy và r = 0,82.",
           noteTrim: "Bộ IV (đã bỏ điểm đòn bẩy 19; 12,50): Mọi điểm còn lại đều có x = 8 (phương sai x = 0), nên r và đường hồi quy hoàn toàn không xác định."
         }
       };
