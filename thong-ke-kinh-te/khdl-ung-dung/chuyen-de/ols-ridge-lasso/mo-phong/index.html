@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hồi quy OLS và điều chuẩn Ridge, Lasso</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:#f8fafc;color:#0f172a;font-size:13px;line-height:1.4;padding:8px}
+.app{max-width:1040px;margin:0 auto;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;min-height:604px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;border-bottom:1px solid #e2e8f0;padding-bottom:7px}
+.title{font-size:15px;font-weight:700;color:#0f172a}
+.ctrls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.seg{display:inline-flex;border:1px solid #cbd5e1;border-radius:6px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:4px 10px;font-size:12px;font-weight:600;color:#475569;cursor:pointer}
+.seg button.on{background:#2563eb;color:#fff}
+.seg button:hover:not(.on){background:#f1f5f9}
+.sld{display:flex;align-items:center;gap:6px;font-size:12px;color:#334155}
+.sld input{width:130px;accent-color:#2563eb;cursor:pointer}
+.sld.off{opacity:.45}
+.btn{border:1px solid #cbd5e1;background:#f8fafc;color:#1e293b;border-radius:6px;padding:4px 9px;font-size:12px;font-weight:600;cursor:pointer}
+.btn:hover{background:#e2e8f0}
+.grid{display:grid;grid-template-columns:1fr 1.25fr;gap:10px}
+.card{border:1px solid #e2e8f0;border-radius:8px;padding:6px 8px;background:#fff}
+.ctitle{font-size:12px;font-weight:700;color:#334155;margin-bottom:2px;display:flex;justify-content:space-between}
+svg{width:100%;height:auto;display:block;user-select:none}
+.note{background:#f1f5f9;border-left:4px solid #2563eb;padding:5px 9px;border-radius:4px;font-size:12.5px;color:#1e293b}
+.bot{display:grid;grid-template-columns:1.6fr 1fr;gap:10px;align-items:stretch}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{border:1px solid #e2e8f0;padding:3px 6px;text-align:center}
+th{background:#f8fafc;color:#475569;font-weight:600}
+td.z{background:#f1f5f9;color:#94a3b8}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.m{background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:4px 6px;text-align:center}
+.m b{display:block;font-size:14px;color:#0f172a}
+.m span{font-size:11px;color:#64748b}
+.insight{background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:7px 9px;font-size:12px;color:#1e3a8a}
+.insight b{display:block;margin-bottom:2px;color:#1d4ed8}
+@media(max-width:760px){.grid,.bot{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="bar">
+    <div class="title">Hồi quy OLS &amp; Điều chuẩn Ridge (L2), Lasso (L1)</div>
+    <div class="ctrls">
+      <div class="seg" id="modes">
+        <button data-m="ols">OLS</button>
+        <button data-m="ridge">Ridge (L2)</button>
+        <button data-m="lasso" class="on">Lasso (L1)</button>
+      </div>
+      <label class="sld" id="sldWrap">
+        <span>log₁₀α:</span>
+        <input type="range" id="alpha" min="-3" max="2" step="0.05" value="-0.4">
+        <strong id="aVal">α = 0.40</strong>
+      </label>
+      <button class="btn" id="reseed">Đổi seed (#42)</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="ctitle">
+        <span>Mặt phẳng hệ số (β₁, β₂) &amp; vùng ràng buộc</span>
+        <span id="corrTxt" style="font-weight:500;color:#64748b"></span>
+      </div>
+      <svg id="svgL" viewBox="0 0 360 272"></svg>
+    </div>
+    <div class="card">
+      <div class="ctitle">
+        <span>Đường đi hệ số theo log₁₀(α)</span>
+        <span style="font-weight:500;color:#64748b">y = 3x₁ + 2x₃ + nhiễu</span>
+      </div>
+      <svg id="svgR" viewBox="0 0 440 272"></svg>
+    </div>
+  </div>
+
+  <div class="note" id="status"></div>
+
+  <div class="bot">
+    <div class="card">
+      <table>
+        <thead>
+          <tr><th>Biến</th><th>x₁ (thật)</th><th>x₂ (r≈0,95)</th><th>x₃ (thật)</th><th>x₄ (nhiễu)</th><th>x₅ (nhiễu)</th><th>x₆ (nhiễu)</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>β thật</th><td>3.00</td><td>0.00</td><td>2.00</td><td>0.00</td><td>0.00</td><td>0.00</td></tr>
+          <tr id="coefRow"></tr>
+        </tbody>
+      </table>
+      <div class="metrics">
+        <div class="m"><span>MSE train (n=60)</span><b id="mTr">-</b></div>
+        <div class="m"><span>MSE test (n=200)</span><b id="mTe">-</b></div>
+        <div class="m"><span>Số biến khác 0</span><b id="mNz">-</b></div>
+      </div>
+    </div>
+    <div class="insight">
+      <b>Điều cần thấy</b>
+      Vùng phạt L1 của <b>Lasso</b> là hình thoi có góc nhọn nằm trên trục tọa độ: khi tăng α, elip sai số thường chạm đúng góc thoi nên ép hệ số biến dư thừa/nhiễu về <b>đúng 0</b> (tự loại biến). Vùng L2 của <b>Ridge</b> là hình tròn trơn đều nên điểm chạm hiếm khi rơi lên trục — mọi hệ số chỉ co nhỏ và chia sẻ trọng số ổn định giữa cặp đa cộng tuyến (x₁, x₂) mà không về 0.
+    </div>
+  </div>
+</div>
+
+<script>
+const P=6, NTR=60, NTE=200, LOGS=[];
+for(let i=0;i<=80;i++) LOGS.push(-3+i*5/80);
+const COLS=['#2563eb','#0ea5e9','#16a34a','#d97706','#9333ea','#dc2626'];
+const NAMES=['x₁','x₂','x₃','x₄','x₅','x₆'];
+let seed=42, mode='lasso', logA=-0.4, D=null;
+
+function mulberry32(a){
+  return function(){
+    a|=0; a=a+0x6D2B79F5|0;
+    let t=Math.imul(a^a>>>15,1|a);
+    t=t+Math.imul(t^t>>>7,61|t)^t;
+    return ((t^t>>>14)>>>0)/4294967296;
+  };
+}
+function randn(rng){
+  let u=0,v=0;
+  while(u<1e-12) u=rng();
+  v=rng();
+  return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);
+}
+
+function genData(s){
+  const rng=mulberry32(s), r=0.95, s2=Math.sqrt(1-r*r), sig=2.1;
+  const make=n=>{
+    const X=[], y=[];
+    for(let i=0;i<n;i++){
+      const z1=randn(rng), z2=randn(rng), x1=z1, x2=r*z1+s2*z2;
+      const row=[x1,x2,randn(rng),randn(rng),randn(rng),randn(rng)];
+      X.push(row);
+      y.push(3*row[0]+2*row[2]+sig*randn(rng));
+    }
+    return {X,y};
+  };
+  const tr=make(NTR), te=make(NTE);
+  const mu=Array(P).fill(0), sd=Array(P).fill(0);
+  for(let j=0;j<P;j++){
+    for(let i=0;i<NTR;i++) mu[j]+=tr.X[i][j];
+    mu[j]/=NTR;
+    for(let i=0;i<NTR;i++){const d=tr.X[i][j]-mu[j]; sd[j]+=d*d;}
+    sd[j]=Math.sqrt(sd[j]/NTR);
+    if(sd[j]<1e-12) sd[j]=1;
+  }
+  const std=X=>X.map(row=>row.map((v,j)=>(v-mu[j])/sd[j]));
+  const Xtr=std(tr.X), Xte=std(te.X);
+  const yMu=tr.y.reduce((a,b)=>a+b,0)/NTR;
+  const ytr=tr.y.map(v=>v-yMu), yte=te.y.map(v=>v-yMu);
+
+  const G=Array.from({length:P},()=>Array(P).fill(0));
+  const c=Array(P).fill(0);
+  for(let i=0;i<NTR;i++){
+    for(let j=0;j<P;j++){
+      c[j]+=Xtr[i][j]*ytr[i];
+      for(let k=j;k<P;k++) G[j][k]+=Xtr[i][j]*Xtr[i][k];
+    }
+  }
+  for(let j=0;j<P;j++){
+    c[j]/=NTR;
+    for(let k=j;k<P;k++){G[j][k]/=NTR; G[k][j]=G[j][k];}
+  }
+  const corr12=G[0][1]/Math.max(1e-12,Math.sqrt(G[0][0]*G[1][1]));
+  const ols=fitRidge(G,c,0);
+  const pRidge=LOGS.map(la=>fitRidge(G,c,Math.pow(10,la)));
+  let w=ols.slice();
+  const pLasso=LOGS.map(la=>{w=fitLasso(G,c,Math.pow(10,la),w); return w.slice();});
+  return {Xtr,ytr,Xte,yte,G,c,corr12,ols,pRidge,pLasso};
+}
+
+function fitRidge(G,c,alpha){
+  const n=G.length;
+  const A=G.map((r,i)=>r.map((v,j)=>v+(i===j?alpha:0)));
+  const b=c.slice();
+  for(let i=0;i<n;i++){
+    let piv=i;
+    for(let r=i+1;r<n;r++) if(Math.abs(A[r][i])>Math.abs(A[piv][i])) piv=r;
+    if(piv!==i){[A[i],A[piv]]=[A[piv],A[i]]; [b[i],b[piv]]=[b[piv],b[i]];}
+    if(Math.abs(A[i][i])<1e-10){A[i][i]+=1e-8;}
+    const d=A[i][i];
+    for(let r=i+1;r<n;r++){
+      const f=A[r][i]/d;
+      for(let k=i;k<n;k++) A[r][k]-=f*A[i][k];
+      b[r]-=f*b[i];
+    }
+  }
+  const x=Array(n).fill(0);
+  for(let i=n-1;i>=0;i--){
+    let s=b[i];
+    for(let k=i+1;k<n;k++) s-=A[i][k]*x[k];
+    x[i]=Math.abs(A[i][i])>1e-12?s/A[i][i]:0;
+  }
+  return x;
+}
+
+function fitLasso(G,c,alpha,init){
+  const b=init?init.slice():Array(P).fill(0);
+  for(let it=0;it<400;it++){
+    let md=0;
+    for(let j=0;j<P;j++){
+      const g=G[j][j];
+      if(g<1e-12){b[j]=0; continue;}
+      let rho=c[j];
+      for(let k=0;k<P;k++) if(k!==j) rho-=G[j][k]*b[k];
+      const nb=rho>alpha?(rho-alpha)/g:rho<-alpha?(rho+alpha)/g:0;
+      const d=Math.abs(nb-b[j]);
+      if(d>md) md=d;
+      b[j]=nb;
+    }
+    if(md<1e-9) break;
+  }
+  return b.map(v=>Math.abs(v)<1e-6?0:v);
+}
+
+function mse(X,y,b){
+  let s=0;
+  for(let i=0;i<X.length;i++){
+    let p=0;
+    for(let j=0;j<P;j++) p+=X[i][j]*b[j];
+    const e=y[i]-p; s+=e*e;
+  }
+  return s/X.length;
+}
+
+function el(tag,attrs,txt){
+  const e=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const k in attrs) e.setAttribute(k,attrs[k]);
+  if(txt!==undefined) e.textContent=txt;
+  return e;
+}
+
+function render(){
+  const a=Math.pow(10,logA);
+  const cur=mode==='ols'?D.ols:mode==='ridge'?fitRidge(D.G,D.c,a):fitLasso(D.G,D.c,a,D.ols);
+  document.getElementById('aVal').textContent=mode==='ols'?'α = 0 (tắt)':`α = ${a<0.1?a.toFixed(3):a<10?a.toFixed(2):a.toFixed(1)}`;
+  document.getElementById('corrTxt').textContent=`r(x₁,x₂) = ${D.corr12.toFixed(2)}`;
+  document.getElementById('sldWrap').classList.toggle('off',mode==='ols');
+  document.getElementById('alpha').disabled=(mode==='ols');
+
+  drawLeft(cur);
+  drawRight(cur);
+
+  const row=document.getElementById('coefRow');
+  row.innerHTML='<th>β̂ hiện tại</th>'+cur.map((v,i)=>{
+    const z=Math.abs(v)<1e-6;
+    return `<td class="${z?'z':''}"><span class="dot" style="background:${COLS[i]}"></span>${z?'0.00':v.toFixed(2)}</td>`;
+  }).join('');
+
+  const mTr=mse(D.Xtr,D.ytr,cur), mTe=mse(D.Xte,D.yte,cur);
+  const nz=cur.filter(v=>Math.abs(v)>=1e-6).length;
+  document.getElementById('mTr').textContent=mTr.toFixed(2);
+  document.getElementById('mTe').textContent=mTe.toFixed(2);
+  document.getElementById('mNz').textContent=`${nz} / ${P}`;
+
+  const st=document.getElementById('status');
+  if(mode==='ols'){
+    const opp=cur[0]*cur[1]<0;
+    st.style.borderLeftColor='#475569';
+    st.textContent=opp
+      ?`OLS (không phạt): x₁, x₂ đa cộng tuyến mạnh nên β̂₁=${cur[0].toFixed(2)} và β̂₂=${cur[1].toFixed(2)} bị kéo lệch ngược dấu; giữ cả 3 biến nhiễu.`
+      :`OLS (không phạt): ước lượng chia lại trọng số giữa x₁ (${cur[0].toFixed(2)}) và x₂ (${cur[1].toFixed(2)}) thiếu ổn định, đồng thời giữ đủ cả 3 biến nhiễu.`;
+  }else if(mode==='ridge'){
+    st.style.borderLeftColor='#2563eb';
+    st.textContent=`Ridge (L2, α=${a.toFixed(2)}): co đều các hệ số và ổn định cặp (β̂₁=${cur[0].toFixed(2)}, β̂₂=${cur[1].toFixed(2)}) quanh nhau, nhưng vẫn giữ đủ ${nz}/6 biến (không về đúng 0).`;
+  }else{
+    st.style.borderLeftColor='#d97706';
+    const k=P-nz;
+    const corner=(Math.abs(cur[0])<1e-6)!==(Math.abs(cur[1])<1e-6);
+    st.textContent=k===0
+      ?`Lasso (L1, α=${a.toFixed(3)}): α còn nhỏ nên chưa loại biến nào (còn 6/6 biến); kéo α lớn hơn để thấy elip chạm góc hình thoi.`
+      :k===P
+      ?`Lasso (L1, α=${a.toFixed(1)}): phạt quá mạnh, đã ép toàn bộ 6/6 biến về 0 (thiếu khớp, MSE test tăng vọt).`
+      :`Lasso (L1, α=${a.toFixed(2)}): đã loại ${k}/6 biến về đúng 0 (còn ${nz} biến)${corner?'; trên mặt phẳng (β₁, β₂) điểm nghiệm chạm đúng góc hình thoi!':'.'}`;
+  }
+}
+
+function drawLeft(cur){
+  const svg=document.getElementById('svgL');
+  svg.innerHTML='';
+  const x0=64,y0=10,w=232,h=232;
+  const maxB=Math.max(3.6,Math.abs(D.ols[0]),Math.abs(D.ols[1]),Math.abs(cur[0]),Math.abs(cur[1]));
+  const M=Math.min(10,Math.ceil(maxB*1.22*2)/2);
+  const sx=v=>x0+(v+M)/(2*M)*w, sy=v=>y0+(M-v)/(2*M)*h;
+
+  svg.appendChild(el('rect',{x:x0,y:y0,width:w,height:h,fill:'#fafcff',stroke:'#cbd5e1'}));
+  const step=M<=5?1:2;
+  for(let v=-Math.floor(M);v<=Math.floor(M);v+=step){
+    const px=sx(v), py=sy(v), z=v===0;
+    svg.appendChild(el('line',{x1:px,y1:y0,x2:px,y2:y0+h,stroke:z?'#94a3b8':'#e2e8f0','stroke-width':z?1.2:0.7}));
+    svg.appendChild(el('line',{x1:x0,y1:py,x2:x0+w,y2:py,stroke:z?'#94a3b8':'#e2e8f0','stroke-width':z?1.2:0.7}));
+    svg.appendChild(el('text',{x:px,y:y0+h+13,'text-anchor':'middle',fill:'#64748b','font-size':10},v));
+    svg.appendChild(el('text',{x:x0-6,y:py+3,'text-anchor':'end',fill:'#64748b','font-size':10},v));
+  }
+  svg.appendChild(el('text',{x:x0+w/2,y:267,'text-anchor':'middle',fill:'#334155','font-size':11,'font-weight':700},'β₁ (biến thật)'));
+  svg.appendChild(el('text',{x:16,y:y0+h/2,'text-anchor':'middle',fill:'#334155','font-size':11,'font-weight':700,transform:`rotate(-90 16 ${y0+h/2})`},'β₂ (tương quan x₁)'));
+
+  const g=el('g',{'clip-path':'url(#clipL)'});
+  const defs=el('defs',{});
+  const cp=el('clipPath',{id:'clipL'});
+  cp.appendChild(el('rect',{x:x0,y:y0,width:w,height:h}));
+  defs.appendChild(cp); svg.appendChild(defs); svg.appendChild(g);
+
+  // Conditional quadratic Q(b1,b2) fixing b3..b6 at cur
+  const a00=D.G[0][0], a01=D.G[0][1], a11=D.G[1][1];
+  let b0=D.c[0], b1=D.c[1];
+  for(let k=2;k<P;k++){b0-=D.G[0][k]*cur[k]; b1-=D.G[1][k]*cur[k];}
+  const det=a00*a11-a01*a01;
+  const cx=det>1e-10?(a11*b0-a01*b1)/det:0, cy=det>1e-10?(a00*b1-a01*b0)/det:0;
+
+  // Constraint region
+  if(mode==='ridge'){
+    const R=Math.hypot(cur[0],cur[1]), rPx=R/(2*M)*w;
+    g.appendChild(el('circle',{cx:sx(0),cy:sy(0),r:Math.max(1.5,rPx),fill:'rgba(37,99,235,0.14)',stroke:'#2563eb','stroke-width':1.8}));
+  }else if(mode==='lasso'){
+    const R=Math.abs(cur[0])+Math.abs(cur[1]);
+    if(R>1e-6){
+      const pts=[[R,0],[0,R],[-R,0],[0,-R]].map(p=>`${sx(p[0]).toFixed(1)},${sy(p[1]).toFixed(1)}`).join(' ');
+      g.appendChild(el('polygon',{points:pts,fill:'rgba(217,119,6,0.15)',stroke:'#d97706','stroke-width':1.8}));
+    }else{
+      g.appendChild(el('circle',{cx:sx(0),cy:sy(0),r:2.5,fill:'#d97706'}));
+    }
+  }
+
+  // Ellipses of (b-c)^T A (b-c) = ell
+  const tr=a00+a11, disc=Math.sqrt(Math.max(0,(a00-a11)**2+4*a01*a01));
+  const l1=Math.max(1e-9,(tr+disc)/2), l2=Math.max(1e-9,(tr-disc)/2);
+  const th=0.5*Math.atan2(2*a01,a00-a11), ct=Math.cos(th), st=Math.sin(th);
+  const dx=cur[0]-cx, dy=cur[1]-cy;
+  const ellCur=Math.max(0,a00*dx*dx+2*a01*dx*dy+a11*dy*dy);
+  const base=ellCur>1e-3?ellCur:0.4;
+  const lvls=mode==='ols'?[0.08,0.25,0.6,1.2,2.2]:[0.2,0.5,1.0,1.7,2.7].map(k=>k*base);
+
+  lvls.forEach((lv,idx)=>{
+    if(lv<=1e-7) return;
+    const rx=Math.sqrt(lv/l1), ry=Math.sqrt(lv/l2);
+    let d='';
+    for(let i=0;i<=64;i++){
+      const t=i/64*Math.PI*2, u=rx*Math.cos(t), v=ry*Math.sin(t);
+      const bx=cx+u*ct-v*st, by=cy+u*st+v*ct;
+      d+=(i?'L':'M')+sx(bx).toFixed(1)+','+sy(by).toFixed(1);
+    }
+    const hit=(mode!=='ols'&&idx===2);
+    g.appendChild(el('path',{d,fill:'none',stroke:hit?'#dc2626':'#94a3b8','stroke-width':hit?1.6:0.9,'stroke-dasharray':hit?'4,2':'none',opacity:hit?0.95:0.65}));
+  });
+
+  // OLS point & regularized point
+  g.appendChild(el('circle',{cx:sx(D.ols[0]),cy:sy(D.ols[1]),r:4.5,fill:'#fff',stroke:'#0f172a','stroke-width':2}));
+  g.appendChild(el('text',{x:sx(D.ols[0])+6,y:sy(D.ols[1])-5,fill:'#0f172a','font-size':10,'font-weight':700},'OLS'));
+  if(mode!=='ols'){
+    const col=mode==='ridge'?'#2563eb':'#d97706';
+    g.appendChild(el('circle',{cx:sx(cur[0]),cy:sy(cur[1]),r:5,fill:col,stroke:'#fff','stroke-width':1.5}));
+  }
+}
+
+function drawRight(cur){
+  const svg=document.getElementById('svgR');
+  svg.innerHTML='';
+  const x0=42,y0=24,w=386,h=214;
+  // Legend
+  NAMES.forEach((nm,j)=>{
+    const lx=46+j*64;
+    svg.appendChild(el('line',{x1:lx,y1:11,x2:lx+14,y2:11,stroke:COLS[j],'stroke-width':2.5}));
+    svg.appendChild(el('text',{x:lx+18,y:15,fill:'#334155','font-size':10.5,'font-weight':600},nm));
+  });
+
+  const paths=mode==='lasso'?D.pLasso:D.pRidge;
+  let yMin=-1, yMax=3.8;
+  paths.forEach(r=>r.forEach(v=>{if(v<yMin)yMin=v; if(v>yMax)yMax=v;}));
+  const pad=(yMax-yMin)*0.12; yMin-=pad; yMax+=pad;
+  const sx=la=>x0+(la+3)/5*w, sy=v=>y0+(yMax-v)/(yMax-yMin)*h;
+
+  svg.appendChild(el('rect',{x:x0,y:y0,width:w,height:h,fill:'#fafcff',stroke:'#cbd5e1'}));
+  for(let la=-3;la<=2;la++){
+    const px=sx(la);
+    svg.appendChild(el('line',{x1:px,y1:y0,x2:px,y2:y0+h,stroke:'#e2e8f0','stroke-width':0.8}));
+    svg.appendChild(el('text',{x:px,y:y0+h+13,'text-anchor':'middle',fill:'#64748b','font-size':10},la));
+  }
+  const yStep=(yMax-yMin)>7?2:1;
+  for(let v=Math.ceil(yMin);v<=Math.floor(yMax);v+=yStep){
+    const py=sy(v), z=v===0;
+    svg.appendChild(el('line',{x1:x0,y1:py,x2:x0+w,y2:py,stroke:z?'#94a3b8':'#e2e8f0','stroke-width':z?1.2:0.7}));
+    svg.appendChild(el('text',{x:x0-6,y:py+3,'text-anchor':'end',fill:'#64748b','font-size':10},v));
+  }
+  svg.appendChild(el('text',{x:x0+w/2,y:267,'text-anchor':'middle',fill:'#334155','font-size':11,'font-weight':700},'log₁₀(α)  (phạt mạnh dần →)'));
+  svg.appendChild(el('text',{x:13,y:y0+h/2,'text-anchor':'middle',fill:'#334155','font-size':11,'font-weight':700,transform:`rotate(-90 13 ${y0+h/2})`},'Hệ số β̂'));
+
+  for(let j=0;j<P;j++){
+    const d=LOGS.map((la,i)=>(i?'L':'M')+sx(la).toFixed(1)+','+sy(paths[i][j]).toFixed(1)).join('');
+    svg.appendChild(el('path',{d,fill:'none',stroke:COLS[j],'stroke-width':j<3?2.1:1.4,opacity:mode==='ols'?0.35:0.9}));
+  }
+
+  const vx=mode==='ols'?sx(-3):sx(logA);
+  svg.appendChild(el('line',{x1:vx,y1:y0,x2:vx,y2:y0+h,stroke:'#0f172a','stroke-width':1.4,'stroke-dasharray':'4,3'}));
+  cur.forEach((v,j)=>{
+    svg.appendChild(el('circle',{cx:vx,cy:sy(v),r:3.5,fill:COLS[j],stroke:'#fff','stroke-width':1}));
+  });
+}
+
+document.getElementById('modes').addEventListener('click',e=>{
+  const m=e.target.dataset.m; if(!m) return;
+  mode=m;
+  document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+  render();
+});
+document.getElementById('alpha').addEventListener('input',e=>{logA=+e.target.value; render();});
+document.getElementById('reseed').addEventListener('click',()=>{
+  seed=(seed*17+13)%997+1;
+  document.getElementById('reseed').textContent=`Đổi seed (#${seed})`;
+  D=genData(seed); render();
+});
+document.getElementById('svgR').addEventListener('click',e=>{
+  if(mode==='ols') return;
+  const r=e.currentTarget.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width*440;
+  const la=Math.max(-3,Math.min(2,-3+(x-42)/386*5));
+  logA=Math.round(la*20)/20;
+  document.getElementById('alpha').value=logA;
+  render();
+});
+
+D=genData(seed);
+render();
+</script>
+</body>
+</html>
