@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 436" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, Roboto, Arial, sans-serif">
+  <defs>
+    <marker id="ax2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L10 5L0 9z" fill="#475569" />
+    </marker>
+  </defs>
+  <rect width="880" height="436" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="440" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Góc nhìn hình học trên mặt phẳng hệ số (β₁, β₂)</text>
+
+  
+  <rect x="20" y="48" width="410" height="368" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="225" y="74" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1d4ed8">Ridge (phạt L2): β₁² + β₂² ≤ t</text>
+
+  
+  <line x1="56" y1="288" x2="394" y2="288" stroke="#475569" stroke-width="1.5" marker-end="url(#ax2)" />
+  <line x1="175" y1="368" x2="175" y2="100" stroke="#475569" stroke-width="1.5" marker-end="url(#ax2)" />
+  <text x="400" y="293" font-size="14" font-weight="700" fill="#334155">β₁</text>
+  <text x="184" y="108" font-size="14" font-weight="700" fill="#334155">β₂</text>
+  <text x="163" y="304" text-anchor="end" font-size="13" fill="#64748b">0</text>
+
+  
+  <circle cx="175" cy="288" r="68" fill="#dbeafe" fill-opacity="0.75" stroke="#2563eb" stroke-width="2.2" />
+
+  
+  <g fill="none" stroke="#dc2626">
+    <ellipse cx="255" cy="170" rx="32" ry="22" stroke-width="1.4" stroke-dasharray="4 3" />
+    <ellipse cx="255" cy="170" rx="64" ry="44" stroke-width="1.5" stroke-dasharray="4 3" />
+    <ellipse cx="255" cy="170" rx="96.5" ry="66.5" stroke-width="2.2" />
+  </g>
+  <text x="352" y="124" text-anchor="middle" font-size="13" fill="#b91c1c">Đường đồng</text>
+  <text x="352" y="140" text-anchor="middle" font-size="13" fill="#b91c1c">mức sai số</text>
+
+  
+  <line x1="203" y1="226" x2="203" y2="288" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="3 3" />
+  <line x1="203" y1="226" x2="175" y2="226" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="3 3" />
+
+  
+  <circle cx="255" cy="170" r="5" fill="#dc2626" />
+  <text x="265" y="166" font-size="13.5" font-weight="700" fill="#991b1b">β̂ OLS</text>
+  <circle cx="203" cy="226" r="5.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.5" />
+  <line x1="158" y1="200" x2="198" y2="223" stroke="#0f766e" stroke-width="1.2" />
+  <text x="154" y="198" text-anchor="end" font-size="13.5" font-weight="700" fill="#0f766e">Nghiệm Ridge</text>
+  <text x="154" y="215" text-anchor="end" font-size="13" fill="#0f766e">(β₁ ≠ 0, β₂ ≠ 0)</text>
+
+  <text x="225" y="398" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1e3a8a">Biên tròn trơn → hệ số co lại, hiếm khi bằng 0</text>
+
+  
+  <rect x="450" y="48" width="410" height="368" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="655" y="74" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f766e">Lasso (phạt L1): |β₁| + |β₂| ≤ t</text>
+
+  
+  <line x1="486" y1="288" x2="824" y2="288" stroke="#475569" stroke-width="1.5" marker-end="url(#ax2)" />
+  <line x1="605" y1="368" x2="605" y2="100" stroke="#475569" stroke-width="1.5" marker-end="url(#ax2)" />
+  <text x="830" y="293" font-size="14" font-weight="700" fill="#334155">β₁</text>
+  <text x="614" y="108" font-size="14" font-weight="700" fill="#334155">β₂</text>
+  <text x="593" y="304" text-anchor="end" font-size="13" fill="#64748b">0</text>
+
+  
+  <polygon points="605,220 673,288 605,356 537,288" fill="#ccfbf1" fill-opacity="0.8" stroke="#0d9488" stroke-width="2.2" />
+
+  
+  <g fill="none" stroke="#dc2626">
+    <ellipse cx="685" cy="170" rx="36" ry="25" stroke-width="1.4" stroke-dasharray="4 3" />
+    <ellipse cx="685" cy="170" rx="72" ry="50" stroke-width="1.5" stroke-dasharray="4 3" />
+    <ellipse cx="685" cy="170" rx="108" ry="74.5" stroke-width="2.2" />
+  </g>
+
+  
+  <circle cx="685" cy="170" r="5" fill="#dc2626" />
+  <text x="695" y="166" font-size="13.5" font-weight="700" fill="#991b1b">β̂ OLS</text>
+  <circle cx="605" cy="220" r="5.5" fill="#b45309" stroke="#ffffff" stroke-width="1.5" />
+  <line x1="576" y1="196" x2="600" y2="216" stroke="#b45309" stroke-width="1.2" />
+  <text x="572" y="194" text-anchor="end" font-size="13.5" font-weight="700" fill="#b45309">Nghiệm Lasso</text>
+  <text x="572" y="211" text-anchor="end" font-size="13" font-weight="700" fill="#b45309">(β₁ = 0 trên trục)</text>
+
+  <text x="655" y="398" text-anchor="middle" font-size="13.5" font-weight="600" fill="#115e59">Góc nhọn trên trục → ép β₁ về đúng 0 (lọc biến)</text>
+</svg>

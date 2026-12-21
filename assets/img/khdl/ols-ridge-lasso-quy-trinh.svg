@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 268" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, Roboto, Arial, sans-serif">
+  <defs>
+    <marker id="arrow1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1L10 5L0 9z" fill="#475569" />
+    </marker>
+  </defs>
+  <rect width="920" height="268" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="460" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Quy trình 5 bước áp dụng hồi quy điều chuẩn (Ridge / Lasso)</text>
+
+  
+  <rect x="24" y="64" width="156" height="152" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6" />
+  <rect x="64" y="52" width="76" height="24" rx="12" fill="#2563eb" />
+  <text x="102" y="69" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Bước 1</text>
+  <g text-anchor="middle" fill="#1e293b">
+    <text x="102" y="102" font-size="14" font-weight="700" fill="#1d4ed8">Chia train / test</text>
+    <text x="102" y="130" font-size="13">Tách và niêm phong</text>
+    <text x="102" y="150" font-size="13">tập test ngay từ đầu;</text>
+    <text x="102" y="170" font-size="13">lập mốc OLS cơ sở</text>
+  </g>
+  <line x1="180" y1="140" x2="201" y2="140" stroke="#475569" stroke-width="2" marker-end="url(#arrow1)" />
+
+  
+  <rect x="203" y="64" width="156" height="152" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.6" />
+  <rect x="243" y="52" width="76" height="24" rx="12" fill="#16a34a" />
+  <text x="281" y="69" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Bước 2</text>
+  <g text-anchor="middle" fill="#1e293b">
+    <text x="281" y="102" font-size="14" font-weight="700" fill="#15803d">Chuẩn hóa</text>
+    <text x="281" y="121" font-size="14" font-weight="700" fill="#15803d">trong Pipeline</text>
+    <text x="281" y="148" font-size="13">Đặt StandardScaler</text>
+    <text x="281" y="168" font-size="13">vào Pipeline để phạt</text>
+    <text x="281" y="188" font-size="13">công bằng, chống rò rỉ</text>
+  </g>
+  <line x1="359" y1="140" x2="380" y2="140" stroke="#475569" stroke-width="2" marker-end="url(#arrow1)" />
+
+  
+  <rect x="382" y="64" width="156" height="152" rx="10" fill="#faf5ff" stroke="#a855f7" stroke-width="1.6" />
+  <rect x="422" y="52" width="76" height="24" rx="12" fill="#9333ea" />
+  <text x="460" y="69" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Bước 3</text>
+  <g text-anchor="middle" fill="#1e293b">
+    <text x="460" y="102" font-size="14" font-weight="700" fill="#7e22ce">Chọn Ridge</text>
+    <text x="460" y="121" font-size="14" font-weight="700" fill="#7e22ce">hoặc Lasso</text>
+    <text x="460" y="148" font-size="13">Ridge (L2): giữ biến</text>
+    <text x="460" y="168" font-size="13">Lasso (L1): lọc biến</text>
+    <text x="460" y="188" font-size="13">(hoặc Elastic Net)</text>
+  </g>
+  <line x1="538" y1="140" x2="559" y2="140" stroke="#475569" stroke-width="2" marker-end="url(#arrow1)" />
+
+  
+  <rect x="561" y="64" width="156" height="152" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6" />
+  <rect x="601" y="52" width="76" height="24" rx="12" fill="#d97706" />
+  <text x="639" y="69" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Bước 4</text>
+  <g text-anchor="middle" fill="#1e293b">
+    <text x="639" y="102" font-size="14" font-weight="700" fill="#b45309">Chọn α bằng</text>
+    <text x="639" y="121" font-size="14" font-weight="700" fill="#b45309">xác thực chéo</text>
+    <text x="639" y="148" font-size="13">RidgeCV / LassoCV</text>
+    <text x="639" y="168" font-size="13">trên lưới log(α);</text>
+    <text x="639" y="188" font-size="13">kiểm tra rìa lưới</text>
+  </g>
+  <line x1="717" y1="140" x2="738" y2="140" stroke="#475569" stroke-width="2" marker-end="url(#arrow1)" />
+
+  
+  <rect x="740" y="64" width="156" height="152" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.6" />
+  <rect x="780" y="52" width="76" height="24" rx="12" fill="#dc2626" />
+  <text x="818" y="69" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Bước 5</text>
+  <g text-anchor="middle" fill="#1e293b">
+    <text x="818" y="102" font-size="14" font-weight="700" fill="#b91c1c">Đánh giá test</text>
+    <text x="818" y="121" font-size="14" font-weight="700" fill="#b91c1c">&amp; đọc hệ số</text>
+    <text x="818" y="148" font-size="13">Chấm test đúng 1 lần</text>
+    <text x="818" y="168" font-size="13">(R², RMSE/MAE);</text>
+    <text x="818" y="188" font-size="13">xem hệ số đã co</text>
+  </g>
+
+  <text x="460" y="248" text-anchor="middle" font-size="13" fill="#475569">Nguyên tắc: mọi bước chuẩn hóa và dò α chỉ học trên tập train trong từng fold; tập test chỉ chấm một lần sau cùng.</text>
+</svg>
