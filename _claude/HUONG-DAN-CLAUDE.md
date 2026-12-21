@@ -4,7 +4,7 @@
 > Khi cấu trúc, quy ước hay quy trình thay đổi, Claude cập nhật file này qua kết nối GitHub (repo `LokiDinh/notes`, nhánh `main`, đường dẫn `_claude/HUONG-DAN-CLAUDE.md`) và ghi ngày vào mục "Nhật ký thay đổi" cuối file.
 > Thư mục `_claude/` bắt đầu bằng dấu gạch dưới nên Jekyll bỏ qua, file không xuất hiện trên website.
 
-Cập nhật lần cuối: 21/12/2026 (xong chuyên đề 7 KHDL)
+Cập nhật lần cuối: 21/12/2026 (thêm bộ kiểm định)
 
 ---
 
@@ -15,6 +15,7 @@ Cập nhật lần cuối: 21/12/2026 (xong chuyên đề 7 KHDL)
 - **Sau mỗi lần đẩy lên, chờ GitHub Pages build xong rồi kiểm tra trên trang thật** (mục 6). Không báo "xong" khi chưa kiểm tra.
 - Phân vai để tiết kiệm token: **Gemini soạn nội dung và code**, Claude điều phối, chuyển file, kiểm tra và sửa lỗi nhỏ.
 - Sửa thẳng file có sẵn, không tạo bản sao (`-v2`, `-copy`).
+- **Kiểm định nội dung:** bộ hướng dẫn ở `_claude/KIEM-DINH.md` (phiếu từng bài và bảng thuật ngữ ở `_claude/kiem-dinh/`). Người dùng có thể yêu cầu kiểm định đầy đủ bất cứ lúc nào ("kiểm định bài 3", "kiểm định các bài chưa kiểm"); mỗi bài mới tự qua bước kiểm tra nhẹ (5.3 bước 11).
 - Không đăng nguyên văn nội dung có bản quyền (giáo trình, slide) lên trang công khai; chỉ tổng hợp, diễn giải.
 - Tiết kiệm token: chờ một lượt dài rồi kiểm tra một lần thay vì chụp màn hình liên tục; kiểm tra bằng script trước, chỉ chụp ảnh khi cần nhìn (hình minh họa, bố cục); không đọc lại toàn bộ nội dung Gemini viết, chỉ đọc thử một đoạn.
 
@@ -186,13 +187,15 @@ Người dùng sẽ mở một cuộc trò chuyện mới trong project và cho 
 1. Đọc `_data/<MA>-chuyen-de.yml`, lấy chủ đề `chua` có `stt` nhỏ nhất (hoặc chủ đề người dùng chỉ định).
 2. Mở sổ Gemini của môn (Neon, Trung bình), **cuộc trò chuyện mới** cho mỗi chủ đề (dùng cho Prompt 1). Prompt 2 và Prompt 3 mỗi cái một cuộc trò chuyện mới khác. `localStorage` dùng chung giữa các tab Gemini nên lưu kết quả ở tab nào cũng lấy được ở tab khác.
 3. **Prompt 1, bài viết** (một dòng): nêu "bài chuyên đề số N cho sổ tay học tập môn <Tên môn>: <tên chủ đề>", buổi liên quan, tài liệu cần bỏ qua, giọng văn học thuật dễ hiểu và giải thích "vì sao" trước "làm thế nào", bố cục `##` (mở đầu; các mục nội dung riêng của chủ đề, trong đó có một mục quy trình hoặc các bước nếu chủ đề có; `## Đoạn code mẫu` nếu môn có code, hoặc `## Ví dụ tính toán` nếu không; `## Mô phỏng` chỉ có dòng `[MO_PHONG]`; `## Câu hỏi tự kiểm tra` 3 câu; `## Tóm lại`). Kèm các yêu cầu định dạng ở mục 4: một khối ```markdown duy nhất, không front matter, không tiêu đề cấp 1, code dùng `~~~<ngôn ngữ>`, công thức `$...$` với `\vert`, notice, ô câu hỏi nhiều dòng, không `[cite]`, độ dài 1.500–2.200 từ.
+   - **Thêm vào Prompt 1 các quy tắc diễn đạt** (KIEM-DINH mục 1 và 5.1): viết cho người nền Hóa học và Marketing, ít toán; mỗi mục theo thứ tự câu hỏi thực tế → ví dụ → đọc công thức bằng lời → công thức; giải nghĩa thuật ngữ ngay lần đầu kèm tiếng Anh, dùng đúng các dòng liên quan trong bảng thuật ngữ `_claude/kiem-dinh/thuat-ngu-<MA>.md` (nếu đã có, dán vào prompt); mỗi hình ảnh so sánh kèm một câu nói rõ chỗ không còn đúng; câu không quá 30 từ, đoạn không quá 5 câu; kết bài bằng việc cần làm và bẫy cần tránh.
 4. Kiểm tra bằng script: các mục `##` đủ; đúng 1 dòng `[MO_PHONG]`; số `<details markdown="1">` = số `</details>` = 3, mỗi thẻ nằm riêng dòng; 0 ```; 0 `[cite`; 0 `{{` / `{%`; không có `|` trong công thức; số `$` trên mỗi dòng là số chẵn. Đọc thử một đoạn để xem có bám tài liệu không.
 5. **Prompt 2, trang tương tác** (một dòng), theo kiểu của môn (mục 5.4). **Luôn gửi ở một cuộc trò chuyện mới khác trong cùng sổ Gemini của môn** (không gửi tiếp trong cuộc trò chuyện của bài viết: ngữ cảnh bài dài làm Gemini chạy rất lâu và cắt ngang câu trả lời); prompt tự đủ thông tin, nêu tên chủ đề. Có thể gửi ngay sau Prompt 1 và để chạy song song với Prompt 3. Yêu cầu chung: code gọn, tổng dưới 12.000 ký tự; một file index.html tự chứa (JS thuần, SVG/canvas, không thư viện hay link ngoài), tiếng Việt, nền sáng, cao khoảng 620px, co giãn ngang; mô tả cụ thể người học thao tác gì, thấy gì thay đổi (lấy từ `mo_phong`); một dòng nhận xét tự đổi theo trạng thái; hộp "Điều cần thấy" (lấy từ `rut_ra`); trả về đúng một khối ```html.
 6. **Prompt 3, hình minh họa SVG** (một dòng), **cũng gửi ở một cuộc trò chuyện mới riêng** trong sổ Gemini của môn, prompt tự nêu tên bài và mô tả từng hình (gửi tiếp trong cuộc trò chuyện của bài từng treo 8 phút không ra gì): các hình SVG tĩnh, mỗi hình một khối ```svg, theo yêu cầu ở mục 4. Luôn có: (a) lược đồ quy trình hoặc các bước nếu bài có quy trình; (b) một hình cho mỗi khái niệm trực quan (loại biểu đồ, cơ chế, đồ thị, công thức có hình học). Yêu cầu chữ không đè nhau, không tràn khung. Lấy mã bằng cách bắt clipboard (mục 3), chỉ bấm nút "Sao chép tệp SVG", không bấm "Tải tệp SVG" (sẽ tải file về máy người dùng).
 7. Ghép bài trong tab Gemini: phần đầu (mục 4) + thân bài (đổi dấu phẩy thập phân, thay `[MO_PHONG]`, chèn hình dưới tiêu đề tương ứng) + `{% endraw %}`.
 8. Chuyển sang GitHub (mục 2.3): bài vào `_posts`, trang tương tác vào `<TRANG_MON>chuyen-de/<slug>/mo-phong/` (bỏ dấu `/` đầu khi làm đường dẫn upload), SVG vào `assets/img/<MA>/`. Trước khi đưa SVG lên, kiểm tra trong tab GitHub: phân tích không lỗi, không script hay link ngoài, chữ không tràn viewBox và không đè nhau (so getBoundingClientRect).
 9. Đổi `trang_thai` của chủ đề thành `xong` (kết nối GitHub).
-10. Chờ build một lần ở cuối, chạy kiểm tra ở mục 6, sửa lỗi nếu có, đóng tab GitHub, báo cáo ngắn cho người dùng. Cập nhật dòng "Tiến độ" trong bảng 5.1.
+10. Chờ build một lần ở cuối, chạy kiểm tra ở mục 6, sửa lỗi nếu có, đóng tab GitHub. Cập nhật dòng "Tiến độ" trong bảng 5.1.
+11. **Kiểm tra nhẹ** theo `_claude/KIEM-DINH.md` mục 2: script diễn đạt, tra nguồn 3–5 khẳng định chính, 2–3 test phá thử cho mô phỏng; ghi phiếu `_claude/kiem-dinh/<MA>-<slug>.md` và cập nhật bảng tình trạng (KIEM-DINH mục 10). Lỗi P2/P3 sửa luôn; lỗi P0/P1 báo người dùng. Sau đó báo cáo ngắn cho người dùng, kèm điểm và các lỗi còn mở.
 
 ### 5.4. Kiểu trang tương tác theo loại môn
 
@@ -242,6 +245,7 @@ Người dùng sẽ mở một cuộc trò chuyện mới trong project và cho 
 
 ## 8. Việc đang chờ (người dùng quyết định)
 
+- Kiểm định đầy đủ 7 bài KHDL đã đăng theo `_claude/KIEM-DINH.md`; chạy thử trước với bài 3 (bias–variance), hỏi người dùng trước khi bắt đầu.
 - KHDL: chuyên đề 8 trở đi (danh sách ở `_data/khdl-chuyen-de.yml`); có thể đặt lịch chạy hằng ngày 05:00 giờ Việt Nam cho từng môn (lời nhắn của lịch chỉ cần nêu tên môn, đọc file này và làm mục 5.3).
 - KHDL: bổ sung lược đồ và hình minh họa cho chuyên đề 2 (chuẩn hóa).
 - Các môn khác: chưa bắt đầu; người dùng sẽ mở cuộc trò chuyện riêng cho từng môn trong project Creator_Web (mục 5.2).
@@ -257,3 +261,4 @@ Người dùng sẽ mở một cuộc trò chuyện mới trong project và cho 
 - 21/12/2026: xong chuyên đề 5 KHDL (rò rỉ dữ liệu và Pipeline). Bài và mô phỏng do Gemini soạn (mô phỏng: AUC 30 seed, cách sai ≈ 0,91, cách đúng ≈ 0,49; iframe cao 1000px vì ở bề rộng khoảng 700px nội dung cao khoảng 995px). Gemini vẽ SVG quá lâu và từ chối một lần nên Claude tự vẽ 4 hình. Thêm lưu ý mở lại cuộc trò chuyện từ danh sách của sổ (mục 3) và một lỗi vào mục 7.
 - 21/12/2026: xong chuyên đề 6 KHDL (OLS, Ridge, Lasso). Gemini soạn bài, mô phỏng (mặt phẳng β₁–β₂ với hình tròn/hình thoi, đường đi hệ số, bảng hệ số và MSE; đối chiếu: OLS x₁, x₂ ngược dấu, Ridge α=1 chia đều hệ số cặp đa cộng tuyến, Lasso loại dần về 0) và 3 hình SVG (lần này Gemini vẽ nhanh, khoảng 2 phút). Claude sửa CSS hộp "Điều cần thấy" và điểm ngắt của mô phỏng, iframe 660px; thêm quy ước `}\_{` và 2 lỗi vào mục 7.
 - 21/12/2026: xong chuyên đề 7 KHDL (Hồi quy Logistic). Gemini soạn bài và mô phỏng (sigmoid, thanh kéo β0, β1, τ, nút Khớp tối ưu; đối chiếu: τ = 0,5 cho x* = 30%, τ = 0,2 cho x* = 23,1%, β1 = 0 hiện "Không xác định"); cuộc trò chuyện vẽ SVG không bắt đầu trả lời sau 14 phút nên Claude tự vẽ 4 hình. Quy ước công thức đổi thành luôn thoát `_` trên dòng văn (mục 4), thêm 1 lỗi vào mục 7.
+- 21/12/2026: thêm bộ kiểm định nội dung `_claude/KIEM-DINH.md` (brainstorm với Gemini): quy tắc diễn đạt cho người nền Hóa học/Marketing đưa vào Prompt 1 (5.3 bước 3), thêm bước 11 kiểm tra nhẹ sau mỗi bài, dòng trỏ ở mục 0, việc chờ ở mục 8.
