@@ -419,7 +419,7 @@
       white-space: nowrap;
     }
 
-    @media (max-width: 780px) {
+    @media (max-width: 600px) {
       .main-grid {
         grid-template-columns: 1fr;
       }
@@ -486,7 +486,7 @@
     </main>
 
     <footer class="takeaway">
-      <strong>Điều cần thấy:</strong> Thuật toán dựa trên khoảng cách (kNN, K-means) và phương sai (PCA) bị biến có đơn vị lớn chi phối mạnh. <strong>Chuẩn hóa</strong> chỉ đổi thang đo (giữ nguyên độ lệch), còn <strong>biến đổi log</strong> làm thay đổi hình dạng phân phối (nén đuôi phải). Riêng <strong>mô hình cây</strong> (Cây quyết định, Random Forest, Boosting) chỉ cắt theo thứ tự từng biến nên không bị ảnh hưởng bởi các phép biến đổi này.
+      <strong>Điều cần thấy:</strong> Thuật toán dựa trên khoảng cách (kNN, K-means) và phương sai (PCA) bị biến ghi bằng con số lớn chi phối mạnh. <strong>Chuẩn hóa</strong> chỉ đổi thang đo (giữ nguyên độ lệch), còn <strong>biến đổi log</strong> làm thay đổi hình dạng phân phối (nén đuôi phải). Riêng <strong>mô hình cây</strong> (Cây quyết định, Random Forest, Boosting) chỉ cắt theo thứ tự từng biến nên không bị ảnh hưởng bởi các phép biến đổi này.
     </footer>
   </div>
 
@@ -1324,7 +1324,7 @@
           if (state.mode === "raw") {
             insightEl.textContent = `Dữ liệu gốc: PC1 gần như trùng khít trục thu nhập và hút tới ${fmt(pcaInfo.pct1, 1)}% phương sai vì phương sai của thu nhập lớn áp đảo tuổi.`;
           } else if (state.mode === "std") {
-            insightEl.textContent = `StandardScaler: Hai biến có phương sai bằng nhau nên PC1 (${fmt(pcaInfo.pct1, 1)}%) nghiêng chéo thể hiện xu hướng cùng tăng của tuổi và thu nhập.`;
+            insightEl.textContent = `StandardScaler: Hai biến đã cùng phương sai nên PC1 luôn nghiêng 45°. Tỷ lệ PC1 (${fmt(pcaInfo.pct1, 1)}%) mới cho biết tuổi và thu nhập đi cùng nhau mạnh tới đâu (50% là không liên quan).`;
           } else {
             insightEl.textContent = `Log + StandardScaler: Giảm ảnh hưởng của vài khách thu nhập quá lớn giúp PC1 (${fmt(pcaInfo.pct1, 1)}%) và PC2 (${fmt(pcaInfo.pct2, 1)}%) phản ánh mối quan hệ thực chất hơn.`;
           }
