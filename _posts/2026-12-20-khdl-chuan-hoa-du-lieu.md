@@ -55,6 +55,11 @@ $$d(x, y) = \sqrt{\sum_{j=1}^{p} (x_j - y_j)^2}$$
 
 Theo công thức này, Cặp 1 cách nhau $100$, còn Cặp 2 cách nhau $200$, xa gấp đôi. Lý do là thu nhập được ghi bằng những con số rất lớn nên lấn át hoàn toàn điểm tín dụng.
 
+![Ba khách hàng A, B, C trên thang gốc và sau chuẩn hóa z-score](/notes/assets/img/khdl/chuan-hoa-du-lieu-khoang-cach.svg)
+
+*Hình 1. Trên thang gốc, 200 USD trông xa gấp đôi 100 điểm tín dụng. Sau chuẩn hóa, mỗi biến được đo bằng số bước lệch chuẩn của chính nó, nên Cặp 2 gần như trùng nhau còn Cặp 1 cách nhau một bước.*
+{: .text-center}
+
 Chỉ cần đổi đơn vị cũng đủ thay đổi kết quả. Trong K-means, nếu ghi thu nhập bằng chục triệu đồng thay cho triệu đồng (chia cho 10), người "gần khách A nhất" có thể đổi từ khách B sang khách C. Dữ liệu thực tế không hề thay đổi.
 
 Trên dữ liệu vỡ nợ thẻ tín dụng (cùng $k = 50$), kNN không chuẩn hóa chỉ đạt AUC $0{,}631$; sau khi đưa các biến về cùng thang đo, AUC tăng lên $0{,}738$. **AUC** (area under the ROC curve) đo khả năng mô hình xếp khách vỡ nợ lên trên khách không vỡ nợ. AUC bằng $0{,}5$ là đoán mò, bằng $1$ là xếp đúng hoàn toàn.
@@ -134,6 +139,11 @@ Nhiều người mới học nghĩ rằng `StandardScaler` làm dữ liệu "chu
 
 Chuẩn hóa chỉ là phép biến đổi tuyến tính: dời gốc và co giãn thước đo, nhưng **không làm thay đổi hình dạng phân phối**. Một biến chi tiêu lệch phải mạnh thì sau chuẩn hóa z-score vẫn lệch phải y như cũ.
 {: .notice--info}
+
+![Histogram thu nhập: dữ liệu gốc, sau StandardScaler, sau log rồi StandardScaler](/notes/assets/img/khdl/chuan-hoa-du-lieu-log-histogram.svg)
+
+*Hình 2. Cùng 400 khách hàng. StandardScaler chỉ đổi số trên trục, độ lệch vẫn là 1,88. Lấy log trước rồi mới chuẩn hóa thì đuôi phải được nén, độ lệch còn khoảng 0.*
+{: .text-center}
 
 Trong dữ liệu kinh doanh như doanh thu, chi tiêu, thu nhập, hạn mức, phân phối thường lệch phải rất mạnh. Đa số khách có giá trị nhỏ, còn vài khách chi cực lớn. Nếu chỉ chuẩn hóa, vài khách đó vẫn nằm rất xa phần còn lại. Họ tiếp tục kéo lệch tâm cụm K-means hoặc kéo xoay trục PC1.
 
