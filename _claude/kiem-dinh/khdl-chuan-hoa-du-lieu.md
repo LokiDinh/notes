@@ -1,0 +1,42 @@
+# Phiếu kiểm định: KHDL chuyên đề 2 · Chuẩn hóa dữ liệu và biến đổi log
+
+Bài: `_posts/2026-12-20-khdl-chuan-hoa-du-lieu.md` · Trang: https://lokidinh.github.io/notes/thong-ke-kinh-te/khdl-ung-dung/chuyen-de/chuan-hoa-du-lieu/
+
+## Vòng 1: Kiểm định đầy đủ, 21/12/2026
+
+- Phiên bản bài: commit `a87ca15` (bài), `ed2c7cc` (mô phỏng). Bài chưa có hình minh họa.
+- Điểm ban đầu: **Học thuật 1/3**, **Diễn đạt 1/3**, Mô phỏng và hình: **Cần sửa** (không có lỗi P0)
+- Nguồn tầng 1 và kiểm chứng đã đối chiếu:
+  - scikit-learn, ví dụ "Importance of Feature Scaling" (kNN và PCA trên Wine; mô hình cây gần như không bị ảnh hưởng; chuẩn hóa giúp hội tụ cả với Logistic không phạt) và User Guide "Common pitfalls" (rò rỉ do tiền xử lý, Pipeline)
+  - ISLR 2nd ed.: mục 6.2.1 (Ridge không bất biến theo thang đo, nên chuẩn hóa trước), mục 12.2 (PCA: chia tỉ lệ biến), mục 12.4 (phân cụm: chuẩn hóa là lựa chọn có hệ quả)
+  - Chạy lại trong sandbox (scikit-learn 1.9.1): Wine PC1 99,81% → 36,20% sau chuẩn hóa (khớp bài); Iris K-means 3 cụm ARI 0,730 gốc → 0,620 sau chuẩn hóa (trung vị 20 seed, khớp bài); `StandardScaler.scale_` = độ lệch chuẩn chia n (ddof = 0); Logistic không phạt cho AUC như nhau trước và sau đổi đơn vị; code mẫu chạy được trên dữ liệu giả, không cảnh báo
+  - Mô phỏng: chạy lõi tính toán bằng node với 6 seed (1, 7, 42, 123, 2024, 99999); bấm đủ 3 chế độ × 3 thẻ và 5 lần "Đổi seed" trên trang thật: 0 lỗi console
+- Người kiểm định: Claude (học thuật, diễn đạt, mô phỏng, liên bài). Không dùng Gemini ở vòng này.
+
+| ID | Mức | Vị trí | Loại | Vấn đề | Hướng sửa | Trạng thái |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | P1 | Mục "Vì sao thang đo…", ý 4 (phạt điều chuẩn) | Học thuật | Cụm "biến có đơn vị lớn" ở ý 1–2 nghĩa là con số lớn (thu nhập 40.000 USD lấn át); ở ý 4 lại phải hiểu là đơn vị to (triệu đồng, con số nhỏ). Đọc theo nghĩa ý 1–2 thì kết luận bị ngược: mức phạt thực ra đánh nặng biến ghi bằng con số nhỏ, vì hệ số của nó phải lớn | Viết lại ý 4: "biến ghi bằng con số nhỏ (triệu đồng) cần hệ số lớn nên bị phạt nặng; biến ghi bằng con số lớn (đồng) có hệ số tí hon nên gần như thoát phạt". Toàn bài đổi "đơn vị lớn" thành "con số lớn" hoặc "thang số lớn" | Mở |
+| 2 | P1 | Câu dẫn đoạn code mẫu; Tóm lại ý 4 | Học thuật | "Chống rò rỉ tuyệt đối": Pipeline chỉ chặn rò rỉ do tiền xử lý, không chặn biến hậu kiểm hay rò rỉ thời gian; câu dẫn còn ngầm gán việc chống rò rỉ cho chia phân tầng (Stratified), vốn chỉ giữ tỉ lệ lớp | Bỏ "tuyệt đối"; nói rõ: Pipeline chặn rò rỉ do các bước học số từ dữ liệu (điền khuyết, chuẩn hóa); Stratified giữ tỉ lệ vỡ nợ đều giữa các fold. Thêm một câu giới hạn, trỏ sang chuyên đề 5 | Mở |
+| 3 | P1 | Ý 1, 3 và mục "lựa chọn có hệ quả" | Diễn đạt | AUC (5 lần), ARI, PC1, hàm mất mát, gradient descent xuất hiện không giải nghĩa; người đọc không biết 0,631 → 0,738 là tốt lên bao nhiêu | Giải nghĩa ngay lần đầu, kèm tiếng Anh: AUC (0,5 = đoán mò, 1 = xếp hạng hoàn hảo); ARI (độ khớp giữa cụm và nhãn thật, 0 = ngẫu nhiên, 1 = khớp hết); PC1; hàm mất mát; gradient descent. Bổ sung vào bảng thuật ngữ | Mở |
+| 4 | P1 | Dòng 168, 174, 181, ý 3, câu hỏi 3 | Diễn đạt | Thuật ngữ lệch bảng thuật ngữ và các bài khác: "kiểm tra chéo" (3 chỗ), "AUC kiểm định", "tập kiểm định" | Đổi thành "xác thực chéo", "AUC trên tập validation" hoặc "AUC xác thực chéo", "phần validation của fold" | Mở |
+| 5 | P2 | Ý 3 (gradient), câu về Logistic | Học thuật | Gán mức tăng AUC của Logistic (0,647 → 0,711) chỉ cho gradient. Với Logistic không phạt, dự báo không đổi khi đổi đơn vị (đã chạy lại); mức tăng đến từ mức phạt mặc định C = 1 và việc bộ giải chưa hội tụ | Thêm điều kiện: "với `LogisticRegression` mặc định có phạt L2 và số vòng lặp giới hạn"; trỏ sang ý 4 | Mở |
+| 6 | P2 | Mục `StandardScaler` | Học thuật | `StandardScaler` chia cho độ lệch chuẩn tính chia n, không phải độ lệch chuẩn mẫu $s$; "mọi cột trung bình 0, độ lệch chuẩn 1" chỉ đúng trên dữ liệu đã `fit` (tập train), tập test chỉ xấp xỉ | Thêm một câu chú thích; đổi "mọi cột" thành "trên tập train, mọi cột…" | Mở |
+| 7 | P2 | Hộp notice cuối mục Pipeline | Học thuật | Lời khuyên `clone()` thiếu điều kiện: `cross_val_score`, `GridSearchCV` tự clone; chỉ cần clone khi dùng chung một đối tượng rồi tự gọi `fit` cho nhiều mô hình | Thêm điều kiện đó | Mở |
+| 8 | P2 | Ý 1 (khoảng cách) | Diễn đạt | Công thức Euclid đứng trước ví dụ và không được đọc bằng lời; ví dụ dùng USD trong khi mô phỏng và các bài khác dùng triệu đồng | Đổi thứ tự: ví dụ hai cặp khách → đọc bằng lời ("cộng bình phương chênh lệch từng biến rồi lấy căn") → công thức. Có thể giữ USD | Mở |
+| 9 | P2 | Toàn bài | Diễn đạt | 31 câu trên 30 từ (dài nhất 48 từ, ý 1 về K-means); danh sách "Những lưu ý khi dùng log" gồm 4 ý, khoảng 10 câu liền | Tách câu; mỗi ý trong danh sách log tối đa 2 câu | Mở |
+| 10 | P2 | Toàn bài | Diễn đạt | Không có hình ảnh so sánh nào kèm câu giới hạn (KIEM-DINH 5.1 quy tắc 3); "vạch xuất phát", "niêm phong như đề thi" không có câu giới hạn | Thêm 1–2 hình ảnh từ KIEM-DINH 5.2 (đổi g sang mg; log giống thang pH), mỗi hình kèm câu giới hạn (chuẩn hóa không biến phân phối lệch thành hình chuông; log chỉ dùng khi mọi giá trị dương) | Mở |
+| 11 | P2 | Tóm lại | Diễn đạt | Có việc cần làm nhưng chưa gom "bẫy cần tránh" (chuẩn hóa trước khi chia, log sau chuẩn hóa, báo cáo z-score cho quản lý, chuẩn hóa máy móc khi biến cùng đơn vị) | Thêm 1 ý "Bẫy cần tránh" | Mở |
+| 12 | P2 | Mở bài, tiêu đề "Các cách chuẩn hóa" | Liên bài | "Chuẩn hóa" dùng cho cả nghĩa chung (feature scaling) lẫn riêng z-score (standardization); bảng thuật ngữ chỉ có nghĩa riêng | Mở bài nói rõ "chuẩn hóa" ở bài này là nghĩa chung, z-score là một cách; thêm dòng "chuẩn hóa (nghĩa chung) / feature scaling", "chuẩn hóa z-score / standardization", "chuẩn hóa Min-Max / min-max scaling" vào bảng thuật ngữ | Mở |
+| 13 | P2 | Mô phỏng, CSS `@media (max-width: 780px)` | Mô phỏng | Khung iframe cao 700px; khi khung hẹp hơn khoảng 790px, hai cột xếp chồng và nội dung cao 1.171–1.289px (đo ở 567, 700, 760px) nên bị cắt, phải cuộn trong khung. Ở ≥ 800px nội dung cao 698px, vừa khung | Như chuyên đề 6: điểm ngắt xếp chồng 600px, giới hạn bề rộng hình; đo lại ở 954, 760, 700px rồi chọn chiều cao iframe | Mở |
+| 14 | P2 | Mô phỏng, thẻ PCA, chế độ StandardScaler | Mô phỏng | Nhận xét "PC1 nghiêng chéo thể hiện xu hướng cùng tăng": với hai biến đã chuẩn hóa, PC1 luôn nằm ở 45° bất kể tương quan mạnh hay yếu (đã kiểm 6 seed). Thông tin thật nằm ở tỉ lệ PC1 = (1 + \|r\|)/2 | Viết lại: "Hai biến đã cùng phương sai nên PC1 luôn nghiêng 45°; tỉ lệ PC1 (…%) mới cho biết tuổi và thu nhập đi cùng nhau mạnh tới đâu" | Mở |
+| 15 | P3 | Mô phỏng, hàm `stdPop` | Mô phỏng | Phương sai 0 bị thay ngầm bằng 1 thay vì hiện "Không xác định". Dữ liệu sinh ra không thể có phương sai 0 nên không kích hoạt được từ giao diện | Ghi nhận; sửa khi đụng tới file | Mở |
+| 16 | P3 | Toàn bài | Hình | Bài chưa có lược đồ và hình minh họa (đã nằm trong việc chờ, HUONG-DAN mục 8) | Làm theo việc chờ: lược đồ "log → chuẩn hóa → mô hình trong Pipeline", hình histogram trước/sau log, hình hai cặp khách trên mặt phẳng | Mở |
+
+Đạt, không cần sửa:
+- Mô phỏng làm lộ rõ hiện tượng ở mọi seed đã thử: kNN dữ liệu gốc có láng giềng lệch 11–26 tuổi, sau chuẩn hóa còn 4–9 tuổi; PCA dữ liệu gốc PC1 99,6–99,9% và gần trùng trục thu nhập (0,5–1,2°); độ lệch thu nhập 1,43–2,80 giữ nguyên khi StandardScaler, còn −0,14 tới 0,36 sau log. Cùng seed cùng dữ liệu; không dùng `Math.random()`.
+- Hộp "Điều cần thấy" khớp bài và `rut_ra`.
+- Trang thật: 9 mục h2, 3 ô câu hỏi, 82 công thức MathJax, 0 lỗi, 0 ký tự `$` sót, không còn `{,}`, `{%`, `~~~`.
+- Các khẳng định cốt lõi đúng: chuẩn hóa là biến đổi tuyến tính, không đổi hình dạng phân phối; log chỉ xác định khi $x > 0$, dùng `log1p` khi có số 0; lấy log trước, chuẩn hóa sau; mô hình cây bất biến với biến đổi đơn điệu trên từng biến; công thức z-score, Min-Max, RobustScaler đúng với scikit-learn; quy trình fit trên train, đặt trong Pipeline đúng.
+
+- Chưa xác minh (số liệu bài giảng, sandbox không tải được dữ liệu UCI): kNN vỡ nợ $k = 50$ AUC 0,631 → 0,738; MLP 10 nút 0,592 → 0,760; Logistic 0,647 → 0,711; Wholesale chia `Fresh` cho 1.000 làm PC1 đổi sang `Grocery`, `Milk`; giá trị nhỏ nhất của Wholesale là 3. Có thể đối chiếu với slide trong sổ Gemini nếu người dùng muốn.
+- Kết luận: **Sửa rồi kiểm lại.** Chờ người dùng duyệt 4 lỗi P1 (ID 1–4); các lỗi P2–P3 (ID 5–15) sẽ sửa cùng lượt đó để chỉ đẩy và kiểm tra trang thật một lần. ID 16 thuộc việc chờ riêng.
