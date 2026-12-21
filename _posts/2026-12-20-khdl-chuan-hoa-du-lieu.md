@@ -245,7 +245,7 @@ Lưu ý thứ tự trong `Pipeline`: điền khuyết trước, rồi `log1p`, s
 ## Mô phỏng
 
 {% endraw %}
-<iframe src="/notes/thong-ke-kinh-te/khdl-ung-dung/chuyen-de/chuan-hoa-du-lieu/mo-phong/" title="Mô phỏng chuẩn hóa dữ liệu" loading="lazy" style="width:100%;height:700px;border:1px solid #d0d7de;border-radius:8px;"></iframe>
+<iframe src="/notes/thong-ke-kinh-te/khdl-ung-dung/chuyen-de/chuan-hoa-du-lieu/mo-phong/" title="Mô phỏng chuẩn hóa dữ liệu" loading="lazy" style="width:100%;height:720px;border:1px solid #d0d7de;border-radius:8px;"></iframe>
 
 [Mở mô phỏng toàn màn hình ↗](/notes/thong-ke-kinh-te/khdl-ung-dung/chuyen-de/chuan-hoa-du-lieu/mo-phong/){: target="_blank"}
 {% raw %}
