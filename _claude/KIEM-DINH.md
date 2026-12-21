@@ -209,7 +209,7 @@ Các chủ đề mới: Gemini đề xuất hình ảnh theo cùng mẫu (có c�
 | --- | --- | --- | --- | --- |
 | KHDL | 3. Bias–variance | Vòng 1, kiểm định đầy đủ và sửa, 21/12/2026 | 2 / 1 → 3 / 2 | Không (chờ người dùng đọc để gỡ nhãn nháp) |
 | KHDL | 1. Khám phá dữ liệu (EDA) | Vòng 1, kiểm định đầy đủ và sửa, 21/12/2026 | 1 / 1 → 3 / 2 | Không (chờ người dùng đọc để gỡ nhãn nháp) |
-| KHDL | 2. Chuẩn hóa dữ liệu và biến đổi log | Vòng 1, kiểm định đầy đủ và sửa, 21/12/2026 | 1 / 1 → 3 / 2 | Chưa có hình (việc chờ); chờ người dùng đọc để gỡ nhãn nháp |
+| KHDL | 2. Chuẩn hóa dữ liệu và biến đổi log | Vòng 1, kiểm định đầy đủ và sửa, 21/12/2026 | 1 / 1 → 3 / 2 | Không (chờ người dùng đọc để gỡ nhãn nháp) |
 | KHDL | 4–7 | Chưa kiểm | | |
 
 ## Nhật ký thay đổi
