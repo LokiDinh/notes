@@ -4,7 +4,7 @@
 > Khi cấu trúc, quy ước hay quy trình thay đổi, Claude cập nhật file này qua kết nối GitHub (repo `LokiDinh/notes`, nhánh `main`, đường dẫn `_claude/HUONG-DAN-CLAUDE.md`) và ghi ngày vào mục "Nhật ký thay đổi" cuối file.
 > Thư mục `_claude/` bắt đầu bằng dấu gạch dưới nên Jekyll bỏ qua, file không xuất hiện trên website.
 
-Cập nhật lần cuối: 21/12/2026 (xong chuyên đề 5 KHDL)
+Cập nhật lần cuối: 21/12/2026 (xong chuyên đề 6 KHDL)
 
 ---
 
@@ -123,7 +123,7 @@ toc_sticky: true
 
 - Hộp nhấn mạnh: đoạn văn, dòng kế tiếp `{: .notice--info}` (hoặc `--warning`, `--success`).
 - Code trong bài Gemini viết dùng rào `~~~python` (để không vỡ khối markdown bên ngoài).
-- Công thức: `$...$` (trong dòng), `$$...$$` (riêng dòng). Trong công thức dùng `\vert` thay `|`; số thập phân viết `0{,}96` (không thì hiện "0, 96"). Lúc ghép bài, tự động đổi `(\d),(\d)` thành `$1{,}$2` bên trong các đoạn `$...$`.
+- Công thức: `$...$` (trong dòng), `$$...$$` (riêng dòng). Trong công thức dùng `\vert` thay `|`; dòng văn có từ hai chỉ số dưới sau dấu ngoặc (`}_{`) trở lên thì viết `}\_{` (không thì kramdown hiểu cặp `_` là chữ nghiêng và nuốt mất); số thập phân viết `0{,}96` (không thì hiện "0, 96"). Lúc ghép bài, tự động đổi `(\d),(\d)` thành `$1{,}$2` bên trong các đoạn `$...$`.
 - Hình minh họa: `assets/img/<MA>/<slug>-<tên>.svg`, chèn bằng
   `![mô tả](/notes/assets/img/<MA>/<file>.svg)` + dòng chú thích `*Hình N. ...*` + `{: .text-center}`. SVG không đặt width/height cố định, có viewBox, chữ ≥ 13, không script, không link ngoài.
 
@@ -163,7 +163,7 @@ _Đang chuẩn bị._
 | Thẻ nhận diện `<THE>` | `chuyên đề KHDL` |
 | Kiểu trang tương tác | mô phỏng thuật toán (mục 5.4, kiểu A) |
 | Code mẫu | Python, scikit-learn (`~~~python`) |
-| Tiến độ | chuyên đề 1–5 xong (1 có lược đồ và 5 hình; 2 chưa có hình; 3 có 3 hình; 4 có 4 hình; 5 có 4 hình do Claude vẽ) |
+| Tiến độ | chuyên đề 1–6 xong (1 có lược đồ và 5 hình; 2 chưa có hình; 3 có 3 hình; 4 có 4 hình; 5 có 4 hình do Claude vẽ; 6 có 3 hình) |
 
 Thêm môn mới: thêm một cột vào bảng này (mục 5.2).
 
@@ -235,11 +235,13 @@ Người dùng sẽ mở một cuộc trò chuyện mới trong project và cho 
 | `create_or_update_file` với tham chiếu sha256 báo lỗi khi file < 2.000 ký tự | Viết nội dung thẳng |
 | Mô phỏng bị Gemini cắt ngang ở khoảng 21.000 ký tự khi gửi tiếp trong cuộc trò chuyện của bài | Gửi Prompt 2 ở cuộc trò chuyện mới, yêu cầu code dưới 12.000 ký tự |
 | Gemini vẽ SVG quá lâu (hơn 20 phút) hoặc trả lời "Tôi không thể trợ giúp về điều đó" | Chờ tối đa khoảng 10 phút; nếu vẫn chưa có, Claude tự vẽ hình SVG đơn giản trong máy làm việc (Python sinh mã, `rsvg-convert` xem ảnh, kiểm tra chữ tràn/đè bằng getBBox trên trang thật) rồi đẩy bằng kết nối GitHub |
+| `$\hat{\beta}_{\text{OLS}}$` xuất hiện hai lần trong một đoạn bị hiện `$` thô (kramdown nuốt cặp `_`) | Viết `\_{` trong dòng văn; kiểm tra 0 ký tự `$` sót trên trang thật |
+| Mô phỏng hai cột xếp chồng ở ≤760px làm hình phóng to, khung cần cao 1.500px | Điểm ngắt xếp chồng đặt ở 600px và giới hạn bề rộng hình; đo chiều cao nội dung ở 954, 760, 700px trước khi chọn chiều cao iframe |
 | Bias² ước lượng từ 20 lần lấy mẫu bị thổi phồng ở bậc cao (trung bình 20 đường còn nhiễu) | Trừ `s²/R` khỏi bias² và chia phương sai cho `R − 1`; nói chung: đối chiếu mọi con số mô phỏng với lý thuyết ở cả hai đầu thang |
 
 ## 8. Việc đang chờ (người dùng quyết định)
 
-- KHDL: chuyên đề 6 trở đi (danh sách ở `_data/khdl-chuyen-de.yml`); có thể đặt lịch chạy hằng ngày 05:00 giờ Việt Nam cho từng môn (lời nhắn của lịch chỉ cần nêu tên môn, đọc file này và làm mục 5.3).
+- KHDL: chuyên đề 7 trở đi (danh sách ở `_data/khdl-chuyen-de.yml`); có thể đặt lịch chạy hằng ngày 05:00 giờ Việt Nam cho từng môn (lời nhắn của lịch chỉ cần nêu tên môn, đọc file này và làm mục 5.3).
 - KHDL: bổ sung lược đồ và hình minh họa cho chuyên đề 2 (chuẩn hóa).
 - Các môn khác: chưa bắt đầu; người dùng sẽ mở cuộc trò chuyện riêng cho từng môn trong project Creator_Web (mục 5.2).
 - Trang ôn thi KHDL (mẫu A), xem lại mục 5.2/5.3 bài tổng hợp, link NotebookLM cho ask-ai-config, phần placeholder của portfolio, quyết định về WordPress cũ, xóa file tạm trên Drive ("Ban do cac nhom mo hinh - nguon cho Gemini").
@@ -252,3 +254,4 @@ Người dùng sẽ mở một cuộc trò chuyện mới trong project và cho 
 - 21/12/2026: xong chuyên đề 3 KHDL (bias–variance, 3 hình). Theo yêu cầu người dùng: Prompt 2 (trang tương tác) luôn làm ở một cuộc trò chuyện mới riêng trong sổ Gemini của môn (5.3 bước 5); thêm lưu ý khi Gemini chạy lâu, dùng Chrome thay trình duyệt tích hợp (mục 3); thêm 2 lỗi vào mục 7.
 - 21/12/2026: xong chuyên đề 4 KHDL (xác thực chéo, 4 hình, mô phỏng có chế độ thử 200 random_state). Prompt 3 (hình SVG) chuyển sang cuộc trò chuyện mới riêng (5.3 bước 2, 6); chỉ bấm "Sao chép tệp SVG".
 - 21/12/2026: xong chuyên đề 5 KHDL (rò rỉ dữ liệu và Pipeline). Bài và mô phỏng do Gemini soạn (mô phỏng: AUC 30 seed, cách sai ≈ 0,91, cách đúng ≈ 0,49; iframe cao 1000px vì ở bề rộng khoảng 700px nội dung cao khoảng 995px). Gemini vẽ SVG quá lâu và từ chối một lần nên Claude tự vẽ 4 hình. Thêm lưu ý mở lại cuộc trò chuyện từ danh sách của sổ (mục 3) và một lỗi vào mục 7.
+- 21/12/2026: xong chuyên đề 6 KHDL (OLS, Ridge, Lasso). Gemini soạn bài, mô phỏng (mặt phẳng β₁–β₂ với hình tròn/hình thoi, đường đi hệ số, bảng hệ số và MSE; đối chiếu: OLS x₁, x₂ ngược dấu, Ridge α=1 chia đều hệ số cặp đa cộng tuyến, Lasso loại dần về 0) và 3 hình SVG (lần này Gemini vẽ nhanh, khoảng 2 phút). Claude sửa CSS hộp "Điều cần thấy" và điểm ngắt của mô phỏng, iframe 660px; thêm quy ước `}\_{` và 2 lỗi vào mục 7.
