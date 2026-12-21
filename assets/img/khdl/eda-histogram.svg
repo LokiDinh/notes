@@ -72,9 +72,9 @@
   <text x="425" y="384" text-anchor="middle" font-size="14" font-weight="600" fill="#334155">Thu nhập hàng tháng (triệu đồng)</text>
 
   
-  <line x1="270" y1="88" x2="270" y2="340" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="6 4" />
+  <line x1="265" y1="88" x2="265" y2="340" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="6 4" />
   
-  <line x1="324" y1="138" x2="324" y2="340" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 4" />
+  <line x1="290" y1="138" x2="290" y2="340" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 4" />
 
   
   <text x="98" y="70" font-size="13.5" font-weight="700" fill="#1e3a8a">Đỉnh phân phối</text>
@@ -82,14 +82,14 @@
   <line x1="190" y1="94" x2="218" y2="110" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-dark)" />
 
   
-  <text x="344" y="92" font-size="13.5" font-weight="700" fill="#0f766e">Trung vị ≈ 16,5 tr</text>
+  <text x="344" y="92" font-size="13.5" font-weight="700" fill="#0f766e">Trung vị ≈ 16 tr</text>
   <text x="344" y="110" font-size="13" fill="#475569">(chia đôi số quan sát)</text>
-  <line x1="336" y1="94" x2="276" y2="94" stroke="#0f766e" stroke-width="1.6" marker-end="url(#arr-teal)" />
+  <line x1="336" y1="94" x2="271" y2="94" stroke="#0f766e" stroke-width="1.6" marker-end="url(#arr-teal)" />
 
   
-  <text x="410" y="150" font-size="13.5" font-weight="700" fill="#dc2626">Trung bình ≈ 21,5 tr</text>
+  <text x="410" y="150" font-size="13.5" font-weight="700" fill="#dc2626">Trung bình ≈ 18,3 tr</text>
   <text x="410" y="168" font-size="13" fill="#475569">(bị kéo về bên phải trung vị)</text>
-  <line x1="402" y1="154" x2="330" y2="154" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr-red)" />
+  <line x1="402" y1="154" x2="296" y2="154" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr-red)" />
 
   
   <text x="530" y="238" font-size="13.5" font-weight="700" fill="#334155">Đuôi dài bên phải</text>
@@ -100,6 +100,6 @@
   <rect x="42" y="404" width="756" height="48" rx="8" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.4" />
   <rect x="42" y="404" width="6" height="48" rx="3" fill="#0284c7" />
   <text x="62" y="433" font-size="13.5" fill="#0c4a6e">
-    <tspan font-weight="700">Nhìn gì:</tspan> Xem số đỉnh, hướng lệch và độ dài đuôi; khi lệch phải mạnh, trung bình lớn hơn trung vị và nên cân nhắc biến đổi log.
+    <tspan font-weight="700">Nhìn gì:</tspan> Xem số đỉnh, hướng lệch, độ dài đuôi. Lệch phải thì trung bình lớn hơn trung vị; có thể cân nhắc biến đổi log.
   </text>
 </svg>
