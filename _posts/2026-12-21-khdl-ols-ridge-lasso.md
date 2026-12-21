@@ -127,7 +127,7 @@ Bài toán tối thiểu hóa $\text{RSS}$ cộng thêm phạt $\alpha$ hoàn to
 * Với **Ridge (L2):** vùng ràng buộc là $\beta_1^2 + \beta_2^2 \le t$ — một **hình tròn** (hình cầu ở không gian nhiều chiều) tâm tại gốc tọa độ.
 * Với **Lasso (L1):** vùng ràng buộc là $\vert \beta_1 \vert + \vert \beta_2 \vert \le t$ — một **hình thoi** (hình đa diện chóp nhọn ở nhiều chiều) có các đỉnh nhọn nằm ngay trên các trục tọa độ.
 
-Trong khi đó, trên mặt phẳng $(\beta_1, \beta_2)$, tập hợp các điểm cho cùng một mức sai số $\text{RSS}$ tạo thành các **đường đồng mức hình elip** đồng tâm xoay quanh điểm nghiệm không phạt $\hat{\beta}_{\text{OLS}}$. Nghiệm của Ridge hay Lasso chính là **điểm chạm đầu tiên** khi các vòng elip từ $\hat{\beta}_{\text{OLS}}$ nở rộng dần cho đến lúc tiếp xúc với biên của vùng ràng buộc.
+Trong khi đó, trên mặt phẳng $(\beta_1, \beta_2)$, tập hợp các điểm cho cùng một mức sai số $\text{RSS}$ tạo thành các **đường đồng mức hình elip** đồng tâm xoay quanh điểm nghiệm không phạt $\hat{\beta}\_{\text{OLS}}$. Nghiệm của Ridge hay Lasso chính là **điểm chạm đầu tiên** khi các vòng elip từ $\hat{\beta}\_{\text{OLS}}$ nở rộng dần cho đến lúc tiếp xúc với biên của vùng ràng buộc.
 
 * **Với hình tròn (Ridge):** Đường biên hình tròn trơn đều ở mọi hướng và không có góc nhọn. Do đó, vòng elip hầu như luôn chạm vào một điểm nằm trên cung tròn, nơi cả $\beta_1$ lẫn $\beta_2$ đều khác $0$. Hệ số bị kéo ngắn lại gần gốc tọa độ hơn so với $\hat{\beta}_{\text{OLS}}$, nhưng hầu như không bao giờ rơi trúng trục tọa độ để bằng đúng $0$.
 * **Với hình thoi (Lasso):** Hình thoi có các đỉnh nhọn nhô ra nằm chính xác trên các trục tọa độ (chẳng hạn đỉnh $(0, t)$ có $\beta_1 = 0$, hoặc đỉnh $(t, 0)$ có $\beta_2 = 0$). Khi vòng elip mở rộng, xác suất nó va trúng ngay một đỉnh nhọn trước khi chạm vào cạnh phẳng là rất cao. Ở không gian nhiều chiều, số đỉnh và cạnh nằm trên các mặt phẳng tọa độ càng lớn, khiến Lasso dễ dàng triệt tiêu hàng loạt hệ số biến kém hữu ích về đúng $0$.
@@ -222,7 +222,7 @@ Khi chạy đoạn mã trên, bạn sẽ quan sát rõ ba hiện tượng: OLS b
 ## Mô phỏng
 
 {% endraw %}
-<iframe src="/notes/thong-ke-kinh-te/khdl-ung-dung/chuyen-de/ols-ridge-lasso/mo-phong/" title="Mô phỏng OLS, Ridge và Lasso" loading="lazy" style="width:100%;height:900px;border:1px solid #d0d7de;border-radius:8px;"></iframe>
+<iframe src="/notes/thong-ke-kinh-te/khdl-ung-dung/chuyen-de/ols-ridge-lasso/mo-phong/" title="Mô phỏng OLS, Ridge và Lasso" loading="lazy" style="width:100%;height:660px;border:1px solid #d0d7de;border-radius:8px;"></iframe>
 
 [Mở mô phỏng toàn màn hình ↗](/notes/thong-ke-kinh-te/khdl-ung-dung/chuyen-de/ols-ridge-lasso/mo-phong/){: target="_blank"}
 {% raw %}
