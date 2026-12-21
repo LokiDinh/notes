@@ -64,7 +64,7 @@
   buoi: "Buổi 5"
   mo_phong: "Kéo hệ số β0, β1 và ngưỡng τ. Hàm sigmoid ép giá trị thành xác suất từ 0 đến 1; đổi τ làm ranh giới phân loại dịch chuyển trên mặt phẳng"
   rut_ra: "Phân loại luôn qua hai bước: tính score rồi so với ngưỡng"
-  trang_thai: chua
+  trang_thai: xong
 - stt: 8
   chang: 2
   slug: ma-tran-nham-lan
