@@ -209,7 +209,7 @@ Các chủ đề mới: Gemini đề xuất hình ảnh theo cùng mẫu (có c�
 | --- | --- | --- | --- | --- |
 | KHDL | 3. Bias–variance | Vòng 1, kiểm định đầy đủ và sửa, 21/12/2026 | 2 / 1 → 3 / 2 | Không (chờ người dùng đọc để gỡ nhãn nháp) |
 | KHDL | 1. Khám phá dữ liệu (EDA) | Vòng 1, kiểm định đầy đủ và sửa, 21/12/2026 | 1 / 1 → 3 / 2 | Không (chờ người dùng đọc để gỡ nhãn nháp) |
-| KHDL | 2. Chuẩn hóa dữ liệu và biến đổi log | Vòng 1, kiểm định đầy đủ, 21/12/2026 | 1 / 1 | 4 lỗi P1 chờ người dùng duyệt; 11 lỗi P2–P3 sửa cùng lượt; chưa có hình |
+| KHDL | 2. Chuẩn hóa dữ liệu và biến đổi log | Vòng 1, kiểm định đầy đủ và sửa, 21/12/2026 | 1 / 1 → 3 / 2 | Chưa có hình (việc chờ); chờ người dùng đọc để gỡ nhãn nháp |
 | KHDL | 4–7 | Chưa kiểm | | |
 
 ## Nhật ký thay đổi
@@ -218,4 +218,4 @@ Các chủ đề mới: Gemini đề xuất hình ảnh theo cùng mẫu (có c�
 - 21/12/2026: chạy thử kiểm định đầy đủ bài 3. Ghi cách đưa nội dung vào Gemini (không đọc được link, chặn fetch, giới hạn khoảng 6.000 ký tự mỗi lần); Claude tự tìm lỗi học thuật, Gemini soạn câu viết lại.
 - 21/12/2026: sửa xong bài 3 theo phiếu vòng 1; thêm quy tắc Claude được viết lại trực tiếp khi Gemini không ổn định.
 - 21/12/2026: kiểm định đầy đủ bài 1 (EDA), lập bảng thuật ngữ `kiem-dinh/thuat-ngu-khdl.md` lần đầu (chọn "xác thực chéo"; bài 2, 5, 6 còn dùng "kiểm tra chéo", "kiểm định chéo").
-- 21/12/2026: kiểm định đầy đủ bài 2 (chuẩn hóa), phiếu `kiem-dinh/khdl-chuan-hoa-du-lieu.md`. Chạy lõi tính toán của mô phỏng bằng node trong sandbox để đối chiếu số qua nhiều seed (trang thật chỉ dùng để kiểm console và chiều cao iframe). Cách này rẻ hơn bấm từng nút trên trình duyệt.
+- 21/12/2026: kiểm định đầy đủ bài 2 (chuẩn hóa), phiếu `kiem-dinh/khdl-chuan-hoa-du-lieu.md`. Chạy lõi tính toán của mô phỏng bằng node trong sandbox để đối chiếu số qua nhiều seed (trang thật chỉ dùng để kiểm console và chiều cao iframe). Cách này rẻ hơn bấm từng nút trên trình duyệt. Sửa xong theo phiếu (Claude viết lại trực tiếp); mô phỏng giữ hai cột tới 480px, iframe 720px.
