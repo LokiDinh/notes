@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hồi quy Logistic — Chuyên đề 7</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f8fafc;color:#1e293b;font-size:13px;line-height:1.35}
+.wrap{max-width:960px;margin:0 auto;padding:10px 12px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.top h1{font-size:16px;font-weight:700;color:#0f172a}
+.top .sub{font-size:11.5px;color:#64748b}
+.btns{display:flex;gap:6px}
+button{border:1px solid #cbd5e1;background:#fff;color:#0f172a;padding:5px 10px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer}
+button:hover{background:#f1f5f9}
+button.pri{background:#2563eb;border-color:#2563eb;color:#fff}
+button.pri:hover{background:#1d4ed8}
+.grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(245px,1fr);gap:10px;align-items:start}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px}
+.left{display:flex;flex-direction:column;gap:8px}
+svg{width:100%;height:auto;display:block}
+.ttl{font-size:12px;font-weight:700;color:#334155;margin-bottom:4px;display:flex;justify-content:space-between;align-items:center}
+.ttl span{font-weight:500;color:#64748b;font-size:11px}
+.ctrl{display:flex;flex-direction:column;gap:7px}
+.sl label{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:#334155;margin-bottom:2px}
+.sl label b{color:#1d4ed8;font-variant-numeric:tabular-nums}
+.sl input[type=range]{width:100%;accent-color:#2563eb;cursor:pointer;height:16px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.m{background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:5px 6px;text-align:center}
+.m .k{font-size:10.5px;color:#64748b}
+.m .v{font-size:13.5px;font-weight:700;color:#0f172a;font-variant-numeric:tabular-nums;margin-top:1px}
+.cm{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:8px}
+.cell{border-radius:6px;padding:5px 7px;display:flex;justify-content:space-between;align-items:center;font-size:11.5px;border:1px solid transparent}
+.cell b{font-size:14px;font-variant-numeric:tabular-nums}
+.tp{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
+.tn{background:#eff6ff;border-color:#bfdbfe;color:#1e40af}
+.fp{background:#fff7ed;border-color:#fed7aa;color:#9a3412}
+.fn{background:#fef2f2;border-color:#fecaca;color:#991b1b}
+.leg{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:8px;padding-top:6px;border-top:1px solid #f1f5f9;font-size:11px;color:#475569}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;margin-right:3px}
+.note{margin-top:8px;padding:6px 10px;border-radius:6px;background:#fefce8;border:1px solid #fde047;color:#713f12;font-size:12px;font-weight:500}
+.takeaway{margin-top:7px;padding:7px 10px;border-radius:6px;background:#eff6ff;border-left:3.5px solid #2563eb;font-size:12px;color:#1e3a8a}
+.takeaway b{color:#1d4ed8}
+@media(max-width:740px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Hồi quy Logistic — Mô phỏng tương tác</h1>
+      <div class="sub">Chuyên đề 7 · Khoa học dữ liệu ứng dụng · 80 khách hàng (tỷ lệ nợ / thu nhập 0–60%)</div>
+    </div>
+    <div class="btns">
+      <button class="pri" id="btnFit">Khớp tối ưu</button>
+      <button id="btnSeed">Đổi seed (<span id="seedTxt">1</span>)</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="left">
+      <div class="card">
+        <div class="ttl">Đường cong sigmoid &amp; ranh giới quyết định <span id="eqTxt"></span></div>
+        <svg id="mainSvg" viewBox="0 0 560 286" aria-label="Biểu đồ hồi quy logistic"></svg>
+      </div>
+      <div class="card">
+        <div class="ttl">Thước chuyển đổi: score z = β₀ + β₁x → xác suất p <span id="ptTxt">Di chuột vào điểm để xem</span></div>
+        <svg id="subSvg" viewBox="0 0 560 94" aria-label="Thước chuyển đổi z sang p"></svg>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ttl">Tham số mô hình &amp; ngưỡng</div>
+      <div class="ctrl">
+        <div class="sl">
+          <label for="b0">Hệ số chặn β₀ <b id="b0v">-6.00</b></label>
+          <input id="b0" type="range" min="-15" max="5" step="0.1" value="-6">
+        </div>
+        <div class="sl">
+          <label for="b1">Hệ số góc β₁ <b id="b1v">0.20</b></label>
+          <input id="b1" type="range" min="-0.5" max="0.5" step="0.01" value="0.2">
+        </div>
+        <div class="sl">
+          <label for="tau">Ngưỡng quyết định τ <b id="tauv">0.50</b></label>
+          <input id="tau" type="range" min="0.05" max="0.95" step="0.01" value="0.5">
+        </div>
+      </div>
+
+      <div class="metrics">
+        <div class="m"><div class="k">Log-loss</div><div class="v" id="llv">—</div></div>
+        <div class="m"><div class="k">Accuracy</div><div class="v" id="accv">—</div></div>
+        <div class="m"><div class="k">Ranh giới x*</div><div class="v" id="xsv">—</div></div>
+      </div>
+
+      <div class="cm">
+        <div class="cell tp"><span>TP (Bắt đúng)</span><b id="tpv">0</b></div>
+        <div class="cell fp"><span>FP (Báo nhầm)</span><b id="fpv">0</b></div>
+        <div class="cell fn"><span>FN (Bỏ sót)</span><b id="fnv">0</b></div>
+        <div class="cell tn"><span>TN (Đúng tốt)</span><b id="tnv">0</b></div>
+      </div>
+
+      <div class="leg">
+        <span><i style="background:#fdba74;border:1.5px solid #9a3412"></i>Tô cam: dự báo vỡ nợ</span>
+        <span><i style="background:#bae6fd;border:1.5px solid #0369a1"></i>Tô xanh: dự báo tốt</span>
+        <span><i style="background:#fff;border:2px solid #dc2626"></i>Viền đỏ: thật vỡ nợ (y=1)</span>
+        <span><i style="background:#fff;border:2px solid #1d4ed8"></i>Viền xanh: thật tốt (y=0)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="note" id="comment"></div>
+  <div class="takeaway"><b>Điều cần thấy:</b> Phân loại luôn qua hai bước: trước hết tính điểm số tuyến tính <i>z = β₀ + β₁x</i> rồi đổi sang xác suất <i>p</i> qua hàm sigmoid, sau đó mới so <i>p</i> với ngưỡng <i>τ</i> để gán nhãn. Đổi <i>τ</i> không làm thay đổi mô hình (đường cong và log-loss giữ nguyên) mà chỉ dời ranh giới quyết định <i>x*</i>.</div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const sig = z => z >= 0 ? 1 / (1 + Math.exp(-z)) : Math.exp(z) / (1 + Math.exp(z));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+function mulberry32(a) {
+  return function() {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+let seedIdx = 0;
+const seeds = [202507, 4219, 88013, 13579, 99104, 54321];
+let data = [], hoverIdx = -1;
+
+function genData() {
+  const rng = mulberry32(seeds[seedIdx]);
+  data = [];
+  for (let i = 0; i < 80; i++) {
+    const x = rng() * 60;
+    const pTrue = sig(-6 + 0.2 * x);
+    const y = rng() < pTrue ? 1 : 0;
+    const jit = (rng() - 0.5) * 14;
+    data.push({ x, y, jit });
+  }
+  $('seedTxt').textContent = seedIdx + 1;
+  hoverIdx = -1;
+}
+
+function fitGD() {
+  const n = data.length;
+  const mean = data.reduce((s, d) => s + d.x, 0) / n;
+  const std = Math.sqrt(data.reduce((s, d) => s + (d.x - mean) ** 2, 0) / n) || 1;
+  let w0 = 0, w1 = 0;
+  for (let it = 0; it < 1200; it++) {
+    let g0 = 0, g1 = 0;
+    for (let i = 0; i < n; i++) {
+      const xs = (data[i].x - mean) / std;
+      const err = sig(w0 + w1 * xs) - data[i].y;
+      g0 += err; g1 += err * xs;
+    }
+    w0 -= 0.4 * g0 / n;
+    w1 -= 0.4 * g1 / n;
+  }
+  const b1 = clamp(Math.round((w1 / std) * 100) / 100, -0.5, 0.5);
+  const b0 = clamp(Math.round((w0 - (w1 / std) * mean) * 10) / 10, -15, 5);
+  $('b0').value = b0;
+  $('b1').value = b1;
+  render();
+}
+
+function render() {
+  const b0 = parseFloat($('b0').value);
+  const b1 = parseFloat($('b1').value);
+  const tau = parseFloat($('tau').value);
+  $('b0v').textContent = b0.toFixed(2);
+  $('b1v').textContent = b1.toFixed(2);
+  $('tauv').textContent = tau.toFixed(2);
+  $('eqTxt').textContent = `z = ${b0.toFixed(1)} ${b1 >= 0 ? '+' : '−'} ${Math.abs(b1).toFixed(2)}x`;
+
+  const zTau = Math.log(tau / (1 - tau));
+  const hasXs = Math.abs(b1) > 1e-9;
+  const xs = hasXs ? (zTau - b0) / b1 : null;
+
+  let tp = 0, fp = 0, fn = 0, tn = 0, ll = 0;
+  for (const d of data) {
+    const p = sig(b0 + b1 * d.x);
+    const pc = clamp(p, 1e-12, 1 - 1e-12);
+    ll -= d.y * Math.log(pc) + (1 - d.y) * Math.log(1 - pc);
+    const pred = p >= tau ? 1 : 0;
+    if (d.y === 1 && pred === 1) tp++;
+    else if (d.y === 0 && pred === 1) fp++;
+    else if (d.y === 1 && pred === 0) fn++;
+    else tn++;
+  }
+  ll /= data.length;
+  const acc = (tp + tn) / data.length;
+
+  $('llv').textContent = ll.toFixed(3);
+  $('accv').textContent = (acc * 100).toFixed(1) + '%';
+  $('xsv').textContent = hasXs ? xs.toFixed(1) + '%' : 'Không xác định';
+  $('tpv').textContent = tp; $('fpv').textContent = fp;
+  $('fnv').textContent = fn; $('tnv').textContent = tn;
+
+  // Nhận xét động theo trạng thái
+  let msg = '';
+  if (!hasXs) {
+    msg = `β₁ = 0 nên đường cong nằm ngang tại p = ${sig(b0).toFixed(2)}; mô hình không phân biệt khách hàng theo tỷ lệ nợ và ranh giới x* không xác định.`;
+  } else if (b1 < 0) {
+    msg = `β₁ âm (${b1.toFixed(2)}) tạo quan hệ ngược chiều: nợ càng cao mô hình lại dự báo xác suất vỡ nợ càng giảm, trái với quy luật sinh dữ liệu (log-loss tăng lên ${ll.toFixed(2)}).`;
+  } else if (tau <= 0.3) {
+    msg = `Ngưỡng τ thấp (${tau.toFixed(2)}) dời ranh giới x* sang trái (${xs.toFixed(1)}%): bắt được nhiều ca vỡ nợ hơn (TP=${tp}, FN=${fn}) nhưng báo nhầm cũng tăng (FP=${fp}).`;
+  } else if (tau >= 0.7) {
+    msg = `Ngưỡng τ cao (${tau.toFixed(2)}) dời ranh giới x* sang phải (${xs.toFixed(1)}%): ít báo nhầm khách tốt (FP=${fp}) nhưng bỏ sót nhiều ca vỡ nợ hơn (FN=${fn}).`;
+  } else if (ll > 0.65) {
+    msg = `Đường sigmoid đang lệch khỏi dữ liệu thật (log-loss = ${ll.toFixed(2)}); hãy chỉnh β₀, β₁ hoặc bấm "Khớp tối ưu" để giảm sai số xác suất.`;
+  } else {
+    msg = `Ở ngưỡng τ = ${tau.toFixed(2)}, khách có tỷ lệ nợ ≥ ${xs.toFixed(1)}% bị dự báo vỡ nợ (TP=${tp}, FP=${fp}, FN=${fn}). Thử kéo τ để thấy ranh giới dịch chuyển mà log-loss không đổi.`;
+  }
+  $('comment').textContent = msg;
+
+  drawMain(b0, b1, tau, hasXs, xs);
+  drawSub(b0, b1, tau, zTau);
+}
+
+function drawMain(b0, b1, tau, hasXs, xs) {
+  const L = 44, R = 544, T = 18, B = 250, W = R - L, H = B - T;
+  const x2px = x => L + (x / 60) * W;
+  const y2px = y => B - y * H;
+
+  let s = `<rect x="${L}" y="${T}" width="${W}" height="${H}" fill="#fcfdff" stroke="#cbd5e1"/>`;
+
+  // Vùng dự báo vỡ nợ (p >= tau)
+  if (!hasXs) {
+    if (sig(b0) >= tau) s += `<rect x="${L}" y="${T}" width="${W}" height="${H}" fill="#fff7ed" opacity="0.65"/>`;
+  } else {
+    const xc = clamp(xs, 0, 60);
+    const x1 = b1 > 0 ? x2px(xc) : L;
+    const x2 = b1 > 0 ? R : x2px(xc);
+    if (x2 > x1) s += `<rect x="${x1}" y="${T}" width="${x2 - x1}" height="${H}" fill="#fff7ed" opacity="0.7"/>`;
+  }
+
+  // Lưới & trục
+  for (let p = 0; p <= 1.001; p += 0.25) {
+    const py = y2px(p);
+    s += `<line x1="${L}" y1="${py}" x2="${R}" y2="${py}" stroke="#e2e8f0" stroke-width="1"/>`;
+    s += `<text x="${L - 6}" y="${py + 4}" text-anchor="end" font-size="10.5" fill="#64748b">${p.toFixed(2)}</text>`;
+  }
+  for (let x = 0; x <= 60; x += 10) {
+    const px = x2px(x);
+    s += `<line x1="${px}" y1="${T}" x2="${px}" y2="${B}" stroke="#e2e8f0" stroke-width="1"/>`;
+    s += `<text x="${px}" y="${B + 15}" text-anchor="middle" font-size="10.5" fill="#64748b">${x}%</text>`;
+  }
+  s += `<text x="${(L + R) / 2}" y="280" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">Tỷ lệ nợ trên thu nhập x (%)</text>`;
+  s += `<text x="12" y="${(T + B) / 2}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155" transform="rotate(-90 12 ${(T + B) / 2})">Xác suất vỡ nợ p / Nhãn y</text>`;
+
+  // Đường ngang tau
+  const ty = y2px(tau);
+  s += `<line x1="${L}" y1="${ty}" x2="${R}" y2="${ty}" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5,4"/>`;
+  s += `<text x="${R - 4}" y="${ty - 4}" text-anchor="end" font-size="10.5" font-weight="700" fill="#b45309">τ = ${tau.toFixed(2)}</text>`;
+
+  // Đường dọc x*
+  if (hasXs && xs >= 0 && xs <= 60) {
+    const xpx = x2px(xs);
+    s += `<line x1="${xpx}" y1="${T}" x2="${xpx}" y2="${B}" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="4,3"/>`;
+    s += `<circle cx="${xpx}" cy="${ty}" r="3.8" fill="#7c3aed"/>`;
+    const anchor = xs > 50 ? 'end' : 'start', dx = xs > 50 ? -5 : 5;
+    s += `<text x="${xpx + dx}" y="${T + 13}" text-anchor="${anchor}" font-size="10.5" font-weight="700" fill="#6d28d9">x* = ${xs.toFixed(1)}%</text>`;
+  }
+
+  // Đường sigmoid
+  let dPath = '';
+  for (let i = 0; i <= 120; i++) {
+    const x = (i / 120) * 60;
+    const px = x2px(x), py = y2px(sig(b0 + b1 * x));
+    dPath += (i === 0 ? 'M' : 'L') + px.toFixed(1) + ',' + py.toFixed(1);
+  }
+  s += `<path d="${dPath}" fill="none" stroke="#2563eb" stroke-width="2.6"/>`;
+
+  // Điểm dữ liệu
+  data.forEach((d, i) => {
+    const px = x2px(d.x);
+    const py = clamp(y2px(d.y) + d.jit, T + 5, B - 5);
+    const pred = sig(b0 + b1 * d.x) >= tau ? 1 : 0;
+    const fill = pred ? '#fdba74' : '#bae6fd';
+    const stroke = d.y ? '#dc2626' : '#1d4ed8';
+    const r = i === hoverIdx ? 6.2 : 4.4;
+    s += `<circle data-i="${i}" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${i === hoverIdx ? 2.6 : 1.9}" style="cursor:pointer"/>`;
+  });
+
+  $('mainSvg').innerHTML = s;
+}
+
+function drawSub(b0, b1, tau, zTau) {
+  const L = 46, R = 536, yZ = 26, yP = 70, W = R - L;
+  const zMin = -6, zMax = 6;
+  const z2px = z => L + ((clamp(z, zMin, zMax) - zMin) / (zMax - zMin)) * W;
+  const p2px = p => L + clamp(p, 0, 1) * W;
+
+  let s = '';
+  // Các tia nối mẫu từ z sang p = sig(z)
+  [-6, -4, -2, -1, 0, 1, 2, 4, 6].forEach(z => {
+    const x1 = z2px(z), x2 = p2px(sig(z));
+    s += `<line x1="${x1}" y1="${yZ}" x2="${x2}" y2="${yP}" stroke="#cbd5e1" stroke-width="1"/>`;
+  });
+
+  // Thanh z và thanh p
+  s += `<line x1="${L}" y1="${yZ}" x2="${R}" y2="${yZ}" stroke="#334155" stroke-width="2"/>`;
+  s += `<line x1="${L}" y1="${yP}" x2="${R}" y2="${yP}" stroke="#334155" stroke-width="2"/>`;
+  s += `<text x="6" y="${yZ + 4}" font-size="11" font-weight="700" fill="#334155">z</text>`;
+  s += `<text x="6" y="${yP + 4}" font-size="11" font-weight="700" fill="#334155">p</text>`;
+
+  // Vạch chia z
+  [-6, -4, -2, 0, 2, 4, 6].forEach(z => {
+    const x = z2px(z);
+    s += `<line x1="${x}" y1="${yZ - 4}" x2="${x}" y2="${yZ + 4}" stroke="#475569"/>`;
+    s += `<text x="${x}" y="${yZ - 8}" text-anchor="middle" font-size="10" fill="#64748b">${z}</text>`;
+  });
+  // Vạch chia p
+  [0, 0.25, 0.5, 0.75, 1].forEach(p => {
+    const x = p2px(p);
+    s += `<line x1="${x}" y1="${yP - 4}" x2="${x}" y2="${yP + 4}" stroke="#475569"/>`;
+    s += `<text x="${x}" y="${yP + 15}" text-anchor="middle" font-size="10" fill="#64748b">${p}</text>`;
+  });
+
+  // Ánh xạ ngưỡng z_tau -> tau
+  const xzT = z2px(zTau), xpT = p2px(tau);
+  s += `<line x1="${xzT}" y1="${yZ}" x2="${xpT}" y2="${yP}" stroke="#d97706" stroke-width="2.2" stroke-dasharray="4,2"/>`;
+  s += `<circle cx="${xzT}" cy="${yZ}" r="3.6" fill="#d97706"/>`;
+  s += `<circle cx="${xpT}" cy="${yP}" r="3.6" fill="#d97706"/>`;
+
+  // Điểm đang chọn / mặc định x = 30%
+  const hasHover = hoverIdx >= 0 && data[hoverIdx];
+  const xDemo = hasHover ? data[hoverIdx].x : 30;
+  const zD = b0 + b1 * xDemo, pD = sig(zD);
+  const xzD = z2px(zD), xpD = p2px(pD);
+  s += `<line x1="${xzD}" y1="${yZ}" x2="${xpD}" y2="${yP}" stroke="#2563eb" stroke-width="2.4"/>`;
+  s += `<circle cx="${xzD}" cy="${yZ}" r="4.2" fill="#2563eb"/>`;
+  s += `<circle cx="${xpD}" cy="${yP}" r="4.2" fill="#2563eb"/>`;
+
+  $('ptTxt').textContent = `${hasHover ? 'Khách #' + (hoverIdx + 1) : 'Mẫu x=30%'}: x=${xDemo.toFixed(1)}% → z=${zD.toFixed(2)} → p=${pD.toFixed(2)} (${pD >= tau ? 'vỡ nợ' : 'tốt'})`;
+  $('subSvg').innerHTML = s;
+}
+
+['b0', 'b1', 'tau'].forEach(id => $(id).addEventListener('input', render));
+$('btnFit').addEventListener('click', fitGD);
+$('btnSeed').addEventListener('click', () => { seedIdx = (seedIdx + 1) % seeds.length; genData(); render(); });
+$('mainSvg').addEventListener('mousemove', e => {
+  const i = e.target.dataset && e.target.dataset.i !== undefined ? +e.target.dataset.i : -1;
+  if (i !== hoverIdx) { hoverIdx = i; render(); }
+});
+$('mainSvg').addEventListener('mouseleave', () => { if (hoverIdx !== -1) { hoverIdx = -1; render(); } });
+
+genData();
+render();
+</script>
+</body>
+</html>
