@@ -1,6 +1,6 @@
 # Bảng thuật ngữ KHDL
 
-> Dùng chung cho mọi bài chuyên đề KHDL (KIEM-DINH mục 9). Lập lần đầu 21/12/2026 khi kiểm định bài 1. Dán các dòng liên quan vào Prompt 1 khi viết bài mới.
+> Dùng chung cho mọi bài chuyên đề KHDL (KIEM-DINH mục 9). Lập lần đầu 21/12/2026 khi kiểm định bài 1; bổ sung khi kiểm định bài 2. Dán các dòng liên quan vào Prompt 1 khi viết bài mới.
 
 | Tiếng Việt dùng trên trang | Tiếng Anh | Giải nghĩa một câu cho người đọc mục tiêu | Ký hiệu | Ghi chú |
 | --- | --- | --- | --- | --- |
@@ -19,7 +19,15 @@
 | điểm đòn bẩy | leverage point | Điểm có x nằm rất xa các điểm khác nên kéo mạnh đường hồi quy | $h_i$ | |
 | hệ số tương quan Pearson | Pearson correlation | Mức hai biến cùng tăng giảm theo một đường thẳng, từ −1 tới +1 | $r$ | Không đo quan hệ cong; không suy ra nhân quả |
 | đa cộng tuyến | multicollinearity | Hai hay nhiều biến đầu vào mang gần như cùng thông tin nên khó tách tác động riêng | | |
-| chuẩn hóa | standardization | Đưa biến về cùng thước: trừ trung bình, chia độ lệch chuẩn | $z$ | Không biến phân phối lệch thành hình chuông |
+| chuẩn hóa (nghĩa chung) | feature scaling | Đưa các biến về cùng một thước đo để con số lớn không lấn át con số nhỏ | | Tên chung; z-score, Min-Max, Robust là các cách cụ thể |
+| chuẩn hóa z-score | standardization (`StandardScaler`) | Trừ trung bình, chia độ lệch chuẩn: giá trị cách trung bình bao nhiêu bước lệch chuẩn | $z$ | Không biến phân phối lệch thành hình chuông; scikit-learn chia n |
+| chuẩn hóa Min-Max | min-max scaling (`MinMaxScaler`) | Ép mọi giá trị vào đoạn [0, 1] theo min và max | | Rất nhạy với ngoại lai |
+| biến đổi log | log transformation | Lấy logarit để nén đuôi phải, đổi chênh lệch tuyệt đối thành chênh lệch theo tỷ lệ | $\ln$ | Chỉ khi mọi giá trị dương; có số 0 thì dùng `log1p`; log trước, chuẩn hóa sau |
+| khoảng cách Euclid | Euclidean distance | Bình phương chênh lệch từng biến, cộng lại rồi lấy căn | $d(x, y)$ | |
+| hàm mất mát | loss function | Thước đo mức sai của mô hình mà thuật toán tìm cách giảm | | |
+| gradient descent | gradient descent | Đi từng bước nhỏ theo hướng làm hàm mất mát giảm nhanh nhất | | Giữ tên tiếng Anh |
+| AUC | area under the ROC curve | Khả năng mô hình xếp ca dương tính lên trên ca âm tính; 0,5 là đoán mò, 1 là hoàn hảo | | |
+| ARI | adjusted Rand index | Độ khớp giữa cách chia cụm và nhãn thật; 0 là như ngẫu nhiên, 1 là khớp hoàn toàn | | |
 | tập huấn luyện | training set | Phần dữ liệu mô hình được học | | |
 | tập validation | validation set | Phần dữ liệu dùng để chọn mô hình, chọn tham số | | Giữ chữ "validation" |
 | tập kiểm tra | test set | Phần dữ liệu khóa lại, chỉ dùng một lần để đánh giá cuối | | |
