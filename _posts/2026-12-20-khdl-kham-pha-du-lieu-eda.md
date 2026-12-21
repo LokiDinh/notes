@@ -231,7 +231,7 @@ Một lưu ý nhỏ hay gây bối rối: cùng là độ lệch chuẩn, `np.st
 ## Mô phỏng
 
 {% endraw %}
-<iframe src="/notes/thong-ke-kinh-te/khdl-ung-dung/chuyen-de/kham-pha-du-lieu-eda/mo-phong/" title="Mô phỏng bộ tứ Anscombe" loading="lazy" style="width:100%;height:800px;border:1px solid #d0d7de;border-radius:8px;"></iframe>
+<iframe src="/notes/thong-ke-kinh-te/khdl-ung-dung/chuyen-de/kham-pha-du-lieu-eda/mo-phong/" title="Mô phỏng bộ tứ Anscombe" loading="lazy" style="width:100%;height:840px;border:1px solid #d0d7de;border-radius:8px;"></iframe>
 
 [Mở mô phỏng toàn màn hình ↗](/notes/thong-ke-kinh-te/khdl-ung-dung/chuyen-de/kham-pha-du-lieu-eda/mo-phong/){: target="_blank"}
 {% raw %}
