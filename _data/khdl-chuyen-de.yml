@@ -56,7 +56,7 @@
   buoi: "Buổi 4 (ôn ở Buổi 5, 9)"
   mo_phong: "Bắt đầu từ OLS (tối thiểu tổng bình phương sai số), rồi tăng dần alpha trên dữ liệu có biến đa cộng tuyến và biến nhiễu, chuyển giữa L2 và L1. Đường đồng mức sai số chạm vùng phạt hình tròn (Ridge) chỉ co hệ số; chạm hình thoi (Lasso) ở góc làm hệ số về đúng 0"
   rut_ra: "Vì sao Lasso tự loại biến còn Ridge giữ đủ biến nhưng làm hệ số ổn định"
-  trang_thai: chua
+  trang_thai: xong
 - stt: 7
   chang: 2
   slug: logistic-regression
