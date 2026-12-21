@@ -57,7 +57,7 @@ Theo công thức này, Cặp 1 cách nhau $100$, còn Cặp 2 cách nhau $200$,
 
 ![Ba khách hàng A, B, C trên thang gốc và sau chuẩn hóa z-score](/notes/assets/img/khdl/chuan-hoa-du-lieu-khoang-cach.svg)
 
-*Hình 1. Trên thang gốc, 200 USD trông xa gấp đôi 100 điểm tín dụng. Sau chuẩn hóa, mỗi biến được đo bằng số bước lệch chuẩn của chính nó, nên Cặp 2 gần như trùng nhau còn Cặp 1 cách nhau một bước.*
+*Hình 1. Trên thang gốc, 200 USD trông xa gấp đôi 100 điểm tín dụng. Sau chuẩn hóa, mỗi biến được đo bằng số bước lệch chuẩn của chính nó, nên Cặp 2 gần như trùng nhau còn Cặp 1 cách nhau một bước (giả sử độ lệch chuẩn của điểm tín dụng là 100, của thu nhập là 10.000 USD).*
 {: .text-center}
 
 Chỉ cần đổi đơn vị cũng đủ thay đổi kết quả. Trong K-means, nếu ghi thu nhập bằng chục triệu đồng thay cho triệu đồng (chia cho 10), người "gần khách A nhất" có thể đổi từ khách B sang khách C. Dữ liệu thực tế không hề thay đổi.
