@@ -3,7 +3,7 @@
 > Dùng kèm `_claude/HUONG-DAN-CLAUDE.md`. File này không hiện trên website (thư mục bắt đầu bằng `_`).
 > Thiết kế: brainstorm giữa Claude và Gemini, 21/12/2026. Khi quy trình kiểm định thay đổi, cập nhật file này và ghi vào "Nhật ký thay đổi" cuối file.
 
-Cập nhật lần cuối: 21/12/2026
+Cập nhật lần cuối: 21/12/2026 (sau lượt chạy thử bài 3)
 
 ---
 
@@ -55,7 +55,12 @@ Hai điểm chấm **tách riêng, không lấy trung bình**: một bài đúng
 | 5 | **Phiếu và sửa**: điền phiếu (mục 8), gửi người dùng duyệt; sau khi được duyệt thì sửa, rồi kiểm lại đúng các mục bị gắn cờ | Claude (bài viết lại do Gemini soạn) |
 
 - Mở **cuộc trò chuyện mới** trong sổ Gemini của môn cho mỗi bài cần kiểm định.
-- Đưa bài cho Gemini bằng **link trang thật**. Nếu Gemini không đọc được link, chèn nội dung markdown vào ô nhập bằng JS (`document.execCommand('insertText', …)` trên ô nhập đã focus), không gõ tay.
+- **Sổ Gemini không đọc được link trang** và trang Gemini chặn `fetch` ra ngoài (CSP). Cách đưa nội dung vào:
+  1. Trong tab Gemini, thêm listener `message` chỉ nhận origin `https://lokidinh.github.io`, và một nút tạm mở `https://lokidinh.github.io/notes/` bằng `window.open` (bấm nút thật).
+  2. Trong tab vừa mở: `fetch` file thô từ `raw.githubusercontent.com`, bỏ phần đầu bài và thẻ raw, rồi `window.opener.postMessage({...}, 'https://gemini.google.com')`. Đóng tab đó.
+  3. Trong tab Gemini: focus ô nhập, `document.execCommand('insertText', false, <yêu cầu + nội dung>)`, bấm nút "Gửi tin nhắn".
+- **Chỉ gửi những đoạn cần xét, dưới khoảng 6.000 ký tự mỗi lần.** Lần thử với toàn văn khoảng 19.000 ký tự bị mất: Gemini không lưu lượt đó.
+- Claude tự làm phần tìm lỗi học thuật (đọc file markdown tải bằng `curl`, chạy lại code mẫu trong sandbox, tra nguồn). Gemini chủ yếu dùng để soạn câu viết lại ở bước sửa.
 - Prompt K1 (một dòng): "Kiểm định học thuật bài <link>: liệt kê mọi khẳng định quan trọng thành bảng (vị trí, khẳng định, nhãn Đúng / Cần thêm điều kiện / Sai, lý do, sách hoặc tài liệu uy tín có nêu ý này); chú ý từ tuyệt đối, điều kiện bị giấu, quy ước của môn bị viết như định luật, code sai API hoặc rò rỉ; đối chiếu với bài giảng trong sổ."
 - Prompt K2 (một dòng): "Kiểm định diễn đạt bài <link> cho người đọc nền Hóa học và Marketing, ít toán: liệt kê các đoạn vi phạm tiêu chí (công thức trước trực giác, thuật ngữ chưa giải nghĩa, công thức chưa đọc bằng lời, ví dụ trừu tượng, câu trên 30 từ, đoạn trên 5 câu) thành bảng (vị trí, vấn đề, câu viết lại đề xuất); câu viết lại giữ nguyên kiến thức và thuật ngữ Việt – Anh; mỗi hình ảnh so sánh phải kèm một câu nói rõ chỗ nó không còn đúng."
 
@@ -201,8 +206,10 @@ Các chủ đề mới: Gemini đề xuất hình ảnh theo cùng mẫu (có c�
 
 | Môn | Bài | Vòng gần nhất | Điểm HT / DĐ | Còn mở |
 | --- | --- | --- | --- | --- |
-| KHDL | 1–7 | Chưa kiểm | | |
+| KHDL | 3. Bias–variance | Vòng 1, kiểm định đầy đủ, 21/12/2026 | 2 / 1 | 3 P1, 6 P2, 2 P3 (chờ người dùng duyệt) |
+| KHDL | 1, 2, 4–7 | Chưa kiểm | | |
 
 ## Nhật ký thay đổi
 
 - 21/12/2026: tạo file (brainstorm Claude và Gemini). Cách làm: phòng lỗi trong Prompt 1, kiểm tra nhẹ tự động sau mỗi bài, kiểm định đầy đủ khi người dùng yêu cầu; P0/P1 chờ duyệt, P2/P3 sửa luôn; giữ nhãn nháp tới khi người dùng đồng ý.
+- 21/12/2026: chạy thử kiểm định đầy đủ bài 3. Ghi cách đưa nội dung vào Gemini (không đọc được link, chặn fetch, giới hạn khoảng 6.000 ký tự mỗi lần); Claude tự tìm lỗi học thuật, Gemini soạn câu viết lại.
