@@ -19,6 +19,7 @@ label{display:inline-flex;align-items:center;gap:5px;font-weight:600;cursor:poin
 .seed{font-size:12px;color:#475569;font-variant-numeric:tabular-nums}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
 .kpi{padding:5px 9px}
+.sumline{margin:4px 2px 0;font-size:12.5px;color:#475569;line-height:1.4}
 .kpi span{display:block;font-size:11.5px;color:#475569;font-weight:600}
 .kpi b{font-size:15px;font-variant-numeric:tabular-nums}
 .c-tr{color:#1d4ed8}.c-va{color:#dc2626}.c-bi{color:#b45309}.c-vr{color:#7c3aed}
@@ -44,7 +45,7 @@ canvas{width:100%;height:265px;display:block;cursor:default}
 <div class="wrap">
   <div class="bar">
     <div class="row">
-      <label>Bậc d = <span id="deg-v" class="badge">3</span><input id="deg" type="range" min="1" max="15" value="3"></label>
+      <label>Bậc d = <span id="deg-v" class="badge">3</span><input id="deg" type="range" min="1" max="12" value="3"></label>
       <button id="btn-sample" type="button">Lấy mẫu train mới</button>
       <label><input id="chk-ens" type="checkbox">Hiện 20 lần lấy mẫu</label>
     </div>
@@ -60,6 +61,7 @@ canvas{width:100%;height:265px;display:block;cursor:default}
     <div class="kpi"><span>Bias² (200 mẫu)</span><b id="k-bi" class="c-bi">—</b></div>
     <div class="kpi"><span>Variance (200 mẫu)</span><b id="k-vr" class="c-vr">—</b></div>
   </div>
+  <p id="k-sum" class="sumline">—</p>
 
   <div class="grid">
     <div class="panel">
@@ -92,7 +94,7 @@ canvas{width:100%;height:265px;display:block;cursor:default}
 
 <script>
 (() => {
-  const N_TR = 20, N_VA = 200, N_ENS = 20, N_BV = 200, SD = 0.3, MAX_D = 15, REG = 1e-8;
+  const N_TR = 20, N_VA = 200, N_ENS = 20, N_BV = 200, SD = 0.3, MAX_D = 12, REG = 1e-8;
   const st = { seed: 42, step: 0, deg: 3, ens: false, val: [], tr: [], sets: [], curves: [], bv: {} };
   const $ = id => document.getElementById(id);
   const fTrue = x => Math.sin(2 * Math.PI * x);
@@ -339,14 +341,16 @@ canvas{width:100%;height:265px;display:block;cursor:default}
     // bias² nhỏ hơn sai số ước lượng (≈ variance·√2/N_BV) thì không phân biệt được với 0
     $('k-bi').textContent = bv.b2 < 2 * Math.SQRT2 * bv.vr / N_BV ? '≈ 0' : fmt(bv.b2);
     $('k-vr').textContent = fmt(bv.vr);
+    const tot = bv.b2 + bv.vr + SD * SD;
+    $('k-sum').textContent = `Lỗi kỳ vọng (trung bình 200 mẫu) = bias² + variance + σ² ≈ ${fmt(tot)} (σ² = ${fmt(SD * SD)}). MSE validation ở trên chỉ là của 1 mẫu train nên có thể khác xa con số này; ở bậc cao, vài mẫu rất xấu kéo trung bình lên mạnh.`;
 
     const m = $('msg');
     if (st.deg <= 2) {
       m.className = 'msg under';
       m.textContent = `Thiếu khớp (bậc ${st.deg} ≤ 2): mô hình quá đơn giản nên chệch (bias²) cao; cả MSE train và validation đều lớn.`;
-    } else if (st.deg >= 9) {
+    } else if (st.deg >= best.d + 3) {
       m.className = 'msg over';
-      m.textContent = `Quá khớp (bậc ${st.deg} ≥ 9): đường đa thức bám sát nhiễu làm MSE train rất nhỏ nhưng phương sai và MSE validation vọt mạnh.`;
+      m.textContent = `Quá khớp (bậc ${st.deg}, cao hơn bậc tốt nhất d = ${best.d} từ 3 bậc trở lên): đường đa thức bám sát nhiễu làm MSE train rất nhỏ nhưng phương sai và MSE validation vọt mạnh.`;
     } else if (Math.abs(st.deg - best.d) <= 1) {
       m.className = 'msg good';
       m.textContent = `Cân bằng (gần bậc tốt nhất d = ${best.d}): chệch và phương sai hài hòa, đường khớp bám sát sin(2πx) và MSE validation ở vùng đáy chữ U.`;
