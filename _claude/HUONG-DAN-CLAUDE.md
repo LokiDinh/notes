@@ -164,7 +164,7 @@ _Đang chuẩn bị._
 | Thẻ nhận diện `<THE>` | `chuyên đề KHDL` |
 | Kiểu trang tương tác | mô phỏng thuật toán (mục 5.4, kiểu A) |
 | Code mẫu | Python, scikit-learn (`~~~python`) |
-| Tiến độ | chuyên đề 1–7 xong (1 có lược đồ và 5 hình; 2 chưa có hình; 3 có 3 hình; 4 có 4 hình; 5 có 4 hình do Claude vẽ; 6 có 3 hình; 7 có 4 hình do Claude vẽ) |
+| Tiến độ | chuyên đề 1–7 xong (1 có lược đồ và 5 hình; 2 có 2 hình do Claude vẽ; 3 có 3 hình; 4 có 4 hình; 5 có 4 hình do Claude vẽ; 6 có 3 hình; 7 có 4 hình do Claude vẽ) |
 
 Thêm môn mới: thêm một cột vào bảng này (mục 5.2).
 
@@ -248,7 +248,6 @@ Người dùng sẽ mở một cuộc trò chuyện mới trong project và cho 
 
 - Kiểm định đầy đủ 7 bài KHDL đã đăng theo `_claude/KIEM-DINH.md`; chạy thử trước với bài 3 (bias–variance), hỏi người dùng trước khi bắt đầu.
 - KHDL: chuyên đề 8 trở đi (danh sách ở `_data/khdl-chuyen-de.yml`); có thể đặt lịch chạy hằng ngày 05:00 giờ Việt Nam cho từng môn (lời nhắn của lịch chỉ cần nêu tên môn, đọc file này và làm mục 5.3).
-- KHDL: bổ sung lược đồ và hình minh họa cho chuyên đề 2 (chuẩn hóa).
 - Các môn khác: chưa bắt đầu; người dùng sẽ mở cuộc trò chuyện riêng cho từng môn trong project Creator_Web (mục 5.2).
 - Trang ôn thi KHDL (mẫu A), xem lại mục 5.2/5.3 bài tổng hợp, link NotebookLM cho ask-ai-config, phần placeholder của portfolio, quyết định về WordPress cũ, xóa file tạm trên Drive ("Ban do cac nhom mo hinh - nguon cho Gemini").
 - Người dùng đã cân nhắc và **chọn giữ canh trái** (không canh đều) cho đoạn văn.
@@ -261,6 +260,6 @@ Người dùng sẽ mở một cuộc trò chuyện mới trong project và cho 
 - 21/12/2026: xong chuyên đề 4 KHDL (xác thực chéo, 4 hình, mô phỏng có chế độ thử 200 random_state). Prompt 3 (hình SVG) chuyển sang cuộc trò chuyện mới riêng (5.3 bước 2, 6); chỉ bấm "Sao chép tệp SVG".
 - 21/12/2026: xong chuyên đề 5 KHDL (rò rỉ dữ liệu và Pipeline). Bài và mô phỏng do Gemini soạn (mô phỏng: AUC 30 seed, cách sai ≈ 0,91, cách đúng ≈ 0,49; iframe cao 1000px vì ở bề rộng khoảng 700px nội dung cao khoảng 995px). Gemini vẽ SVG quá lâu và từ chối một lần nên Claude tự vẽ 4 hình. Thêm lưu ý mở lại cuộc trò chuyện từ danh sách của sổ (mục 3) và một lỗi vào mục 7.
 - 21/12/2026: xong chuyên đề 6 KHDL (OLS, Ridge, Lasso). Gemini soạn bài, mô phỏng (mặt phẳng β₁–β₂ với hình tròn/hình thoi, đường đi hệ số, bảng hệ số và MSE; đối chiếu: OLS x₁, x₂ ngược dấu, Ridge α=1 chia đều hệ số cặp đa cộng tuyến, Lasso loại dần về 0) và 3 hình SVG (lần này Gemini vẽ nhanh, khoảng 2 phút). Claude sửa CSS hộp "Điều cần thấy" và điểm ngắt của mô phỏng, iframe 660px; thêm quy ước `}\_{` và 2 lỗi vào mục 7.
-- 21/12/2026: xong chuyên đề 7 KHDL (Hồi quy Logistic). Gemini soạn bài và mô phỏng (sigmoid, thanh kéo β0, β1, τ, nút Khớp tối ưu; đối chiếu: τ = 0,5 cho x* = 30%, τ = 0,2 cho x* = 23,1%, β1 = 0 hiện "Không xác định"); cuộc trò chuyện vẽ SVG không bắt đầu trả lời sau 14 phút nên Claude tự vẽ 4 hình. Quy ước công thức đổi thành luôn thoát `_` trên dòng văn (mục 4), thêm 1 lỗi vào mục 7.
+- 21/12/2026: xong chuyên đề 7 KHDL (Hồi quy Logistic). Gemini soạn bài và mô phỏng (sigmoid, thanh kéo β0, β1, τ, nút Khớp tối ưu; đối chiếu: τ = 0,5 cho x* = 30%, τ = 0,2 cho x* = 23,1%, β1 = 0 hiện "Không xác định"); cuộc trò chuyện vẽ SVG không bắt đầu trả lời sau 14 phút nên Claude tự vẽ 4 hình. Quy ước công thức đổi thành luôn thoát `_` trên dòng văn (mục 4), thêm 1 lỗi vào mục 7. Claude vẽ 2 hình cho chuyên đề 2 (khoảng cách trước/sau chuẩn hóa; histogram gốc, z-score, log), bỏ lược đồ Pipeline vì chuyên đề 5 đã có.
 - 21/12/2026: thêm bộ kiểm định nội dung `_claude/KIEM-DINH.md` (brainstorm với Gemini): quy tắc diễn đạt cho người nền Hóa học/Marketing đưa vào Prompt 1 (5.3 bước 3), thêm bước 11 kiểm tra nhẹ sau mỗi bài, dòng trỏ ở mục 0, việc chờ ở mục 8.
-- 21/12/2026: kiểm định đầy đủ và sửa chuyên đề 2 KHDL (chuẩn hóa) theo KIEM-DINH; thêm 1 lỗi vào mục 7.
+- 21/12/2026: kiểm định đầy đủ và sửa chuyên đề 2 KHDL (chuẩn hóa) theo KIEM-DINH; thêm 1 lỗi vào mục 7. Claude vẽ 2 hình cho chuyên đề 2 (khoảng cách trước/sau chuẩn hóa; histogram gốc, z-score, log), bỏ lược đồ Pipeline vì chuyên đề 5 đã có.
