@@ -242,6 +242,7 @@ Người dùng sẽ mở một cuộc trò chuyện mới trong project và cho 
 | Mô phỏng hai cột xếp chồng ở ≤760px làm hình phóng to, khung cần cao 1.500px | Điểm ngắt xếp chồng đặt ở 600px và giới hạn bề rộng hình; đo chiều cao nội dung ở 954, 760, 700px trước khi chọn chiều cao iframe |
 | `\hat{y}_i` và `x_{ij}` cùng đoạn bị kramdown nuốt `_`, hiện `$` và `{,}` thô (chuyên đề 7) | Thoát mọi `_` trong công thức trên dòng văn khi ghép bài (mục 4) |
 | Bias² ước lượng từ 20 lần lấy mẫu bị thổi phồng ở bậc cao (trung bình 20 đường còn nhiễu) | Trừ `s²/R` khỏi bias² và chia phương sai cho `R − 1`; nói chung: đối chiếu mọi con số mô phỏng với lý thuyết ở cả hai đầu thang |
+| Ở màn hình 1024px, khung bài chỉ rộng khoảng 567px nên mô phỏng có điểm ngắt 600px vẫn xếp chồng, cao gấp đôi khung (chuyên đề 2) | Đo chiều cao nội dung cả ở 567px; nếu hai cột còn đọc được thì hạ điểm ngắt xuống 480px và giảm bề rộng tối thiểu cột phải |
 
 ## 8. Việc đang chờ (người dùng quyết định)
 
@@ -262,3 +263,4 @@ Người dùng sẽ mở một cuộc trò chuyện mới trong project và cho 
 - 21/12/2026: xong chuyên đề 6 KHDL (OLS, Ridge, Lasso). Gemini soạn bài, mô phỏng (mặt phẳng β₁–β₂ với hình tròn/hình thoi, đường đi hệ số, bảng hệ số và MSE; đối chiếu: OLS x₁, x₂ ngược dấu, Ridge α=1 chia đều hệ số cặp đa cộng tuyến, Lasso loại dần về 0) và 3 hình SVG (lần này Gemini vẽ nhanh, khoảng 2 phút). Claude sửa CSS hộp "Điều cần thấy" và điểm ngắt của mô phỏng, iframe 660px; thêm quy ước `}\_{` và 2 lỗi vào mục 7.
 - 21/12/2026: xong chuyên đề 7 KHDL (Hồi quy Logistic). Gemini soạn bài và mô phỏng (sigmoid, thanh kéo β0, β1, τ, nút Khớp tối ưu; đối chiếu: τ = 0,5 cho x* = 30%, τ = 0,2 cho x* = 23,1%, β1 = 0 hiện "Không xác định"); cuộc trò chuyện vẽ SVG không bắt đầu trả lời sau 14 phút nên Claude tự vẽ 4 hình. Quy ước công thức đổi thành luôn thoát `_` trên dòng văn (mục 4), thêm 1 lỗi vào mục 7.
 - 21/12/2026: thêm bộ kiểm định nội dung `_claude/KIEM-DINH.md` (brainstorm với Gemini): quy tắc diễn đạt cho người nền Hóa học/Marketing đưa vào Prompt 1 (5.3 bước 3), thêm bước 11 kiểm tra nhẹ sau mỗi bài, dòng trỏ ở mục 0, việc chờ ở mục 8.
+- 21/12/2026: kiểm định đầy đủ và sửa chuyên đề 2 KHDL (chuẩn hóa) theo KIEM-DINH; thêm 1 lỗi vào mục 7.
