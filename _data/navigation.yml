@@ -9,6 +9,8 @@ main:
     url: /marketing/
   - title: "Ôn thi hạng B"
     url: /on-thi-ly-thuyet-hang-b/
+  - title: "Trợ lý làm bài"
+    url: /tro-ly-lam-bai/
   - title: "Portfolio ↗"
     url: https://lokidinh.github.io/
 
@@ -48,6 +50,8 @@ so-tay:
     url: /on-thi-ly-thuyet-hang-b/
   - title: "Khác"
     children:
+      - title: "Trợ lý làm bài (Claude + Gemini)"
+        url: /tro-ly-lam-bai/
       - title: "Tất cả thẻ từ khóa"
         url: /tags/
       - title: "Portfolio ↗"
