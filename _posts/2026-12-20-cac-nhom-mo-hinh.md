@@ -64,12 +64,14 @@ Ngoài ra còn mục tiêu thứ ba là **khám phá cấu trúc** khi không c�
 
 ### 1.2. Mô hình là một tập giả định, kiểm định là cách kiểm tra giả định
 
-Đây là ý quan trọng nhất của cả tài liệu: mỗi mô hình là một tập giả định, và kiểm định kiểm tra các giả định đó.
+Đây là ý quan trọng nhất của cả tài liệu: mỗi mô hình là một tập giả định. Kiểm định kiểm tra được một phần; phần còn lại phải dựa vào thiết kế nghiên cứu.
 {: .notice--primary}
 
 Viết phương trình `Y = β₀ + β₁X + ε` nghĩa là bạn đang đặt ra nhiều giả định. Bạn giả định quan hệ là tuyến tính, sai số `ε` không tương quan với `X` và phương sai sai số không đổi. Mỗi tính chất tốt dựa vào một vài giả định riêng. Ví dụ, không chệch cần sai số không liên quan đến `X`; sai số chuẩn thông thường cần thêm phương sai không đổi.
 
-Vì vậy, mỗi nhóm mô hình đi kèm một bộ kiểm định riêng. Bộ kiểm định thực chất là danh sách giả định được chuyển thành giả thuyết thống kê:
+Kiểm định chỉ kiểm được một phần giả định. Giả định quan trọng nhất là *ngoại sinh* (sai số không liên quan đến `X`), và nó thường không kiểm định trực tiếp được. Ta phải bảo vệ nó bằng thiết kế nghiên cứu và lập luận. Do đó, qua hết kiểm định không có nghĩa là mô hình đúng.
+
+Với phần kiểm được, mỗi nhóm mô hình đi kèm một bộ kiểm định riêng. Đó là danh sách giả định được chuyển thành giả thuyết thống kê:
 
 * Hồi quy OLS giả định phương sai sai số không đổi → dùng kiểm định Breusch-Pagan.
 * Chuỗi thời gian giả định *tính dừng* (stationarity: đặc tính thống kê không đổi theo thời gian) → dùng kiểm định ADF, KPSS.
@@ -87,7 +89,7 @@ Vì vậy, mỗi nhóm mô hình đi kèm một bộ kiểm định riêng. Bộ
 | Kiểm định chẩn đoán (diagnostic test) | Giả định của mô hình có đứng vững không? | Breusch-Pagan, Durbin-Watson, ADF, Hansen |
 | Kiểm định lựa chọn mô hình | Mô hình nào phù hợp hơn? | Hausman (FE hay RE), Vuong |
 
-AIC, BIC và *kiểm định chéo* (cross-validation) dùng để chọn mô hình nhưng **không phải kiểm định giả thuyết**. Chúng không có *giả thuyết không* (`H₀`, null hypothesis) hay `p-value`. AIC và BIC là tiêu chí thông tin, còn kiểm định chéo đo sai số ngoài mẫu.
+AIC, BIC và *xác thực chéo* (cross-validation) dùng để chọn mô hình nhưng **không phải kiểm định giả thuyết**. Chúng không có *giả thuyết không* (`H₀`, null hypothesis) hay `p-value`. AIC và BIC là tiêu chí thông tin, còn xác thực chéo đo sai số ngoài mẫu.
 
 **Bộ ba Wald, LR, LM** là ba cách kiểm định cùng một giả thuyết khi ước lượng bằng *hợp lý cực đại* (MLE, Maximum Likelihood Estimation):
 
@@ -108,7 +110,7 @@ Trước khi chọn mô hình cho dữ liệu mới, hãy trả lời lần lư�
 
 1. **Mục tiêu:** Bạn cần `β̂` (giải thích, nhân quả), `ŷ` (dự báo) hay khám phá cấu trúc?
 2. **Có nhãn không:** Có biến mục tiêu `Y` quan sát được là *học có giám sát* (supervised learning); không có là *học không giám sát* (unsupervised learning).
-3. **Cấu trúc dữ liệu:** Dữ liệu chéo, chuỗi thời gian, dữ liệu bảng hay phi cấu trúc (văn bản, ảnh)? Mỗi cấu trúc tạo ra kiểu vi phạm riêng, như tự tương quan ở chuỗi thời gian hay hiệu ứng riêng ở dữ liệu bảng.
+3. **Cấu trúc dữ liệu:** Dữ liệu chéo, chuỗi thời gian, dữ liệu bảng (panel), dữ liệu dòng–cột (tabular) hay phi cấu trúc (văn bản, ảnh)? "Dữ liệu bảng" trong bài luôn là panel: nhiều đối tượng, mỗi đối tượng đo qua nhiều kỳ. "Dòng–cột" chỉ là bảng tính thông thường, mỗi dòng một quan sát. Mỗi cấu trúc tạo ra kiểu vi phạm riêng, như tự tương quan ở chuỗi thời gian hay hiệu ứng riêng ở dữ liệu bảng.
 4. **Kiểu biến `Y`:** Liên tục, nhị phân, đa lựa chọn, đếm hay thời gian đến sự kiện? Kiểu của `Y` quyết định phân phối giả định, hàm liên kết và phương pháp ước lượng.
 
 Tài liệu tổng quan nên đọc đầu tiên để nối học máy với kinh tế học: [Athey & Imbens (2019), *Machine Learning Methods That Economists Should Know About*](https://doi.org/10.1146/annurev-economics-080217-053433).
@@ -130,7 +132,7 @@ Không. Với kiểm định chẩn đoán như Breusch-Pagan, `p ≥ 0,05` ch�
 
 **Mô hình tiêu biểu**
 
-*Hồi quy bình phương tối thiểu thông thường* (OLS, Ordinary Least Squares) là điểm xuất phát của kinh tế lượng. Hầu hết các nhóm mô hình sau đều sinh ra để sửa một giả định của OLS. Phương trình cơ bản có dạng `Y = β₀ + β₁X + u`.
+*Hồi quy bình phương tối thiểu thông thường* (OLS, Ordinary Least Squares) là điểm xuất phát của kinh tế lượng. Nó tìm đường thẳng có tổng bình phương khoảng lệch tới các điểm dữ liệu nhỏ nhất. Hầu hết các nhóm mô hình sau đều sinh ra để sửa một giả định của OLS. Phương trình cơ bản có dạng `Y = β₀ + β₁X + u`.
 
 **Định lý Gauss-Markov** phát biểu rằng nếu 5 giả định đầu bên dưới đúng, OLS là ước lượng tuyến tính không chệch tốt nhất (BLUE, Best Linear Unbiased Estimator). Dữ liệu chéo cần mẫu ngẫu nhiên; chuỗi thời gian cần *ngoại sinh chặt* (sai số kỳ này không tương quan với `X` ở mọi kỳ). Giả định thứ 6 chỉ cần để kiểm định `t` và `F` chính xác khi mẫu nhỏ.
 
@@ -151,11 +153,11 @@ Ba nguồn gây nội sinh gồm *bỏ sót biến* (omitted variable), *nhân q
 | :--- | :--- | :--- |
 | Ramsey RESET (`H₀`: không bỏ sót dạng phi tuyến) | Thêm lũy thừa của giá trị dự báo để tìm dạng phi tuyến bị sót | Sai dạng hàm làm `β̂` chệch và không vững. Kiểm định không phát hiện biến bị bỏ sót hoàn toàn; cách sửa là thêm `X²`, biến tương tác hoặc lấy log. |
 | Durbin-Wu-Hausman (`H₀`: `X` ngoại sinh; cần biến công cụ) | Xem `X` có tương quan với sai số hay không | Phát hiện nội sinh làm hỏng chính `β̂`. Cách sửa là thêm biến kiểm soát hoặc dùng IV/2SLS, FE, DiD, RDD. |
-| Breusch-Pagan, White (`H₀`: phương sai không đổi) | Sai số có phình to theo mức của `X` không | Vi phạm làm `β̂` kém hiệu quả và sai số chuẩn sai, khiến `t`, `F` không đáng tin. Cách sửa là sai số chuẩn vững White (robust SE), WLS hoặc FGLS. |
+| Breusch-Pagan, White (`H₀`: phương sai không đổi) | Sai số có phình to theo mức của `X` không | Vi phạm làm `β̂` kém hiệu quả và sai số chuẩn sai, khiến `t`, `F` không đáng tin. Cách sửa là sai số chuẩn vững White (robust SE), hoặc WLS (cho điểm ít nhiễu trọng số lớn hơn), hoặc FGLS (như WLS nhưng trọng số ước lượng từ dữ liệu). |
 | Durbin-Watson (chỉ bậc 1, tránh khi có trễ của `Y`) | Sai số kỳ này có tương quan với kỳ trước không | Tự tương quan thường làm sai số chuẩn ước lượng quá thấp. Khi có biến trễ của `Y`, hệ số sẽ chệch và không vững; Newey-West không cứu được. |
-| Breusch-Godfrey (`H₀`: không tự tương quan đến bậc `p`) | Tự tương quan sai số ở nhiều bậc trễ | Tổng quát hơn Durbin-Watson và dùng được khi có trễ của `Y`. Khắc phục bằng sai số chuẩn Newey-West (HAC), sai số chuẩn theo cụm hoặc thêm biến trễ. |
+| Breusch-Godfrey (`H₀`: không tự tương quan đến bậc `p`) | Tự tương quan sai số ở nhiều bậc trễ | Tổng quát hơn Durbin-Watson và dùng được khi có trễ của `Y`. Khắc phục bằng sai số chuẩn Newey-West (loại HAC: vững với cả phương sai thay đổi lẫn tự tương quan), sai số chuẩn theo cụm hoặc thêm biến trễ. |
 | VIF (không phải kiểm định, không có `H₀`) | Đo mức độ tương quan giữa các biến giải thích (ngưỡng tham khảo 5 hoặc 10) | Đa cộng tuyến hoàn hảo khiến không ước lượng được; mức cao làm sai số chuẩn phình to. Chỉ bỏ biến nếu đo trùng khái niệm, tránh bỏ biến kiểm soát quan trọng. |
-| Jarque-Bera (`H₀`: sai số phân phối chuẩn) | Độ lệch và độ nhọn của phần dư so với phân phối chuẩn | Vi phạm làm kiểm định `t`, `F` và khoảng tin cậy sai khi mẫu nhỏ. Cách sửa là xử lý ngoại lai, lấy log hoặc dùng bootstrap. |
+| Jarque-Bera (`H₀`: sai số phân phối chuẩn) | Độ lệch và độ nhọn của phần dư so với phân phối chuẩn | Vi phạm làm kiểm định `t`, `F` và khoảng tin cậy sai khi mẫu nhỏ. Cách sửa là xử lý ngoại lai, lấy log hoặc dùng bootstrap (lấy mẫu lại nhiều lần từ chính dữ liệu để ước lượng độ dao động). |
 
 **Lỗi thường gặp:** (1) Coi `p < 0,05` là bằng chứng nhân quả, dù ý nghĩa thống kê không loại trừ nội sinh. (2) Chạy theo `R²` cao và nhồi *biến kiểm soát xấu* (bad controls, biến chịu tác động của chính `X`), khiến `β̂` thêm chệch. (3) Hiểu sai chữ "tuyến tính" là đường thẳng giữa `X` và `Y`, trong khi `Y = β₀ + β₁X + β₂X² + β₃ln(Z) + u` vẫn ước lượng bằng OLS.
 {: .notice--warning}
@@ -175,7 +177,7 @@ Phương sai thay đổi chỉ làm hỏng sai số chuẩn, còn hệ số `β�
 
 **Mô hình tiêu biểu**
 
-Ví dụ điển hình gồm: khách có dùng ví điện tử không; chọn tiền mặt, thẻ hay QR; hài lòng 1 đến 5; số giao dịch mỗi tháng; hoặc bao lâu thì rời bỏ. Khi `Y` nhị phân, chạy OLS gọi là *mô hình xác suất tuyến tính* (LPM, Linear Probability Model). LPM mắc 4 lỗi: dự báo ngoài khoảng `[0, 1]`, phương sai `p(1 - p)` luôn thay đổi, sai số không chuẩn và tác động bị ép không đổi. Lỗi cuối nghĩa là `X` tác động như nhau dù xác suất đang là 50% hay 99%.
+Ví dụ: khách có dùng ví điện tử không; chọn tiền mặt, thẻ hay QR; hài lòng từ 1 đến 5. Hai ví dụ khác là số giao dịch mỗi tháng và bao lâu thì rời bỏ. Khi `Y` nhị phân, chạy OLS gọi là *mô hình xác suất tuyến tính* (LPM, Linear Probability Model). LPM mắc 4 lỗi: dự báo ngoài khoảng `[0, 1]`, phương sai `p(1 - p)` luôn thay đổi, sai số không chuẩn và tác động bị ép không đổi. Lỗi cuối nghĩa là `X` tác động như nhau dù xác suất đang là 50% hay 99%.
 
 LPM kèm sai số chuẩn vững vẫn thường được dùng để xấp xỉ hiệu ứng biên trung bình. Cách này tiện khi mô hình có nhiều hiệu ứng cố định hoặc biến công cụ. Với dữ liệu đếm, OLS có thể dự báo số âm và bỏ qua phương sai tăng theo trung bình. Với thời gian sống sót, vấn đề lớn nhất là *kiểm duyệt* (censoring): nhiều khách đến cuối kỳ vẫn chưa rời bỏ. Nếu xóa họ đi, ta mất nhóm "sống lâu nhất" và ước lượng thời gian gắn bó ngắn hơn thực tế.
 
@@ -186,7 +188,7 @@ Nhóm này dùng **ước lượng hợp lý cực đại** (MLE) thay cho OLS. 
 * **Ordered Logit** (thứ bậc, Likert): `β > 0` làm tăng xác suất mức cao nhất và giảm mức thấp nhất; mức ở giữa phải tính hiệu ứng biên.
 * **Poisson / Negative Binomial** (`Y` đếm `0, 1, 2...`): Đọc `IRR = e^β` (số đếm kỳ vọng nhân `e^β` lần khi `X` tăng 1 đơn vị). Negative Binomial thêm tham số phân tán `α` khi dữ liệu *quá phân tán* (overdispersion, phương sai lớn hơn trung bình).
 * **Zero-inflated (ZIP, ZINB)** (đếm quá nhiều số 0 từ hai cơ chế): Phần Logit tách nhóm "luôn bằng 0", phần đếm cho nhóm còn lại; đọc riêng từng phần.
-* **Tobit** (liên tục bị kiểm duyệt hoặc nghiệm góc, như chi tiêu `≥ 0` vẫn thấy `X` khi `Y = 0`; không dùng cho mẫu cắt cụt): `β` tác động lên biến tiềm ẩn `Y*`, cần tính hiệu ứng biên lên `Y` quan sát.
+* **Tobit:** Dùng cho biến liên tục bị kiểm duyệt hoặc nghiệm góc, như chi tiêu `≥ 0` vẫn thấy `X` khi `Y = 0`. Mô hình này không dùng cho mẫu cắt cụt. Hệ số `β` tác động lên biến tiềm ẩn `Y*`, nên cần tính hiệu ứng biên lên `Y` quan sát.
 * **Cox proportional hazards** (thời gian đến sự kiện): Mô hình bán tham số ước lượng bằng *hợp lý riêng phần* (partial likelihood), không cần giả định dạng phân phối thời gian. Đọc *tỷ số rủi ro* `HR = e^β` (`HR > 1` nghĩa là sự kiện đến nhanh hơn).
 
 **Giả định cốt lõi**
@@ -277,11 +279,13 @@ Các kiểm định này chạy trên phần dư đã lấy sai phân `Δuᵢₜ
 
 **Mô hình tiêu biểu**
 
-Các quan sát chuỗi thời gian phụ thuộc lẫn nhau, phá vỡ giả định độc lập của OLS. Nếu hồi quy hai chuỗi không dừng nhưng cùng xu hướng tăng, bạn dễ nhận `R²` cao và `p-value` rất nhỏ giả tạo. Đó là **hồi quy giả mạo** (spurious regression, [Granger & Newbold, 1974](https://doi.org/10.1016/0304-4076%2874%2990034-7)) vì thống kê `t`, `F` phình to theo cỡ mẫu.
+Các quan sát chuỗi thời gian phụ thuộc lẫn nhau, phá vỡ giả định độc lập của OLS. Nếu hồi quy hai chuỗi không dừng và không đồng liên kết, bạn dễ nhận `R²` cao và `p-value` rất nhỏ giả tạo. Điều này xảy ra kể cả khi hai chuỗi độc lập và không cùng xu hướng tăng.
 
-* **ARIMA / SARIMA (quy trình Box-Jenkins):** Dự báo một biến từ quá khứ của nó. Bước 1: lấy sai phân đến khi dừng và đọc ACF/PACF đoán bậc. Bước 2: so các mô hình cùng bậc sai phân bằng AIC/BIC (BIC phạt tham số nặng hơn). Bước 3: kiểm tra phần dư là *nhiễu trắng* (white noise).
-* **VAR ([Sims, 1980](https://doi.org/10.2307/1912017)):** Coi mọi biến đều nội sinh và chạy trên chuỗi dừng. Sau khi chọn độ trễ (AIC, BIC, HQ), bạn xem *hàm phản ứng xung* (IRF, Impulse Response Function). IRF dạng Cholesky phụ thuộc thứ tự sắp xếp biến nên cần lập luận rõ.
-* **Đồng liên kết và VECM:** Nếu các biến đều không dừng `I(1)` nhưng một tổ hợp tuyến tính lại dừng, chúng có cân bằng dài hạn. Sai phân máy móc làm mất thông tin này nên cần ước lượng VECM. Trong phương trình của biến được chuẩn hóa hệ số về 1, hệ số hiệu chỉnh sai số (ECT) cần âm, thường trong `(-1, 0)`, và có ý nghĩa. Ở phương trình của biến còn lại, dấu có thể dương.
+Ví dụ điển hình là hai *bước ngẫu nhiên* (random walk), tức chuỗi mà kỳ sau bằng kỳ trước cộng một cú sốc ngẫu nhiên. Đó là **hồi quy giả mạo** (spurious regression, [Granger & Newbold, 1974](https://doi.org/10.1016/0304-4076%2874%2990034-7)): thống kê `t`, `F` phình to theo cỡ mẫu dù không có quan hệ thật.
+
+* **ARIMA / SARIMA (quy trình Box-Jenkins):** Dự báo một biến từ quá khứ của nó. Bước 1: lấy sai phân đến khi dừng và đọc ACF/PACF để đoán bậc. ACF là tương quan của chuỗi với chính nó ở các độ trễ. PACF là tương quan đó sau khi loại ảnh hưởng của các độ trễ ở giữa. Bước 2: so các mô hình cùng bậc sai phân bằng AIC/BIC (BIC phạt tham số nặng hơn). Bước 3: kiểm tra phần dư là *nhiễu trắng* (white noise).
+* **VAR ([Sims, 1980](https://doi.org/10.2307/1912017)):** Coi mọi biến đều nội sinh và chạy trên chuỗi dừng. Sau khi chọn độ trễ (AIC, BIC, HQ), bạn xem *hàm phản ứng xung* (IRF, Impulse Response Function). IRF cho thấy phản ứng của các biến qua từng kỳ sau một cú sốc. Cholesky là cách tách cú sốc dựa vào thứ tự biến nào tác động trước. Vì vậy, IRF dạng Cholesky phụ thuộc thứ tự sắp xếp biến và cần lập luận rõ.
+* **Đồng liên kết và VECM:** `I(0)` là chuỗi đã dừng, `I(1)` là chuỗi dừng sau một lần lấy sai phân, còn `I(2)` cần hai lần. Nếu các biến đều là `I(1)` nhưng một tổ hợp tuyến tính lại dừng, chúng có cân bằng dài hạn. Sai phân máy móc làm mất thông tin này nên cần ước lượng VECM. Ở phương trình của biến có hệ số chuẩn hóa bằng 1, hệ số hiệu chỉnh sai số (ECT) cần âm và có ý nghĩa. Giá trị này thường nằm trong `(-1, 0)`. Ở phương trình của biến còn lại, dấu có thể dương.
 * **ARDL bounds test ([Pesaran, Shin & Smith, 2001](https://doi.org/10.1002/jae.616)):** Áp dụng khi dữ liệu lẫn lộn `I(0)` và `I(1)`, tuyệt đối không có biến `I(2)`. Thống kê `F` trên cận trên là có đồng liên kết, dưới cận dưới là không, nằm giữa thì chưa kết luận được.
 * **ARCH / GARCH ([Engle, 1982](https://doi.org/10.2307/1912773); [Bollerslev, 1986](https://doi.org/10.1016/0304-4076%2886%2990063-1)):** Mô hình hóa hiện tượng *biến động tụ cụm* (volatility clustering, giai đoạn sóng gió nối tiếp nhau) thay vì chỉ sửa sai số chuẩn.
 
@@ -313,7 +317,7 @@ Khi đánh giá dự báo, không dùng `R²` trong mẫu và không chia mẫu 
 **Từ khóa:** chuỗi thời gian, time series, tính dừng, ADF, KPSS, ARIMA, VAR, đồng liên kết, VECM, ARDL, GARCH, Granger.
 
 <details markdown="1"><summary>Câu hỏi tự kiểm tra: Vì sao nên chạy cả ADF và KPSS trên cùng một chuỗi thời gian thay vì chỉ chạy một kiểm định?</summary>
-Vì hai kiểm định đặt giả thuyết không ngược nhau: ADF đặt `H₀` là không dừng, còn KPSS đặt `H₀` là dừng. Khi ADF bác bỏ và KPSS không bác bỏ thì khá chắc chuỗi dừng; nếu mâu thuẫn, đó là dấu hiệu dừng quanh xu hướng, đứt gãy cấu trúc hoặc mẫu ngắn.
+Vì hai kiểm định đặt giả thuyết không ngược nhau: ADF đặt `H₀` là không dừng, còn KPSS đặt `H₀` là dừng. Khi ADF bác bỏ và KPSS không bác bỏ thì khá chắc chuỗi dừng. Nếu mâu thuẫn, đó là dấu hiệu dừng quanh xu hướng, đứt gãy cấu trúc hoặc mẫu ngắn.
 </details>
 
 ### 2.5. Suy luận nhân quả
@@ -323,11 +327,15 @@ Vì hai kiểm định đặt giả thuyết không ngược nhau: ADF đặt `H
 
 **Mô hình tiêu biểu**
 
-Theo *khung kết quả tiềm năng* (potential outcomes, [Rubin, 1974](https://doi.org/10.1037/h0037350)), mỗi người `i` có `Yᵢ(1)` nếu nhận can thiệp và `Yᵢ(0)` nếu không. Ta chỉ thấy một kết quả; phần còn lại là *kịch bản phản thực* (counterfactual). Do đó:
+Ví dụ, khách tự đăng ký hoàn tiền vốn đã giao dịch nhiều. So họ với khách không đăng ký sẽ thấy chênh lệch lớn, dù hoàn tiền có thể không có tác dụng gì. Đó là *sai lệch chọn* (selection bias).
 
-`E[Y|D=1] − E[Y|D=0] = E[Y(1)−Y(0)|D=1] + (E[Y(0)|D=1] − E[Y(0)|D=0])` (chênh lệch quan sát = ATT + sai lệch chọn).
+Theo *khung kết quả tiềm năng* (potential outcomes, [Rubin, 1974](https://doi.org/10.1037/h0037350)), mỗi người `i` có `Yᵢ(1)` nếu nhận can thiệp và `Yᵢ(0)` nếu không. Ta chỉ thấy một kết quả; phần còn lại là *kịch bản phản thực* (counterfactual).
 
-Ví dụ, khách tự đăng ký hoàn tiền vốn đã giao dịch nhiều, gây ra *sai lệch chọn* (selection bias). *ATE* là tác động trung bình toàn tổng thể; *ATT* là tác động trên nhóm nhận can thiệp. *Nhận dạng* (identification) hỏi nhờ giả định nào ta tách được ATT khỏi sai lệch chọn; câu hỏi này đứng trước ước lượng và cỡ mẫu. *Thử nghiệm ngẫu nhiên* (RCT) là chuẩn vàng vì triệt tiêu sai lệch chọn.
+Nói bằng lời: chênh lệch nhìn thấy = tác động thật trên nhóm nhận (ATT) + phần hai nhóm vốn đã khác nhau (sai lệch chọn). Viết bằng ký hiệu, với `D=1` là nhận can thiệp và `E[·]` là trung bình:
+
+`E[Y|D=1] − E[Y|D=0] = E[Y(1)−Y(0)|D=1] + (E[Y(0)|D=1] − E[Y(0)|D=0])`
+
+*ATE* là tác động trung bình toàn tổng thể; *ATT* là tác động trên nhóm nhận can thiệp. *Nhận dạng* (identification) hỏi nhờ giả định nào ta tách được ATT khỏi sai lệch chọn. Câu hỏi này đứng trước ước lượng và cỡ mẫu. *Thử nghiệm ngẫu nhiên* (RCT) là chuẩn vàng vì triệt tiêu sai lệch chọn.
 
 * **IV / 2SLS (biến công cụ):** Dùng biến `Z` tác động mạnh lên `D` nhưng chỉ ảnh hưởng `Y` thông qua `D`.
 * **DiD (Difference-in-Differences, sai phân trong sai phân):** So mức thay đổi trước–sau của nhóm can thiệp với nhóm đối chứng. Khi các nhóm nhận can thiệp lệch thời điểm (*staggered adoption*), two-way FE có thể chệch hoặc sai dấu ([Goodman-Bacon, 2021](https://doi.org/10.1016/j.jeconom.2021.03.014)); nên thay bằng [Callaway & Sant'Anna (2021)](https://doi.org/10.1016/j.jeconom.2020.12.001).
@@ -339,11 +347,11 @@ Ví dụ, khách tự đăng ký hoàn tiền vốn đã giao dịch nhiều, g�
 
 Giả định chung của khung này là **SUTVA**: can thiệp không lan tỏa sang đơn vị khác và chỉ có một phiên bản can thiệp. Khách nhận hoàn tiền rủ bạn dùng ví là một ví dụ vi phạm. Nhiều giả định nhận dạng không thể kiểm định trực tiếp vì nói về thứ không quan sát được. Do đó cần 3 lớp bằng chứng: lập luận thể chế/lý thuyết, kiểm định gián tiếp và kiểm định *placebo* (giả dược)/độ vững.
 
-* **IV / 2SLS:** *Liên quan* (relevance: `Z` mạnh với `D`), *độc lập* (independence: `Z` như ngẫu nhiên), *loại trừ* (exclusion: `Z` chỉ qua `D` mới chạm `Y`) và *đơn điệu* (monotonicity) nếu diễn giải là LATE. Độc lập và loại trừ không kiểm định trực tiếp được.
+* **IV / 2SLS:** Giả định gồm *liên quan* (relevance: `Z` mạnh với `D`) và *độc lập* (independence: `Z` như ngẫu nhiên). Ngoài ra còn *loại trừ* (exclusion: `Z` chỉ qua `D` mới chạm `Y`). Độc lập và loại trừ không kiểm định trực tiếp được. Nếu diễn giải kết quả là LATE, cần thêm *đơn điệu* (monotonicity: công cụ không đẩy ai đi ngược chiều). LATE là tác động trung bình trên nhóm chỉ đổi hành vi vì công cụ.
 * **DiD:** *Xu hướng song song* (parallel trends: nếu không can thiệp, hai nhóm biến động giống nhau) và *không phản ứng trước* (no anticipation).
 * **RDD:** Kết quả tiềm năng liên tục tại ngưỡng; không ai thao túng được chính xác biến chạy.
-* **PSM:** *Độc lập có điều kiện* (không còn yếu tố ẩn sau khi kiểm soát `X`, không kiểm định được) và *vùng chung* (common support: ATE cần cả hai nhóm ở mọi mức `X`; ATT chỉ cần mỗi đơn vị can thiệp có đối chứng).
-* **Synthetic Control:** Bản sao khớp trước can thiệp phản ánh tốt phản thực sau đó, không lan tỏa, không phản ứng trước và đơn vị can thiệp nằm trong bao lồi (*convex hull*) nhóm đối chứng.
+* **PSM:** Cần *độc lập có điều kiện*: không còn yếu tố ẩn sau khi kiểm soát `X`. Giả định này không kiểm định được. Ngoài ra còn cần *vùng chung* (common support). Với ATE, cần cả hai nhóm ở mọi mức `X`. Với ATT, chỉ cần mỗi đơn vị can thiệp có đối chứng.
+* **Synthetic Control:** Bản sao khớp trước can thiệp phải phản ánh tốt phản thực sau đó. Ngoài ra, không có lan tỏa và không có phản ứng trước. Đơn vị can thiệp cũng cần nằm trong bao lồi (*convex hull*) của nhóm đối chứng. Nghĩa là có thể dựng lại nó bằng trung bình có trọng số của các đơn vị đối chứng, không phải ngoại suy.
 
 | Kiểm định | Kiểm tra điều gì | Vì sao cần |
 | :--- | :--- | :--- |
@@ -353,10 +361,10 @@ Giả định chung của khung này là **SUTVA**: can thiệp không lan tỏa
 | Event study (DiD) | Các hệ số trước can thiệp có gần 0 không | Kiểm chứng gián tiếp xu hướng song song. Kiểm định này thường yếu, và chỉ giữ thiết kế "qua" kiểm định còn gây chệch ([Roth, 2022](https://doi.org/10.1257/aeri.20210236)). |
 | Placebo DiD & Rambachan-Roth (2023) | Dời ngày can thiệp giả, dùng `Y` không liên quan, phân tích độ nhạy | Xác nhận thiết kế không báo tác động giả và đánh giá kết luận chịu được mức lệch xu hướng bao nhiêu. |
 | Mật độ McCrary (RDD) | Dữ liệu có dồn cục bất thường quanh ngưỡng không | Phát hiện hành vi thao túng biến chạy để lách vào hoặc né khỏi can thiệp. |
-| Cân bằng biến nền & độ nhạy bandwidth (RDD) | Biến nền có nhảy tại ngưỡng không; đổi bandwidth, ngưỡng giả, bỏ điểm sát ngưỡng | Kiểm tra tính tương đồng quanh ngưỡng. Dùng bandwidth tối ưu kèm hiệu chỉnh chệch vững (Calonico, Cattaneo & Titiunik, 2014). |
+| Cân bằng biến nền & độ nhạy bandwidth (RDD) | Biến nền có nhảy tại ngưỡng không; đổi bandwidth, ngưỡng giả, bỏ điểm sát ngưỡng | Kiểm tra tính tương đồng quanh ngưỡng. Bandwidth là khoảng quanh ngưỡng được đưa vào so sánh. Dùng bandwidth tối ưu kèm hiệu chỉnh chệch vững (Calonico, Cattaneo & Titiunik, 2014). |
 | Phân phối propensity score & chênh lệch chuẩn hóa (PSM) | Kiểm tra vùng chung và cân bằng biến nền (thường yêu cầu `< 0,1`) | Đảm bảo hai nhóm thực sự so sánh được sau khi ghép. |
-| Rosenbaum bounds & so sánh IPW / doubly robust (PSM) | Độ nhạy với nhiễu ẩn và kiểm chứng phương pháp ghép | Ghép thuần bằng điểm xu hướng có thể làm tăng mất cân bằng ([King & Nielsen, 2019](https://doi.org/10.1017/pan.2019.11)). |
-| RMSPE trước can thiệp & placebo không gian (Synthetic Control) | Độ khớp trước can thiệp và `p-value` thực nghiệm khi gán giả cho từng đơn vị khác | Đánh giá chất lượng bản sao và thử bỏ từng đơn vị trọng số lớn để kiểm tra độ vững. |
+| Rosenbaum bounds & so sánh IPW / doubly robust (PSM) | Độ nhạy với nhiễu ẩn; đối chiếu với IPW (gán trọng số nghịch với xác suất nhận can thiệp) và doubly robust (chỉ cần một trong hai mô hình kết quả hoặc xác suất đúng) | Ghép thuần bằng điểm xu hướng có thể làm tăng mất cân bằng ([King & Nielsen, 2019](https://doi.org/10.1017/pan.2019.11)). |
+| RMSPE trước can thiệp & placebo không gian (Synthetic Control) | RMSPE là sai lệch trung bình giữa đơn vị thật và bản sao; `p-value` thực nghiệm khi gán giả cho từng đơn vị khác | Đánh giá chất lượng bản sao và thử bỏ từng đơn vị trọng số lớn để kiểm tra độ vững. |
 
 **Lỗi thường gặp:** (1) Tin rằng *event study* đẹp đã chứng minh xu hướng song song: xu hướng sau can thiệp không bao giờ kiểm định được. (2) Dùng two-way FE mặc định cho DiD lệch thời điểm can thiệp. (3) Coi PSM xử lý được yếu tố ẩn, trong khi nó chỉ cân bằng các biến đã quan sát được.
 {: .notice--warning}
@@ -371,7 +379,7 @@ Xu hướng song song nói về diễn biến của nhóm can thiệp *sau* th�
 
 ### 2.6. Machine learning có giám sát
 
-**Dùng khi nào:** Dùng khi cần dự báo `ŷ` chính xác từ dữ liệu dạng bảng có nhiều biến, như khách sắp rời bỏ hay gian lận.
+**Dùng khi nào:** Dùng khi cần dự báo `ŷ` chính xác từ dữ liệu dòng–cột (tabular) có nhiều biến, như khách sắp rời bỏ hay gian lận.
 {: .notice--primary}
 
 **Mô hình tiêu biểu**
@@ -380,16 +388,16 @@ Mục tiêu của *học máy có giám sát* (supervised learning) đổi từ 
 
 Nhóm này không dùng `p-value` vì thường có hàng trăm biến và quan hệ phi tuyến. Không có công thức sai số chuẩn quen thuộc. Hơn nữa, mô hình khớp tốt trong mẫu vẫn có thể dự báo tệ ngoài mẫu.
 
-* **Ridge, LASSO, Elastic Net:** Thêm *hình phạt* (regularization) vào OLS để thu nhỏ hệ số; LASSO ép hệ số thừa về `0`. *Siêu tham số* (hyperparameter) gồm cường độ phạt `λ` và tỉ lệ trộn `α`. Mạnh: chống *quá khớp* (overfitting), giữ hệ số ổn định hơn khi có đa cộng tuyến, tự chọn biến (LASSO), chạy nhanh. Yếu: vẫn tuyến tính, khó bắt tương tác phức tạp; cần chuẩn hóa biến trên tập `train` trước.
+* **Ridge, LASSO, Elastic Net:** Thêm *hình phạt* (regularization) vào OLS để thu nhỏ hệ số; LASSO ép hệ số thừa về `0`. *Siêu tham số* (hyperparameter) gồm cường độ phạt `λ` và tỉ lệ trộn. Trong scikit-learn, `λ` là tham số `alpha` (các chuyên đề KHDL viết là α), còn tỉ lệ trộn là `l1_ratio`. Mạnh: chống *quá khớp* (overfitting), giữ hệ số ổn định hơn khi có đa cộng tuyến, tự chọn biến (LASSO), chạy nhanh. Yếu: vẫn tuyến tính, khó bắt tương tác phức tạp. Cần chuẩn hóa biến, và thông số chuẩn hóa chỉ học trên phần `train` của từng fold.
 * **Cây quyết định (decision tree):** Chia dữ liệu bằng chuỗi câu hỏi có/không. Siêu tham số gồm độ sâu cây và số mẫu tối thiểu ở lá. Mạnh: trực quan, tự bắt phi tuyến. Yếu: rất dễ quá khớp và kém ổn định.
 * **Random Forest:** Trung bình hàng trăm cây học trên mẫu *bootstrap* (lấy mẫu có hoàn lại) và tập biến ngẫu nhiên. Siêu tham số gồm số cây và số biến xét mỗi nút. Mạnh: giảm mạnh phương sai, ít nhạy siêu tham số. Yếu: khó diễn giải, *ngoại suy* (extrapolation) kém.
-* **Gradient Boosting (XGBoost, LightGBM):** Xây cây tuần tự theo gradient âm hàm mất mát (với MSE chính là phần dư). Siêu tham số gồm tốc độ học, số cây, độ sâu và hình phạt. Mạnh: thường chính xác nhất trên dữ liệu dạng bảng. Yếu: nhiều siêu tham số, dễ quá khớp khi mẫu nhỏ.
+* **Gradient Boosting (XGBoost, LightGBM):** Xây cây tuần tự theo gradient âm hàm mất mát (với MSE chính là phần dư). Siêu tham số gồm tốc độ học, số cây, độ sâu và hình phạt. Mạnh: thường rất chính xác trên dữ liệu dòng–cột. Yếu: nhiều siêu tham số, dễ quá khớp khi mẫu nhỏ.
 
 **Giả định cốt lõi**
 
 * **Đánh đổi độ chệch – phương sai (bias-variance tradeoff):** Sai số bình phương kỳ vọng ngoài mẫu gồm bình phương độ chệch, phương sai và nhiễu bất khả kháng. Mô hình quá phức tạp sẽ học thuộc cả nhiễu.
 * **Chia dữ liệu chuẩn:** Tập `train` để học tham số; `validation` để chọn mô hình và siêu tham số; `test` giữ kín, chỉ dùng một lần.
-* **Không rò rỉ dữ liệu (data leakage):** Chuẩn hóa, điền khuyết, chọn biến hay lấy mẫu lại đều phải làm riêng trên tập `train`. Nếu rò rỉ từ `test`, kết quả chỉ đẹp giả tạo.
+* **Không rò rỉ dữ liệu (data leakage):** Học thông số chuẩn hóa, điền khuyết, chọn biến trên phần `train`, rồi áp nguyên thông số đó cho `validation` và `test`. Khi xác thực chéo, bạn phải làm lại trong từng fold và nên gói bằng `Pipeline`. Lấy mẫu lại chỉ thực hiện trên phần `train`. Nếu rò rỉ từ `test`, kết quả chỉ đẹp giả tạo.
 * **Tôn trọng cấu trúc dữ liệu:** Chuỗi thời gian không xáo trộn mà dùng cửa sổ mở rộng hoặc trượt. Dữ liệu nhóm (nhiều giao dịch cùng khách) phải chia theo nhóm (`GroupKFold`).
 
 | Kiểm định | Kiểm tra điều gì | Vì sao cần |
@@ -427,7 +435,7 @@ Với dữ liệu mất cân bằng (gian lận chỉ `1%`), đoán toàn bộ "
 
 Nhóm này nối suy luận nhân quả (2.5) với học máy (2.6). Ví dụ: hoàn tiền tăng giao dịch bao nhiêu khi kiểm soát hàng trăm đặc điểm khách hàng? Không thể đưa thẳng ML vào vì chính quy hóa cố ý tạo chệch, làm `θ̂` chệch và khoảng tin cậy sai.
 
-* **Double/Debiased ML (DML)** ([Chernozhukov et al., 2018](https://doi.org/10.1111/ectj.12097)): Mở rộng định lý Frisch-Waugh-Lovell trong OLS qua ba bước cho mô hình tuyến tính từng phần. Bước 1: dùng ML dự báo `Y` từ `X`, lấy phần dư `Ỹ`. Bước 2: dùng ML dự báo `D` từ `X`, lấy phần dư `D̃`. Bước 3: hồi quy `Ỹ` theo `D̃` để nhận `θ̂`. Khi `D` nhị phân và tác động dị biệt theo `X`, DML dùng hàm điểm `AIPW` (*doubly robust*) ước lượng `ATE`.
+* **Double/Debiased ML (DML)** ([Chernozhukov et al., 2018](https://doi.org/10.1111/ectj.12097)): Mở rộng định lý Frisch-Waugh-Lovell trong OLS qua ba bước cho mô hình tuyến tính từng phần. Bước 1: dùng ML dự báo `Y` từ `X`, lấy phần dư `Ỹ`. Bước 2: dùng ML dự báo `D` từ `X`, lấy phần dư `D̃`. Bước 3: hồi quy `Ỹ` theo `D̃` để nhận `θ̂`. Khi `D` nhị phân và tác động dị biệt theo `X`, DML dùng hàm điểm `AIPW` để ước lượng `ATE`. Hàm này *doubly robust*: vẫn đúng nếu một trong hai mô hình phụ đúng.
 * **Causal Forest** ([Wager & Athey, 2018](https://doi.org/10.1080/01621459.2017.1319839); [Athey, Tibshirani & Wager, 2019](https://doi.org/10.1214/18-aos1709)): Ước lượng *tác động nhân quả có điều kiện* (`CATE`), thay đổi theo từng đối tượng. Cây chia nhánh để tách nhóm có tác động khác nhau chứ không dự báo `Y`. Tính *trung thực* (honesty) dùng *lấy mẫu con không hoàn lại* (subsampling): một nửa chia nhánh, nửa kia ước lượng trong lá.
 
 **Giả định cốt lõi**
@@ -507,10 +515,12 @@ Vì EFA giả định biến quan sát là hệ quả của nhân tố tiềm �
 
 **Mô hình tiêu biểu**
 
-Khái niệm ẩn được đo gián tiếp qua nhiều câu hỏi (*chỉ báo*, indicator). Nếu lấy trung bình câu hỏi rồi chạy OLS, sai số đo gây *chệch suy giảm* (attenuation bias, kéo hệ số về `0`). Ví dụ điển hình là mô hình TAM hay UTAUT2 (hữu ích cảm nhận, dễ sử dụng, ảnh hưởng xã hội).
+Khái niệm ẩn được đo gián tiếp qua nhiều câu hỏi (*chỉ báo*, indicator). Ví dụ điển hình là TAM (mô hình chấp nhận công nghệ) hay UTAUT2 (bản mở rộng cho người tiêu dùng). Các khái niệm thường gồm hữu ích cảm nhận, dễ sử dụng và ảnh hưởng xã hội.
+
+Nếu lấy trung bình câu hỏi rồi chạy OLS, sai số đo gây *chệch suy giảm* (attenuation bias, thường kéo hệ số về `0`). CB-SEM hiệu chỉnh sai số đo, còn PLS-SEM thường không hiệu chỉnh hết. Bản PLSc (consistent PLS) mới sửa điểm này cho thang đo *dạng kết quả* (reflective).
 
 * **CB-SEM (dựa trên hiệp phương sai):** Ước lượng sao cho ma trận hiệp phương sai mô hình khớp dữ liệu. Dùng khi *kiểm định* lý thuyết đã có, mẫu lớn, dữ liệu gần chuẩn.
-* **PLS-SEM (dựa trên phương sai):** Tối đa hóa phần giải thích của biến nội sinh. Dùng khi *khám phá* hoặc dự báo, mô hình phức tạp, mẫu nhỏ–vừa, hay có thang đo *dạng nguyên nhân* (formative).
+* **PLS-SEM (dựa trên phương sai):** Tối đa hóa phần giải thích của biến nội sinh. Dùng khi *khám phá* hoặc dự báo, mô hình phức tạp, hay có thang đo *dạng nguyên nhân* (formative). Mẫu nhỏ không phải lý do đủ để chọn PLS-SEM.
 
 **Giả định cốt lõi**
 
@@ -559,22 +569,23 @@ Nên dùng `PLSpredict` (Shmueli et al., 2019). Chỉ số `Q²` từ blindfoldi
 
 **Giả định cốt lõi**
 
-* **Quy mô và dạng dữ liệu:** Chỉ đáng dùng khi dữ liệu đủ lớn hoặc phi cấu trúc. Không phù hợp với bảng dữ liệu nhỏ–vừa hay chuỗi vĩ mô ngắn (vài chục đến vài trăm quan sát).
+* **Quy mô và dạng dữ liệu:** Chỉ đáng dùng khi dữ liệu đủ lớn hoặc phi cấu trúc. Mạng nơ-ron tự huấn luyện không phù hợp với bảng dòng–cột nhỏ–vừa hay chuỗi vĩ mô ngắn (vài chục đến vài trăm quan sát).
 * **Không dùng cho giải thích cơ chế:** Học sâu tối ưu dự báo, không phục vụ suy luận cơ chế kinh tế.
 * **Phức tạp hơn chưa chắc tốt hơn:** Cuộc thi M4 (100.000 chuỗi đơn biến, không biến ngoại sinh) cho thấy ML thuần thua thống kê. Mô hình thắng là lai làm mượt hàm mũ với mạng nơ-ron. Ngược lại, ở cuộc thi M5 (chuỗi bán lẻ phân cấp có biến ngoại sinh), `LightGBM` dẫn đầu.
+* **Ngoại lệ mới trên bảng dòng–cột nhỏ:** TabPFN là một *mô hình nền tảng* (foundation model), tức đã huấn luyện sẵn. Nhóm tác giả báo cáo nó thắng cây tăng cường trên bảng tới 10.000 dòng ([Hollmann et al., 2025](https://doi.org/10.1038/s41586-024-08328-6)). Vì vậy, lời khuyên "ưu tiên `XGBoost`" chủ yếu đúng khi so với mạng nơ-ron tự huấn luyện từ đầu.
 
 | Kiểm định | Kiểm tra điều gì | Vì sao cần |
 | :--- | :--- | :--- |
 | So với *dự báo ngây thơ* (kỳ sau bằng kỳ trước) | Mô hình có thắng mốc đơn giản nhất không | Nhiều chuỗi kinh tế gần *bước ngẫu nhiên* (random walk); không thắng mốc này là vô dụng. |
 | So với `ARIMA`, `ETS` | Chuẩn mực mạnh cho chuỗi đơn biến có mùa vụ | Đảm bảo độ phức tạp của học sâu đem lại lợi ích thực chất. |
-| So với `XGBoost`, `LightGBM` | Chuẩn mực mạnh cho dữ liệu dạng bảng | Hai mô hình này thường nhanh và chính xác hơn học sâu trên dữ liệu có cấu trúc. |
+| So với `XGBoost`, `LightGBM` | Chuẩn mực mạnh cho dữ liệu dòng–cột | Hai mô hình này thường nhanh và chính xác hơn mạng nơ-ron tự huấn luyện từ đầu. Nên so thêm với mô hình nền tảng như TabPFN khi bảng nhỏ. |
 | Kiểm định `Diebold-Mariano` (mục 2.4) | Chênh lệch sai số chuỗi thời gian có ý nghĩa không | Phân biệt học sâu thắng thật hay chỉ do ngẫu nhiên. |
 | Chỉ số trên tập `test` (`RMSE`, `F1`, `AUC`) | Hiệu năng ngoài mẫu cho văn bản, ảnh hay chuỗi | So sánh công bằng với *mô hình nền* (baseline) trên dữ liệu chưa từng thấy. |
 
-**Lỗi thường gặp:** (1) Tin rằng học sâu luôn thắng `XGBoost` hay thống kê trên dữ liệu bảng nhỏ và chuỗi vĩ mô ngắn. (2) Bỏ qua bước so sánh với *mô hình nền*, tốn công xây mô hình thua cả dự báo ngây thơ. (3) Dùng mạng nơ-ron khi mục tiêu là giải thích cơ chế kinh tế.
+**Lỗi thường gặp:** (1) Tin rằng mạng nơ-ron tự huấn luyện luôn thắng `XGBoost` hay thống kê trên bảng dòng–cột nhỏ và chuỗi vĩ mô ngắn. (2) Bỏ qua bước so sánh với *mô hình nền*, tốn công xây mô hình thua cả dự báo ngây thơ. (3) Dùng mạng nơ-ron khi mục tiêu là giải thích cơ chế kinh tế.
 {: .notice--warning}
 
-**Đọc thêm:** [Makridakis, Spiliotis & Assimakopoulos (2018)](https://doi.org/10.1016/j.ijforecast.2018.06.001); [Makridakis, Spiliotis & Assimakopoulos (2022)](https://doi.org/10.1016/j.ijforecast.2021.11.013). Giáo trình nền: Goodfellow, Bengio & Courville, *Deep Learning* (bản miễn phí trực tuyến).
+**Đọc thêm:** [Makridakis, Spiliotis & Assimakopoulos (2018)](https://doi.org/10.1016/j.ijforecast.2018.06.001); [Makridakis, Spiliotis & Assimakopoulos (2022)](https://doi.org/10.1016/j.ijforecast.2021.11.013); [Hollmann et al. (2025)](https://doi.org/10.1038/s41586-024-08328-6). Giáo trình nền: Goodfellow, Bengio & Courville, *Deep Learning* (bản miễn phí trực tuyến).
 
 **Từ khóa:** học sâu, deep learning, BERT, PhoBERT, CNN, LSTM, Transformer, baseline, M4 competition, Diebold-Mariano.
 
@@ -599,7 +610,7 @@ Khi có dữ liệu trong tay, hãy đi qua bốn câu hỏi ở Phần 1 để 
 | Dữ liệu bảng (nhiều đối tượng qua nhiều kỳ) | 2.3 | FE, RE, System GMM | `F` test, Breusch-Pagan LM, Hausman; Wooldridge, modified Wald, Pesaran CD; AR(1), AR(2), Hansen, số biến công cụ |
 | Chuỗi thời gian (một hoặc vài biến) | 2.4 | ARIMA, VAR, VECM, ARDL, GARCH | ADF và KPSS, Ljung-Box, điều kiện ổn định VAR, Johansen hoặc bounds test, ARCH-LM, Diebold-Mariano |
 | Đánh giá tác động chính sách, khuyến mãi | 2.5 | IV, DiD, RDD, PSM, Synthetic Control | `F` giai đoạn 1, Sargan/Hansen; event study; McCrary; common support và cân bằng biến nền; placebo |
-| Dự báo trên *dữ liệu dạng bảng lớn* (tabular) | 2.6 | LASSO, Random Forest, XGBoost | Cross-validation; RMSE hoặc AUC ngoài mẫu; so với *mô hình nền* (baseline) |
+| Dự báo trên *dữ liệu dòng–cột lớn* (tabular) | 2.6 | LASSO, Random Forest, XGBoost | Cross-validation; RMSE hoặc AUC ngoài mẫu; so với *mô hình nền* (baseline) |
 | Tác động nhân quả với nhiều biến kiểm soát, tác động dị biệt | 2.7 | Double ML, Causal Forest | Overlap; kiểm định hiệu chuẩn |
 | Không có `Y`, cần phân khúc hoặc giảm chiều | 2.8 | K-means, phân cụm thứ bậc, PCA, EFA | Silhouette, gap statistic; KMO, Bartlett |
 | Khảo sát thang đo Likert, khái niệm tiềm ẩn | 2.9 | PLS-SEM, CB-SEM | Outer loading, alpha, CR, AVE, HTMT; VIF, bootstrap, `R²`, `f²`, `Q²` hoặc PLSpredict; CB-SEM thêm CFI, RMSEA, SRMR |
@@ -621,7 +632,7 @@ Hầu hết ngộ nhận đều xuất phát từ một lỗi gốc: dùng công
 | "Event study không lệch trước nên xu hướng song song đã chứng minh" → Xu hướng sau can thiệp không kiểm định trực tiếp được; kiểm tra trước chỉ mang tính gián tiếp. | 2.5 |
 | "Nhiều số `0` là phải chạy Tobit hay zero-inflated" → Cần xem cơ chế sinh số `0`; Negative Binomial hoặc mô hình hai phần thường hợp hơn. | 2.2 |
 | "SEM chứng minh nhân quả" → SEM trên dữ liệu cắt ngang chỉ kiểm tra mức khớp lý thuyết, không tự loại trừ nhiễu ẩn. | 2.9 |
-| "Deep learning lúc nào cũng mạnh hơn" → Trên dữ liệu kinh tế dạng bảng và chuỗi ngắn, thống kê và XGBoost thường thắng. | 2.10 |
+| "Deep learning lúc nào cũng mạnh hơn" → Trên dữ liệu dòng–cột (tabular) và chuỗi ngắn, thống kê và XGBoost thường thắng mạng nơ-ron tự huấn luyện. Mô hình huấn luyện sẵn như TabPFN là ngoại lệ đáng thử. | 2.10 |
 
 ## Phần 5. Lộ trình đọc và tự kiểm tra
 
@@ -646,15 +657,15 @@ Mở từng câu khi bạn có thể tự giải thích bằng lời của mình
 </details>
 
 <details markdown="1"><summary>2. Vì sao mỗi nhóm mô hình lại có một bộ kiểm định riêng?</summary>
-Mỗi mô hình là một tập giả định. Bộ kiểm định chính là các giả định đó được viết thành giả thuyết thống kê để xem chúng có đứng vững trên dữ liệu thật hay không.
+Mỗi mô hình là một tập giả định. Bộ kiểm định là phần giả định kiểm tra được, viết thành giả thuyết thống kê. Phần không kiểm tra trực tiếp được, như ngoại sinh, phải dựa vào thiết kế nghiên cứu.
 </details>
 
 <details markdown="1"><summary>3. Có ba loại kiểm định nào? Cách đọc `p-value` trong kiểm định chẩn đoán ra sao?</summary>
-Gồm kiểm định giả thuyết về tham số (`t`, `F`, Wald/LR/LM), kiểm định chẩn đoán giả định (Breusch-Pagan, ADF, Hansen...) và kiểm định lựa chọn mô hình (Hausman, Vuong). Trong chẩn đoán, `H₀` thường là giả định đúng nên `p < 0,05` báo hiệu vi phạm; `p ≥ 0,05` chỉ là chưa đủ bằng chứng bác bỏ (ADF và Phillips-Perron đặt ngược `H₀` là không dừng).
+Gồm kiểm định giả thuyết về tham số (`t`, `F`, Wald/LR/LM), kiểm định chẩn đoán giả định (Breusch-Pagan, ADF, Hansen...) và kiểm định lựa chọn mô hình (Hausman, Vuong). Trong chẩn đoán, `H₀` thường là giả định đúng nên `p < 0,05` báo hiệu vi phạm. Còn `p ≥ 0,05` chỉ là chưa đủ bằng chứng bác bỏ (ADF và Phillips-Perron đặt ngược `H₀` là không dừng).
 </details>
 
 <details markdown="1"><summary>4. Giả định nào của OLS khi vi phạm làm hỏng `β̂`, giả định nào chỉ làm hỏng sai số chuẩn?</summary>
-Sai dạng hàm và nội sinh (`E(u|X) ≠ 0`) làm `β̂` chệch và không vững. Phương sai sai số thay đổi và tự tương quan (khi không có biến trễ của `Y`) chủ yếu làm hỏng sai số chuẩn; riêng tự tương quan kèm biến trễ `Y` sẽ làm `β̂` chệch.
+Sai dạng hàm và nội sinh (`E(u|X) ≠ 0`) làm `β̂` chệch và không vững. Phương sai sai số thay đổi và tự tương quan (khi không có biến trễ của `Y`) chủ yếu làm hỏng sai số chuẩn. Riêng tự tương quan kèm biến trễ `Y` sẽ làm `β̂` chệch.
 </details>
 
 <details markdown="1"><summary>5. Vì sao `Y` nhị phân, đếm và sống sót cần MLE? Diễn giải hệ số của chúng thế nào?</summary>
@@ -666,11 +677,11 @@ OLS có thể dự báo xác suất ngoài `[0, 1]`, số đếm âm hoặc bỏ
 </details>
 
 <details markdown="1"><summary>7. Nickell bias là gì và cần báo cáo bốn điều gì sau khi chạy GMM?</summary>
-Khi thêm biến trễ `Yᵢ,ₜ₋₁` vào FE, phép trừ trung bình tạo tương quan giữa biến trễ và sai số (bậc `1/T`), gọi là *Nickell bias*. Sau GMM cần báo cáo: AR(1) (kỳ vọng bác bỏ), AR(2) (kỳ vọng không bác bỏ), Hansen (ưu tiên hơn Sargan, kỳ vọng không bác bỏ) và số biến công cụ (giữ nhỏ hơn `N`, dùng `collapse`).
+Khi thêm biến trễ `Yᵢ,ₜ₋₁` vào FE, phép trừ trung bình tạo tương quan giữa biến trễ và sai số (bậc `1/T`), gọi là *Nickell bias*. Sau GMM cần báo cáo AR(1) (kỳ vọng bác bỏ) và AR(2) (kỳ vọng không bác bỏ). Báo cáo thêm Hansen (ưu tiên hơn Sargan, kỳ vọng không bác bỏ) và số biến công cụ (giữ nhỏ hơn `N`, dùng `collapse`).
 </details>
 
 <details markdown="1"><summary>8. Hồi quy giả mạo là gì? Vì sao nên chạy cả ADF lẫn KPSS?</summary>
-*Hồi quy giả mạo* (spurious regression) xảy ra khi hồi quy hai chuỗi không dừng chỉ cùng xu hướng, tạo `R²` cao và `p-value` nhỏ giả tạo. Nên chạy cả ADF (`H₀`: không dừng) và KPSS (`H₀`: dừng) để kiểm chứng chéo; nếu mâu thuẫn có thể do dừng quanh xu hướng, đứt gãy hoặc mẫu ngắn.
+*Hồi quy giả mạo* (spurious regression) xảy ra khi hồi quy hai chuỗi không dừng và không đồng liên kết, kể cả khi chúng độc lập với nhau. Kết quả là `R²` cao và `p-value` nhỏ giả tạo. Nên chạy cả ADF (`H₀`: không dừng) và KPSS (`H₀`: dừng) để kiểm chứng chéo; nếu mâu thuẫn có thể do dừng quanh xu hướng, đứt gãy hoặc mẫu ngắn.
 </details>
 
 <details markdown="1"><summary>9. Phân biệt đồng liên kết với tương quan, và Granger causality với nhân quả.</summary>
@@ -686,15 +697,15 @@ IV: kiểm tra độ mạnh `Z` qua `F` giai đoạn 1; độc lập và loại 
 </details>
 
 <details markdown="1"><summary>12. Vì sao học máy dùng đánh giá ngoài mẫu thay cho `p-value`, và làm sao tránh rò rỉ dữ liệu?</summary>
-Mô hình ML có nhiều biến, quan hệ phi tuyến và không có công thức sai số chuẩn cổ điển; khớp tốt trong mẫu dễ gây quá khớp. Để tránh *rò rỉ dữ liệu* (data leakage), hãy chia `train/validation/test` trước rồi mới chuẩn hóa, điền khuyết, chọn biến hay lấy mẫu lại trên `train`.
+Mô hình ML có nhiều biến, quan hệ phi tuyến và không có công thức sai số chuẩn cổ điển; khớp tốt trong mẫu dễ gây quá khớp. Để tránh *rò rỉ dữ liệu* (data leakage), hãy chia dữ liệu trước. Các bước chuẩn hóa, điền khuyết, chọn biến chỉ học thông số trên phần `train`, rồi áp nguyên thông số đó cho phần còn lại. Khi xác thực chéo, làm lại việc này trong từng fold bằng `Pipeline`.
 </details>
 
 <details markdown="1"><summary>13. Vì sao SHAP không phải tác động nhân quả? Double ML sửa điểm yếu gì của ML thường?</summary>
-SHAP chỉ tách đóng góp của từng biến vào dự báo của mô hình, kể cả khi biến đó chỉ đi cùng một yếu tố ẩn. Double ML dùng *trực giao Neyman* (lấy phần dư cả `Y` và `D`) cùng *khớp chéo* (cross-fitting) để khử chệch do hình phạt của ML, giữ suy luận hợp lệ cho tham số nhân quả khi không có nhiễu ẩn.
+SHAP chỉ tách đóng góp của từng biến vào dự báo của mô hình, kể cả khi biến đó chỉ đi cùng một yếu tố ẩn. Double ML dùng *trực giao Neyman* (lấy phần dư cả `Y` và `D`) cùng *khớp chéo* (cross-fitting) để khử chệch do hình phạt của ML. Nhờ đó suy luận vẫn hợp lệ cho tham số nhân quả, miễn là không có nhiễu ẩn.
 </details>
 
 <details markdown="1"><summary>14. Phân biệt PCA với EFA, và CB-SEM với PLS-SEM.</summary>
-PCA nén toàn bộ phương sai thành ít chỉ số; EFA chỉ phân tích phương sai chung để tìm khái niệm ẩn sau bảng hỏi. CB-SEM (hiệp phương sai) hợp kiểm định lý thuyết với mẫu lớn gần chuẩn; PLS-SEM (phương sai) hợp khám phá, dự báo, mô hình phức tạp, mẫu nhỏ–vừa hoặc thang đo *formative*.
+PCA nén toàn bộ phương sai thành ít chỉ số; EFA chỉ phân tích phương sai chung để tìm khái niệm ẩn sau bảng hỏi. CB-SEM (hiệp phương sai) hợp kiểm định lý thuyết với mẫu lớn gần chuẩn. PLS-SEM (phương sai) hợp khám phá, dự báo, mô hình phức tạp hoặc thang đo *formative*. CB-SEM hiệu chỉnh sai số đo; PLS-SEM thường cần bản PLSc để làm việc này.
 </details>
 
 <details markdown="1"><summary>15. Khi gặp một bài toán mới, làm sao dùng Phần 3 để định vị mô hình và kiểm định?</summary>
@@ -704,11 +715,11 @@ PCA nén toàn bộ phương sai thành ít chỉ số; EFA chỉ phân tích ph
 ## Tóm lại
 
 **1. Câu hỏi quyết định mô hình:** Xác định cần `β̂` (giải thích), `ŷ` (dự báo) hay cấu trúc trước khi chọn thuật toán.  
-**2. Mô hình là tập giả định:** Kiểm định tồn tại để kiểm tra các giả định đó có đứng vững trên dữ liệu thật hay không.  
+**2. Mô hình là tập giả định:** Kiểm định cho biết một phần giả định có đứng vững trên dữ liệu thật không. Giả định ngoại sinh thường phải bảo vệ bằng thiết kế và lập luận.  
 **3. Nội sinh nguy hiểm nhất:** Vi phạm này làm sai chính `β̂`; đổi sai số chuẩn hay thêm dữ liệu đều khó cứu được.  
 **4. Đánh giá đúng mục tiêu:** Giải thích dựa vào nhận dạng và độ vững; dự báo dựa vào sai số ngoài mẫu và so mô hình nền.  
 **5. Ngưỡng số chỉ là quy ước:** Các mốc như `p < 0,05`, `F > 10` hay `HTMT < 0,85` là quy ước thực hành, nên ghi rõ nguồn khi viết luận văn.  
-**6. Bẫy cần tránh:** Đọc `p < 0,05` hay SHAP thành nhân quả; coi `p ≥ 0,05` là giả định đúng; xử lý dữ liệu trước khi chia tập; chọn mô hình phức tạp mà chưa so với mô hình nền.
+**6. Bẫy cần tránh:** Đừng đọc `p < 0,05` hay SHAP thành nhân quả, và đừng coi `p ≥ 0,05` là giả định đúng. Đừng xử lý dữ liệu trước khi chia tập, hay chọn mô hình phức tạp khi chưa so với mô hình nền.
 {: .notice--success}
 
 ## Tài liệu tham khảo
@@ -751,6 +762,7 @@ Mọi bài báo dưới đây đều đã được đối chiếu trên OpenAlex
 * [Hausman (1978)](https://doi.org/10.2307/1913827) — mục 2.1, 2.3
 * [Hausman & McFadden (1984)](https://doi.org/10.2307/1910997) — mục 2.2
 * [Henseler, Ringle & Sarstedt (2015)](https://doi.org/10.1007/s11747-014-0403-8) — mục 2.9
+* [Hollmann et al. (2025)](https://doi.org/10.1038/s41586-024-08328-6) — mục 2.10
 * [Hosmer & Lemeshow (1980)](https://doi.org/10.1080/03610928008827941) — mục 2.2
 * [Hu & Bentler (1999)](https://doi.org/10.1080/10705519909540118) — mục 2.9
 * [Hyndman & Koehler (2006)](https://doi.org/10.1016/j.ijforecast.2006.03.001) — mục 2.4
