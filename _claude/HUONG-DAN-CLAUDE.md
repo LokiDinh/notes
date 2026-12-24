@@ -4,7 +4,7 @@
 > Khi cấu trúc, quy ước hay quy trình thay đổi, Claude cập nhật file này qua kết nối GitHub (repo `LokiDinh/notes`, nhánh `main`, đường dẫn `_claude/HUONG-DAN-CLAUDE.md`) và ghi ngày vào mục "Nhật ký thay đổi" cuối file.
 > Thư mục `_claude/` bắt đầu bằng dấu gạch dưới nên Jekyll bỏ qua, file không xuất hiện trên website.
 
-Cập nhật lần cuối: 22/12/2026 (thêm trang Trợ lý làm bài)
+Cập nhật lần cuối: 24/12/2026 (hình và mô phỏng cho bài bản đồ các nhóm mô hình)
 
 ---
 
@@ -46,7 +46,7 @@ Cập nhật lần cuối: 22/12/2026 (thêm trang Trợ lý làm bài)
     - `quy-trinh/`: sơ đồ quy trình project (data.js).
     - `kien-thuc/`: bài tổng hợp kiến thức (`_posts/2026-12-20-khdl-ung-dung-tong-hop.md`).
     - `chuyen-de/<slug>/`: các bài chuyên đề; mô phỏng ở `chuyen-de/<slug>/mo-phong/index.html`.
-  - `/notes/thong-ke-kinh-te/kien-thuc/cac-nhom-mo-hinh/`: bài bản đồ các nhóm mô hình (hình `assets/img/cay-chon-mo-hinh.svg`).
+  - `/notes/thong-ke-kinh-te/kien-thuc/cac-nhom-mo-hinh/`: bài bản đồ các nhóm mô hình (hình `assets/img/cay-chon-mo-hinh.svg` và `assets/img/nhom-mo-hinh/`; mô phỏng ở `mo-phong/noi-sinh/` và `mo-phong/hoi-quy-gia-mao/`).
 - Quiz: `tieng-anh/on-thi/*`, `tieng-phap/on-thi/phap-van-can-ban-3`.
 - `/notes/tro-ly-lam-bai/` (file `tro-ly-lam-bai.md`, có trên menu chính và mục "Khác"): **bộ quy tắc gốc để Claude + Gemini hỗ trợ làm bài tập trên lớp**, kèm các lệnh để người dùng sao chép. Nhánh quy tắc từng môn lưu ở `_claude/lam-bai/<mã môn>.md`; trang có bảng "Các nhánh đã có" cần cập nhật khi thêm nhánh.
 
@@ -265,3 +265,4 @@ Người dùng sẽ mở một cuộc trò chuyện mới trong project và cho 
 - 21/12/2026: thêm bộ kiểm định nội dung `_claude/KIEM-DINH.md` (brainstorm với Gemini): quy tắc diễn đạt cho người nền Hóa học/Marketing đưa vào Prompt 1 (5.3 bước 3), thêm bước 11 kiểm tra nhẹ sau mỗi bài, dòng trỏ ở mục 0, việc chờ ở mục 8.
 - 21/12/2026: kiểm định đầy đủ và sửa chuyên đề 2 KHDL (chuẩn hóa) theo KIEM-DINH; thêm 1 lỗi vào mục 7. Claude vẽ 2 hình cho chuyên đề 2 (khoảng cách trước/sau chuẩn hóa; histogram gốc, z-score, log), bỏ lược đồ Pipeline vì chuyên đề 5 đã có.
 - 22/12/2026: thêm trang `/tro-ly-lam-bai/` (bộ quy tắc gốc Claude + Gemini làm bài tập, nhánh theo môn ở `_claude/lam-bai/`) và mục menu "Trợ lý làm bài".
+- 24/12/2026: bài bản đồ các nhóm mô hình có 4 hình và 2 mô phỏng. Khung iframe của bài này tự cao theo nội dung bằng `onload="this.style.height=(this.contentDocument.documentElement.scrollHeight+30)+'px'"`, nên không bị cắt trên điện thoại; dùng được cho các bài sau. Yêu cầu gửi Gemini nên tránh chữ "giả mạo" (từng bị từ chối).
