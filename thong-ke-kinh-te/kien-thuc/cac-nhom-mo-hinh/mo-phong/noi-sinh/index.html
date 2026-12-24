@@ -49,12 +49,12 @@ button:hover{background:#f3f4f6}
     <div class="card">
       <svg id="scatter" viewBox="0 0 520 360" aria-label="Biểu đồ phân tán chi quảng cáo và doanh thu"></svg>
       <div class="leg">
-        <span><i class="sw" style="background:#fdba74"></i>Ngày thường (Z thấp)</span>
-        <span><i class="sw" style="background:#9a3412"></i>Mùa Tết (Z cao)</span>
+        <span><i class="sw" style="background:#fdba74"></i>Tuần thường</span>
+        <span><i class="sw" style="background:#9a3412"></i>Tuần gần Tết</span>
         <span style="color:#dc2626;font-weight:600">— Ước lượng</span>
         <span style="color:#2563eb;font-weight:600">- - Thật (dốc 2)</span>
       </div>
-      <svg id="ci" viewBox="0 0 520 92" aria-label="Trục ước lượng hệ số tác động và khoảng tin cậy 95%"></svg>
+      <svg id="ci" viewBox="0 0 520 112" aria-label="Trục ước lượng hệ số tác động và khoảng tin cậy 95%"></svg>
     </div>
 
     <div class="ctrl">
@@ -190,7 +190,7 @@ function hoiQuyKiemSoat(x,z,y){
     const msg=$('msg');
     if(ctrl){
       msg.className='note ok';
-      msg.textContent='Đã so sánh các tuần cùng mức mùa Tết nên ước lượng về quanh 2.';
+      msg.textContent='Đã so sánh các tuần cùng mức mùa Tết nên ước lượng không còn lệch hệ thống, dao động quanh 2.'+(n<=100?' Mẫu nhỏ nên từng lần còn dao động nhiều: thử đổi seed hoặc tăng số tuần.':'');
     }else if(g===0){
       msg.className='note ok';
       msg.textContent='Mùa Tết không đẩy quảng cáo nên bỏ sót nó không làm lệch.';
@@ -214,24 +214,27 @@ function hoiQuyKiemSoat(x,z,y){
     mx/=x.length;my/=y.length;
 
     const m=Math.min(x.length,300);
-    let xmin=0,xmax=22,ymin=30,ymax=120;
+    let xmin=0,xmax=20,ymin=40,ymax=100;
     for(let i=0;i<m;i++){
       if(x[i]<xmin)xmin=Math.floor(x[i]-1);
       if(x[i]>xmax)xmax=Math.ceil(x[i]+1);
       if(y[i]<ymin)ymin=Math.floor(y[i]-5);
       if(y[i]>ymax)ymax=Math.ceil(y[i]+5);
     }
+    xmin=Math.floor(xmin/5)*5;xmax=Math.ceil(xmax/5)*5;ymin=Math.floor(ymin/20)*20;ymax=Math.ceil(ymax/20)*20;
     const sx=v=>pl+(v-xmin)/(xmax-xmin)*pw;
     const sy=v=>pt+ph-(v-ymin)/(ymax-ymin)*ph;
 
     let out=`<rect x="${pl}" y="${pt}" width="${pw}" height="${ph}" fill="#fafafa" stroke="#e5e7eb"/>`;
-    for(let k=0;k<=4;k++){
-      const xv=xmin+(xmax-xmin)*k/4,xp=sx(xv);
-      const yv=ymin+(ymax-ymin)*k/4,yp=sy(yv);
+    for(let v=xmin;v<=xmax;v+=5){
+      const xp=sx(v);
       out+=`<line x1="${xp}" y1="${pt}" x2="${xp}" y2="${pt+ph}" stroke="#eef2f7"/>`;
+      out+=`<text x="${xp}" y="${pt+ph+16}" text-anchor="middle" font-size="13" fill="#4b5563">${fmt(v,0).replace('-','−')}</text>`;
+    }
+    for(let v=ymin;v<=ymax;v+=20){
+      const yp=sy(v);
       out+=`<line x1="${pl}" y1="${yp}" x2="${pl+pw}" y2="${yp}" stroke="#eef2f7"/>`;
-      out+=`<text x="${xp}" y="${pt+ph+16}" text-anchor="middle" font-size="12" fill="#4b5563">${fmt(xv,0)}</text>`;
-      out+=`<text x="${pl-8}" y="${yp+4}" text-anchor="end" font-size="12" fill="#4b5563">${fmt(yv,0)}</text>`;
+      out+=`<text x="${pl-8}" y="${yp+4}" text-anchor="end" font-size="13" fill="#4b5563">${fmt(v,0).replace('-','−')}</text>`;
     }
     for(let i=0;i<m;i++){
       out+=`<circle cx="${sx(x[i]).toFixed(1)}" cy="${sy(y[i]).toFixed(1)}" r="3.4" fill="${zColor(z[i])}" fill-opacity="0.82"/>`;
@@ -249,22 +252,22 @@ function hoiQuyKiemSoat(x,z,y){
   }
 
   function drawCI(res){
-    const W=520,H=92,pl=36,pr=20,y=46,pw=W-pl-pr;
+    const W=520,H=112,pl=36,pr=20,y=64,pw=W-pl-pr;
     const sx=v=>pl+clamp(v,0,5)/5*pw;
     let out=`<text x="${pl}" y="18" font-size="13" font-weight="600" fill="#1f2937">Ước lượng tác động quảng cáo (b) và KTC 95% trên trục 0–5</text>`;
     out+=`<line x1="${pl}" y1="${y}" x2="${pl+pw}" y2="${y}" stroke="#9ca3af" stroke-width="2"/>`;
     for(let k=0;k<=5;k++){
       const xp=sx(k);
       out+=`<line x1="${xp}" y1="${y-5}" x2="${xp}" y2="${y+5}" stroke="#6b7280"/>`;
-      out+=`<text x="${xp}" y="${y+22}" text-anchor="middle" font-size="12" fill="#4b5563">${k}</text>`;
+      out+=`<text x="${xp}" y="${y+22}" text-anchor="middle" font-size="13" fill="#4b5563">${k}</text>`;
     }
     const xt=sx(2);
     out+=`<line x1="${xt}" y1="${y-18}" x2="${xt}" y2="${y+12}" stroke="#2563eb" stroke-width="2.5"/>`;
-    out+=`<text x="${xt}" y="${y-22}" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">Thật = 2</text>`;
+    out+=`<text x="${xt}" y="${y-22}" text-anchor="middle" font-size="13" font-weight="700" fill="#2563eb">Thật = 2</text>`;
     const xlo=sx(res.lo),xhi=sx(res.hi),xb=sx(res.b);
     out+=`<line x1="${xlo}" y1="${y}" x2="${xhi}" y2="${y}" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round"/>`;
     out+=`<circle cx="${xb}" cy="${y}" r="5.5" fill="#dc2626"/>`;
-    out+=`<text x="${xb}" y="${y+36}" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">b = ${fmt(res.b,2)}</text>`;
+    out+=`<text x="${xb}" y="${y+36}" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">b = ${fmt(res.b,2)}</text>`;
     $('ci').innerHTML=out;
   }
 
