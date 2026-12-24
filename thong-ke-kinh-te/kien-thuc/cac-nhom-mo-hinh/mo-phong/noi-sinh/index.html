@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nội sinh do bỏ sót biến</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:12px;background:#fff;color:#1f2937;font:14px/1.45 system-ui,-apple-system,sans-serif;overflow-x:hidden}
+.wrap{max-width:980px;margin:0 auto}
+header{margin-bottom:10px}
+h1{margin:0 0 2px;font-size:18px}
+.sub{margin:0;color:#4b5563;font-size:14px}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:start}
+.card{border:1px solid #e5e7eb;border-radius:8px;padding:10px 12px;background:#fff}
+svg{display:block;width:100%;height:auto}
+.ctrl{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+label{font-weight:600}
+input[type=range]{width:100%;accent-color:#dc2626}
+.chk{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600}
+.chk input{width:16px;height:16px;accent-color:#2563eb}
+button{padding:6px 12px;border:1px solid #d1d5db;border-radius:6px;background:#f9fafb;color:#111827;font:600 14px system-ui,sans-serif;cursor:pointer}
+button:hover{background:#f3f4f6}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stat{background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;padding:6px 4px}
+.stat .k{font-size:14px;color:#4b5563}
+.stat .v{font-size:16px;font-weight:700;margin-top:2px}
+.v.red{color:#dc2626}.v.blue{color:#2563eb}
+.note{padding:8px 10px;border-left:4px solid #dc2626;background:#fef2f2;border-radius:4px;font-size:14px}
+.note.ok{border-color:#2563eb;background:#eff6ff}
+.takeaway{padding:8px 10px;border:1px solid #dbeafe;background:#f8fafc;border-radius:6px;font-size:14px}
+.takeaway b{display:block;margin-bottom:2px;color:#1e3a8a}
+.leg{display:flex;flex-wrap:wrap;gap:10px;font-size:14px;color:#374151;margin-top:4px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-2px;margin-right:4px}
+@media(max-width:480px){
+  .grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Nội sinh do bỏ sót biến: Quảng cáo &amp; Mùa Tết</h1>
+    <p class="sub">Khi mùa Tết vừa làm tăng doanh thu, vừa khiến cửa hàng chi mạnh tay hơn cho quảng cáo.</p>
+  </header>
+  <div class="grid">
+    <div class="card">
+      <svg id="scatter" viewBox="0 0 520 360" aria-label="Biểu đồ phân tán chi quảng cáo và doanh thu"></svg>
+      <div class="leg">
+        <span><i class="sw" style="background:#fdba74"></i>Ngày thường (Z thấp)</span>
+        <span><i class="sw" style="background:#9a3412"></i>Mùa Tết (Z cao)</span>
+        <span style="color:#dc2626;font-weight:600">— Ước lượng</span>
+        <span style="color:#2563eb;font-weight:600">- - Thật (dốc 2)</span>
+      </div>
+      <svg id="ci" viewBox="0 0 520 92" aria-label="Trục ước lượng hệ số tác động và khoảng tin cậy 95%"></svg>
+    </div>
+
+    <div class="ctrl">
+      <div class="card">
+        <div class="row"><label for="g">Mùa Tết đẩy quảng cáo mạnh tới đâu (g)</label><b id="gVal">2,0</b></div>
+        <input id="g" type="range" min="0" max="3" step="0.5" value="2">
+        <div class="row" style="margin-top:8px"><label for="n">Số tuần theo dõi (n)</label><b id="nVal">100</b></div>
+        <input id="n" type="range" min="0" max="4" step="1" value="1">
+        <div class="row" style="margin-top:10px">
+          <label class="chk"><input id="ctrl" type="checkbox">Đưa mùa Tết vào mô hình</label>
+          <button id="seedBtn" type="button">Đổi seed (<span id="seedVal">1</span>)</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="k">b ước lượng</div><div class="v red" id="bVal">—</div></div>
+        <div class="stat"><div class="k">KTC 95%</div><div class="v" id="ciVal">—</div></div>
+        <div class="stat"><div class="k">Giá trị thật</div><div class="v blue">2,00</div></div>
+      </div>
+
+      <div id="msg" class="note"></div>
+
+      <div class="takeaway">
+        <b>Điều cần thấy</b>
+        Tăng cỡ mẫu làm ước lượng chắc chắn hơn, không làm nó đúng hơn. Chỉ đưa biến bị bỏ sót vào, hoặc đổi thiết kế nghiên cứu, mới chữa được.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function mulberry32(seed){
+  let a=seed>>>0;
+  return function(){
+    a|=0;a=a+0x6D2B79F5|0;
+    let t=Math.imul(a^a>>>15,1|a);
+    t=t+Math.imul(t^t>>>7,61|t)^t;
+    return((t^t>>>14)>>>0)/4294967296;
+  };
+}
+
+function sinhDuLieu(n,g,seed){
+  const rng=mulberry32(seed);
+  const randn=()=>{
+    let u=0,v=0;
+    while(u===0)u=rng();
+    while(v===0)v=rng();
+    return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);
+  };
+  const x=new Array(n),y=new Array(n),z=new Array(n);
+  for(let i=0;i<n;i++){
+    const zi=randn();
+    const xi=10+g*zi+3*randn();
+    const yi=50+2*xi+6*zi+6*randn();
+    z[i]=zi;x[i]=xi;y[i]=yi;
+  }
+  return{x,y,z};
+}
+
+function hoiQuy(x,y){
+  const n=x.length;
+  let mx=0,my=0;
+  for(let i=0;i<n;i++){mx+=x[i];my+=y[i];}
+  mx/=n;my/=n;
+  let sxx=0,sxy=0;
+  for(let i=0;i<n;i++){
+    const dx=x[i]-mx,dy=y[i]-my;
+    sxx+=dx*dx;sxy+=dx*dy;
+  }
+  const b=sxy/sxx;
+  const a=my-b*mx;
+  let rss=0;
+  for(let i=0;i<n;i++){
+    const e=y[i]-(a+b*x[i]);
+    rss+=e*e;
+  }
+  const se=Math.sqrt((rss/(n-2))/sxx);
+  return{a,b,se,lo:b-1.96*se,hi:b+1.96*se};
+}
+
+function hoiQuyKiemSoat(x,z,y){
+  const n=x.length;
+  let mx=0,mz=0,my=0;
+  for(let i=0;i<n;i++){mx+=x[i];mz+=z[i];my+=y[i];}
+  mx/=n;mz/=n;my/=n;
+  let sxx=0,szz=0,sxz=0,sxy=0,szy=0;
+  for(let i=0;i<n;i++){
+    const dx=x[i]-mx,dz=z[i]-mz,dy=y[i]-my;
+    sxx+=dx*dx;szz+=dz*dz;sxz+=dx*dz;
+    sxy+=dx*dy;szy+=dz*dy;
+  }
+  const D=sxx*szz-sxz*sxz;
+  const b=(szz*sxy-sxz*szy)/D;
+  const c=(sxx*szy-sxz*sxy)/D;
+  let rss=0;
+  for(let i=0;i<n;i++){
+    const e=(y[i]-my)-b*(x[i]-mx)-c*(z[i]-mz);
+    rss+=e*e;
+  }
+  const s2=rss/(n-3);
+  const se=Math.sqrt(s2*szz/D);
+  return{b,se,lo:b-1.96*se,hi:b+1.96*se};
+}
+
+(function(){
+  const NS=[30,100,300,1000,3000];
+  let seed=1;
+  const $=id=>document.getElementById(id);
+  const fmt=(v,d=2)=>v.toFixed(d).replace('.',',');
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const zColor=z=>{
+    const t=clamp((z+2.2)/4.4,0,1);
+    const r=Math.round(253+(154-253)*t);
+    const g=Math.round(186+(52-186)*t);
+    const b=Math.round(116+(18-116)*t);
+    return`rgb(${r},${g},${b})`;
+  };
+
+  function render(){
+    const g=parseFloat($('g').value);
+    const n=NS[parseInt($('n').value,10)];
+    const ctrl=$('ctrl').checked;
+    $('gVal').textContent=fmt(g,1);
+    $('nVal').textContent=n;
+    $('seedVal').textContent=seed;
+
+    const {x,y,z}=sinhDuLieu(n,g,seed);
+    const res=ctrl?hoiQuyKiemSoat(x,z,y):hoiQuy(x,y);
+
+    $('bVal').textContent=fmt(res.b,2);
+    $('ciVal').textContent=`[${fmt(res.lo,2)}; ${fmt(res.hi,2)}]`;
+
+    const msg=$('msg');
+    if(ctrl){
+      msg.className='note ok';
+      msg.textContent='Đã so sánh các tuần cùng mức mùa Tết nên ước lượng về quanh 2.';
+    }else if(g===0){
+      msg.className='note ok';
+      msg.textContent='Mùa Tết không đẩy quảng cáo nên bỏ sót nó không làm lệch.';
+    }else if(g>0&&n>=1000){
+      msg.className='note';
+      msg.textContent='Mẫu lớn chỉ làm khoảng tin cậy hẹp lại quanh con số sai.';
+    }else{
+      msg.className='note';
+      msg.textContent='Một phần công của mùa Tết bị tính cho quảng cáo.';
+    }
+
+    drawScatter(x,y,z,res.b);
+    drawCI(res);
+  }
+
+  function drawScatter(x,y,z,b){
+    const W=520,H=360,pl=56,pr=16,pt=14,pb=44;
+    const pw=W-pl-pr,ph=H-pt-pb;
+    let mx=0,my=0;
+    for(let i=0;i<x.length;i++){mx+=x[i];my+=y[i];}
+    mx/=x.length;my/=y.length;
+
+    const m=Math.min(x.length,300);
+    let xmin=0,xmax=22,ymin=30,ymax=120;
+    for(let i=0;i<m;i++){
+      if(x[i]<xmin)xmin=Math.floor(x[i]-1);
+      if(x[i]>xmax)xmax=Math.ceil(x[i]+1);
+      if(y[i]<ymin)ymin=Math.floor(y[i]-5);
+      if(y[i]>ymax)ymax=Math.ceil(y[i]+5);
+    }
+    const sx=v=>pl+(v-xmin)/(xmax-xmin)*pw;
+    const sy=v=>pt+ph-(v-ymin)/(ymax-ymin)*ph;
+
+    let out=`<rect x="${pl}" y="${pt}" width="${pw}" height="${ph}" fill="#fafafa" stroke="#e5e7eb"/>`;
+    for(let k=0;k<=4;k++){
+      const xv=xmin+(xmax-xmin)*k/4,xp=sx(xv);
+      const yv=ymin+(ymax-ymin)*k/4,yp=sy(yv);
+      out+=`<line x1="${xp}" y1="${pt}" x2="${xp}" y2="${pt+ph}" stroke="#eef2f7"/>`;
+      out+=`<line x1="${pl}" y1="${yp}" x2="${pl+pw}" y2="${yp}" stroke="#eef2f7"/>`;
+      out+=`<text x="${xp}" y="${pt+ph+16}" text-anchor="middle" font-size="12" fill="#4b5563">${fmt(xv,0)}</text>`;
+      out+=`<text x="${pl-8}" y="${yp+4}" text-anchor="end" font-size="12" fill="#4b5563">${fmt(yv,0)}</text>`;
+    }
+    for(let i=0;i<m;i++){
+      out+=`<circle cx="${sx(x[i]).toFixed(1)}" cy="${sy(y[i]).toFixed(1)}" r="3.4" fill="${zColor(z[i])}" fill-opacity="0.82"/>`;
+    }
+    const linePath=(slope,col,dash)=>{
+      const y1=my+slope*(xmin-mx),y2=my+slope*(xmax-mx);
+      return`<line x1="${sx(xmin)}" y1="${sy(y1)}" x2="${sx(xmax)}" y2="${sy(y2)}" stroke="${col}" stroke-width="2.4"${dash?` stroke-dasharray="${dash}"`:''} clip-path="url(#cp)"/>`;
+    };
+    out=`<defs><clipPath id="cp"><rect x="${pl}" y="${pt}" width="${pw}" height="${ph}"/></clipPath></defs>`+out;
+    out+=linePath(2,'#2563eb','6 4');
+    out+=linePath(b,'#dc2626','');
+    out+=`<text x="${pl+pw/2}" y="${H-6}" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2937">Chi quảng cáo (triệu đồng/tuần)</text>`;
+    out+=`<text x="16" y="${pt+ph/2}" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2937" transform="rotate(-90 16 ${pt+ph/2})">Doanh thu (triệu đồng/tuần)</text>`;
+    $('scatter').innerHTML=out;
+  }
+
+  function drawCI(res){
+    const W=520,H=92,pl=36,pr=20,y=46,pw=W-pl-pr;
+    const sx=v=>pl+clamp(v,0,5)/5*pw;
+    let out=`<text x="${pl}" y="18" font-size="13" font-weight="600" fill="#1f2937">Ước lượng tác động quảng cáo (b) và KTC 95% trên trục 0–5</text>`;
+    out+=`<line x1="${pl}" y1="${y}" x2="${pl+pw}" y2="${y}" stroke="#9ca3af" stroke-width="2"/>`;
+    for(let k=0;k<=5;k++){
+      const xp=sx(k);
+      out+=`<line x1="${xp}" y1="${y-5}" x2="${xp}" y2="${y+5}" stroke="#6b7280"/>`;
+      out+=`<text x="${xp}" y="${y+22}" text-anchor="middle" font-size="12" fill="#4b5563">${k}</text>`;
+    }
+    const xt=sx(2);
+    out+=`<line x1="${xt}" y1="${y-18}" x2="${xt}" y2="${y+12}" stroke="#2563eb" stroke-width="2.5"/>`;
+    out+=`<text x="${xt}" y="${y-22}" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">Thật = 2</text>`;
+    const xlo=sx(res.lo),xhi=sx(res.hi),xb=sx(res.b);
+    out+=`<line x1="${xlo}" y1="${y}" x2="${xhi}" y2="${y}" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round"/>`;
+    out+=`<circle cx="${xb}" cy="${y}" r="5.5" fill="#dc2626"/>`;
+    out+=`<text x="${xb}" y="${y+36}" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">b = ${fmt(res.b,2)}</text>`;
+    $('ci').innerHTML=out;
+  }
+
+  $('g').addEventListener('input',render);
+  $('n').addEventListener('input',render);
+  $('ctrl').addEventListener('change',render);
+  $('seedBtn').addEventListener('click',()=>{seed++;render();});
+  render();
+})();
+</script>
+</body>
+</html>
