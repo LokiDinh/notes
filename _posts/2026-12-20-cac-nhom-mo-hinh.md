@@ -149,6 +149,19 @@ Không. Với kiểm định chẩn đoán như Breusch-Pagan, `p ≥ 0,05` ch�
 
 Ba nguồn gây nội sinh gồm *bỏ sót biến* (omitted variable), *nhân quả ngược* (reverse causality, `Y` tác động lại `X`) và *sai số đo lường* (measurement error) ở `X`. Khi gặp nội sinh, bạn phải đổi thiết kế nghiên cứu (xem mục 2.3 và 2.5).
 
+![Mùa Tết cùng đẩy quảng cáo và doanh thu lên nên ước lượng dốc hơn tác động thật](/notes/assets/img/nhom-mo-hinh/noi-sinh.svg)
+
+*Hình 1. Cửa hàng tăng quảng cáo đúng mùa Tết. Khi bỏ sót mùa Tết, hồi quy cho dốc 3,1 trong khi tác động thật chỉ là 2 (dữ liệu mô phỏng).*
+{: .text-center}
+
+**Tự thử:** tăng cỡ mẫu lên 3.000 và xem khoảng tin cậy có tiến về giá trị thật không. Sau đó đưa mùa Tết vào mô hình.
+
+{% endraw %}
+<iframe src="/notes/thong-ke-kinh-te/kien-thuc/cac-nhom-mo-hinh/mo-phong/noi-sinh/" title="Mô phỏng nội sinh do bỏ sót biến" loading="lazy" onload="this.style.height=(this.contentDocument.documentElement.scrollHeight+30)+'px'" style="width:100%;height:600px;border:1px solid #d0d7de;border-radius:8px;"></iframe>
+
+[Mở mô phỏng toàn màn hình ↗](/notes/thong-ke-kinh-te/kien-thuc/cac-nhom-mo-hinh/mo-phong/noi-sinh/){: target="_blank"}
+{% raw %}
+
 | Kiểm định | Kiểm tra điều gì | Vì sao cần |
 | :--- | :--- | :--- |
 | Ramsey RESET (`H₀`: không bỏ sót dạng phi tuyến) | Thêm lũy thừa của giá trị dự báo để tìm dạng phi tuyến bị sót | Sai dạng hàm làm `β̂` chệch và không vững. Kiểm định không phát hiện biến bị bỏ sót hoàn toàn; cách sửa là thêm `X²`, biến tương tác hoặc lấy log. |
@@ -191,6 +204,8 @@ Nhóm này dùng **ước lượng hợp lý cực đại** (MLE) thay cho OLS. 
 * **Tobit:** Dùng cho biến liên tục bị kiểm duyệt hoặc nghiệm góc, như chi tiêu `≥ 0` vẫn thấy `X` khi `Y = 0`. Mô hình này không dùng cho mẫu cắt cụt. Hệ số `β` tác động lên biến tiềm ẩn `Y*`, nên cần tính hiệu ứng biên lên `Y` quan sát.
 * **Cox proportional hazards** (thời gian đến sự kiện): Mô hình bán tham số ước lượng bằng *hợp lý riêng phần* (partial likelihood), không cần giả định dạng phân phối thời gian. Đọc *tỷ số rủi ro* `HR = e^β` (`HR > 1` nghĩa là sự kiện đến nhanh hơn).
 
+**Xem thêm có mô phỏng:** [Logistic Regression](/notes/thong-ke-kinh-te/khdl-ung-dung/chuyen-de/logistic-regression/) (chuyên đề KHDL).
+
 **Giả định cốt lõi**
 
 * **Logit / Probit:** Biến tiềm ẩn có sai số logistic hoặc chuẩn; các quan sát độc lập.
@@ -232,6 +247,11 @@ Vì tham số phân tán `α` không thể âm, giá trị `α = 0` nằm ngay t
 **Mô hình tiêu biểu**
 
 Phương trình cơ bản là `Yᵢₜ = βXᵢₜ + αᵢ + uᵢₜ`, trong đó `αᵢ` là *hiệu ứng riêng không quan sát được* (unobserved heterogeneity). Ví dụ, đo tác động quảng cáo (`X`) lên doanh thu (`Y`): doanh nghiệp quản trị giỏi (`αᵢ`) thường vừa doanh thu cao vừa chi quảng cáo mạnh. Gộp hết chạy OLS sẽ khiến `αᵢ` nằm trong sai số và gây nội sinh.
+
+![Pooled OLS cho đường dốc lên, Fixed Effects cho đường dốc xuống trong từng cửa hàng](/notes/assets/img/nhom-mo-hinh/pooled-fe.svg)
+
+*Hình 2. Cửa hàng ở khu đắt đỏ vừa bán giá cao vừa đông khách. Gộp chung, giá cao trông như bán chạy hơn. So trong từng cửa hàng, tăng giá làm lượng bán giảm (dữ liệu mô phỏng).*
+{: .text-center}
 
 * **Pooled OLS:** Gộp mọi quan sát; chệch nếu `αᵢ` tương quan với `X`. Nếu không tương quan thì vẫn vững nhưng kém hiệu quả, cần sai số chuẩn theo cụm.
 * **Fixed Effects (FE / within):** Trừ trung bình theo thời gian của từng đối tượng để khử `αᵢ`. Điểm yếu là mất các biến bất biến theo thời gian (vùng miền, giới tính). FE cũng không khử được biến bỏ sót đổi theo thời gian hay nhân quả ngược.
@@ -282,6 +302,19 @@ Các kiểm định này chạy trên phần dư đã lấy sai phân `Δuᵢₜ
 Các quan sát chuỗi thời gian phụ thuộc lẫn nhau, phá vỡ giả định độc lập của OLS. Nếu hồi quy hai chuỗi không dừng và không đồng liên kết, bạn dễ nhận `R²` cao và `p-value` rất nhỏ giả tạo. Điều này xảy ra kể cả khi hai chuỗi độc lập và không cùng xu hướng tăng.
 
 Ví dụ điển hình là hai *bước ngẫu nhiên* (random walk), tức chuỗi mà kỳ sau bằng kỳ trước cộng một cú sốc ngẫu nhiên. Đó là **hồi quy giả mạo** (spurious regression, [Granger & Newbold, 1974](https://doi.org/10.1016/0304-4076%2874%2990034-7)): thống kê `t`, `F` phình to theo cỡ mẫu dù không có quan hệ thật.
+
+![Hai bước ngẫu nhiên độc lập và biểu đồ phân tán có đường hồi quy dốc lên](/notes/assets/img/nhom-mo-hinh/hoi-quy-gia-mao.svg)
+
+*Hình 3. Hai chuỗi được sinh ra hoàn toàn độc lập, nhưng hồi quy vẫn cho `R²` 0,66 và `t` 16,8 (150 kỳ, dữ liệu mô phỏng).*
+{: .text-center}
+
+**Tự thử:** bấm "Chạy 1.000 lần" trên chuỗi gốc, rồi bật lấy sai phân và chạy lại. So hai tỉ lệ báo động giả.
+
+{% endraw %}
+<iframe src="/notes/thong-ke-kinh-te/kien-thuc/cac-nhom-mo-hinh/mo-phong/hoi-quy-gia-mao/" title="Mô phỏng hồi quy giả mạo" loading="lazy" onload="this.style.height=(this.contentDocument.documentElement.scrollHeight+30)+'px'" style="width:100%;height:600px;border:1px solid #d0d7de;border-radius:8px;"></iframe>
+
+[Mở mô phỏng toàn màn hình ↗](/notes/thong-ke-kinh-te/kien-thuc/cac-nhom-mo-hinh/mo-phong/hoi-quy-gia-mao/){: target="_blank"}
+{% raw %}
 
 * **ARIMA / SARIMA (quy trình Box-Jenkins):** Dự báo một biến từ quá khứ của nó. Bước 1: lấy sai phân đến khi dừng và đọc ACF/PACF để đoán bậc. ACF là tương quan của chuỗi với chính nó ở các độ trễ. PACF là tương quan đó sau khi loại ảnh hưởng của các độ trễ ở giữa. Bước 2: so các mô hình cùng bậc sai phân bằng AIC/BIC (BIC phạt tham số nặng hơn). Bước 3: kiểm tra phần dư là *nhiễu trắng* (white noise).
 * **VAR ([Sims, 1980](https://doi.org/10.2307/1912017)):** Coi mọi biến đều nội sinh và chạy trên chuỗi dừng. Sau khi chọn độ trễ (AIC, BIC, HQ), bạn xem *hàm phản ứng xung* (IRF, Impulse Response Function). IRF cho thấy phản ứng của các biến qua từng kỳ sau một cú sốc. Cholesky là cách tách cú sốc dựa vào thứ tự biến nào tác động trước. Vì vậy, IRF dạng Cholesky phụ thuộc thứ tự sắp xếp biến và cần lập luận rõ.
@@ -343,6 +376,13 @@ Nói bằng lời: chênh lệch nhìn thấy = tác động thật trên nhóm 
 * **PSM (Propensity Score Matching, ghép điểm xu hướng):** Ghép mỗi đơn vị can thiệp với đơn vị đối chứng có xác suất nhận can thiệp gần nhất.
 * **Synthetic Control (đối chứng tổng hợp):** Khi chỉ một đơn vị lớn bị can thiệp (một tỉnh, quốc gia), tạo "bản sao" bằng tổ hợp có trọng số các đơn vị khác.
 
+Hình dưới minh họa ý tưởng của DiD, thiết kế hay dùng khi đánh giá khuyến mãi.
+
+![Nhóm nhận hoàn tiền tăng vọt sau can thiệp, đường phản thực song song với nhóm đối chứng](/notes/assets/img/nhom-mo-hinh/did.svg)
+
+*Hình 4. Nhóm nhận tăng từ 23 lên 30 (tăng 7), nhóm đối chứng tăng từ 17 lên 18 (tăng 1) giữa tháng 4 và tháng 5. Tác động ước lượng là 7 − 1 = 6. Đường nét đứt là giả định xu hướng song song, không quan sát được (số liệu minh họa).*
+{: .text-center}
+
 **Giả định cốt lõi**
 
 Giả định chung của khung này là **SUTVA**: can thiệp không lan tỏa sang đơn vị khác và chỉ có một phiên bản can thiệp. Khách nhận hoàn tiền rủ bạn dùng ví là một ví dụ vi phạm. Nhiều giả định nhận dạng không thể kiểm định trực tiếp vì nói về thứ không quan sát được. Do đó cần 3 lớp bằng chứng: lập luận thể chế/lý thuyết, kiểm định gián tiếp và kiểm định *placebo* (giả dược)/độ vững.
@@ -392,6 +432,8 @@ Nhóm này không dùng `p-value` vì thường có hàng trăm biến và quan 
 * **Cây quyết định (decision tree):** Chia dữ liệu bằng chuỗi câu hỏi có/không. Siêu tham số gồm độ sâu cây và số mẫu tối thiểu ở lá. Mạnh: trực quan, tự bắt phi tuyến. Yếu: rất dễ quá khớp và kém ổn định.
 * **Random Forest:** Trung bình hàng trăm cây học trên mẫu *bootstrap* (lấy mẫu có hoàn lại) và tập biến ngẫu nhiên. Siêu tham số gồm số cây và số biến xét mỗi nút. Mạnh: giảm mạnh phương sai, ít nhạy siêu tham số. Yếu: khó diễn giải, *ngoại suy* (extrapolation) kém.
 * **Gradient Boosting (XGBoost, LightGBM):** Xây cây tuần tự theo gradient âm hàm mất mát (với MSE chính là phần dư). Siêu tham số gồm tốc độ học, số cây, độ sâu và hình phạt. Mạnh: thường rất chính xác trên dữ liệu dòng–cột. Yếu: nhiều siêu tham số, dễ quá khớp khi mẫu nhỏ.
+
+**Xem thêm có mô phỏng (chuyên đề KHDL):** [Bias–variance và quá khớp](/notes/thong-ke-kinh-te/khdl-ung-dung/chuyen-de/bias-variance-qua-khop/), [Xác thực chéo](/notes/thong-ke-kinh-te/khdl-ung-dung/chuyen-de/xac-thuc-cheo/), [Rò rỉ dữ liệu và Pipeline](/notes/thong-ke-kinh-te/khdl-ung-dung/chuyen-de/ro-ri-du-lieu-pipeline/), [OLS, Ridge, Lasso](/notes/thong-ke-kinh-te/khdl-ung-dung/chuyen-de/ols-ridge-lasso/).
 
 **Giả định cốt lõi**
 
