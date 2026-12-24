@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 376" role="img" aria-label="Sơ đồ mùa Tết tác động tới cả quảng cáo và doanh thu, và biểu đồ ước lượng bị lệch lên" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13">
+<rect width="760" height="376" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5b6472"/></marker></defs>
+<text x="24.0" y="28.0" font-size="15" fill="#1f2937" text-anchor="start" font-weight="600">Bỏ sót mùa Tết: một phần công của Tết bị tính cho quảng cáo</text>
+<rect x="100" y="62" width="150" height="48" rx="8" fill="#fff7ed" stroke="#c2570c" stroke-width="1.25"/>
+<text x="175.0" y="83.0" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="600">Mùa Tết</text>
+<text x="175.0" y="101.0" font-size="13" fill="#5b6472" text-anchor="middle" font-weight="400">bị bỏ sót</text>
+<rect x="24" y="232" width="130" height="48" rx="8" fill="#eef3fb" stroke="#8a94a6" stroke-width="1.25"/>
+<text x="89.0" y="261.0" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="600">Quảng cáo</text>
+<rect x="200" y="232" width="130" height="48" rx="8" fill="#eef3fb" stroke="#8a94a6" stroke-width="1.25"/>
+<text x="265.0" y="261.0" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="600">Doanh thu</text>
+<path d="M150.0 112.0L98.0 228.0" stroke="#c2570c" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M200.0 112.0L256.0 228.0" stroke="#c2570c" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M156.0 256.0L196.0 256.0" stroke="#1d4ed8" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="108.0" y="170.0" font-size="13" fill="#c2570c" text-anchor="end" font-weight="400">đẩy lên</text>
+<text x="246.0" y="170.0" font-size="13" fill="#c2570c" text-anchor="start" font-weight="400">đẩy lên</text>
+<text x="177.0" y="302.0" font-size="13" fill="#1d4ed8" text-anchor="middle" font-weight="400">tác động cần đo (dốc 2)</text>
+<path d="M415.0 315.0L735.0 315.0" stroke="#8a94a6" stroke-width="1.25" fill="none"/>
+<path d="M415.0 62.0L415.0 315.0" stroke="#8a94a6" stroke-width="1.25" fill="none"/>
+<text x="575.0" y="352.0" font-size="13" fill="#5b6472" text-anchor="middle" font-weight="400">Chi quảng cáo (triệu đồng/tuần)</text>
+<text x="376.0" y="188.5" font-size="13" fill="#5b6472" text-anchor="middle" font-weight="400" transform="rotate(-90 376 188.5)">Doanh thu (triệu đồng/tuần)</text>
+<path d="M415.0 315.0L415.0 319.0" stroke="#8a94a6" stroke-width="1.25" fill="none"/>
+<text x="415.0" y="332.0" font-size="13" fill="#5b6472" text-anchor="middle" font-weight="400">0</text>
+<path d="M495.0 315.0L495.0 319.0" stroke="#8a94a6" stroke-width="1.25" fill="none"/>
+<text x="495.0" y="332.0" font-size="13" fill="#5b6472" text-anchor="middle" font-weight="400">5</text>
+<path d="M575.0 315.0L575.0 319.0" stroke="#8a94a6" stroke-width="1.25" fill="none"/>
+<text x="575.0" y="332.0" font-size="13" fill="#5b6472" text-anchor="middle" font-weight="400">10</text>
+<path d="M655.0 315.0L655.0 319.0" stroke="#8a94a6" stroke-width="1.25" fill="none"/>
+<text x="655.0" y="332.0" font-size="13" fill="#5b6472" text-anchor="middle" font-weight="400">15</text>
+<path d="M735.0 315.0L735.0 319.0" stroke="#8a94a6" stroke-width="1.25" fill="none"/>
+<text x="735.0" y="332.0" font-size="13" fill="#5b6472" text-anchor="middle" font-weight="400">20</text>
+<path d="M411.0 315.0L415.0 315.0" stroke="#8a94a6" stroke-width="1.25" fill="none"/>
+<text x="408.0" y="319.0" font-size="13" fill="#5b6472" text-anchor="end" font-weight="400">20</text>
+<path d="M411.0 264.4L415.0 264.4" stroke="#8a94a6" stroke-width="1.25" fill="none"/>
+<text x="408.0" y="268.4" font-size="13" fill="#5b6472" text-anchor="end" font-weight="400">40</text>
+<path d="M411.0 213.8L415.0 213.8" stroke="#8a94a6" stroke-width="1.25" fill="none"/>
+<text x="408.0" y="217.8" font-size="13" fill="#5b6472" text-anchor="end" font-weight="400">60</text>
+<path d="M411.0 163.2L415.0 163.2" stroke="#8a94a6" stroke-width="1.25" fill="none"/>
+<text x="408.0" y="167.2" font-size="13" fill="#5b6472" text-anchor="end" font-weight="400">80</text>
+<path d="M411.0 112.6L415.0 112.6" stroke="#8a94a6" stroke-width="1.25" fill="none"/>
+<text x="408.0" y="116.6" font-size="13" fill="#5b6472" text-anchor="end" font-weight="400">100</text>
+<circle cx="611.7" cy="130.4" r="3.2" fill="#c2570c" fill-opacity="0.75"/>
+<circle cx="477.8" cy="225.0" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="599.2" cy="174.9" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="584.4" cy="199.9" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="500.6" cy="216.4" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="485.1" cy="209.1" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="510.1" cy="248.6" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="625.8" cy="170.2" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="583.7" cy="199.2" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="691.7" cy="76.6" r="3.2" fill="#c2570c" fill-opacity="0.75"/>
+<circle cx="567.0" cy="197.7" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="577.8" cy="177.1" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="554.3" cy="209.1" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="592.8" cy="207.6" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="503.1" cy="238.0" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="568.9" cy="214.4" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="585.1" cy="175.8" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="593.4" cy="170.6" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="616.4" cy="158.4" r="3.2" fill="#c2570c" fill-opacity="0.75"/>
+<circle cx="691.0" cy="145.4" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="647.7" cy="140.4" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="696.3" cy="122.6" r="3.2" fill="#c2570c" fill-opacity="0.75"/>
+<circle cx="494.5" cy="202.7" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="542.5" cy="210.6" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="539.9" cy="226.8" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="617.9" cy="155.2" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="527.5" cy="200.8" r="3.2" fill="#c2570c" fill-opacity="0.75"/>
+<circle cx="622.7" cy="167.6" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="618.4" cy="178.7" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="544.6" cy="165.8" r="3.2" fill="#c2570c" fill-opacity="0.75"/>
+<circle cx="499.7" cy="226.8" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="527.2" cy="220.5" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="605.3" cy="160.1" r="3.2" fill="#c2570c" fill-opacity="0.75"/>
+<circle cx="624.3" cy="172.6" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="676.2" cy="157.8" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="587.0" cy="173.9" r="3.2" fill="#c2570c" fill-opacity="0.75"/>
+<circle cx="521.3" cy="250.4" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="615.1" cy="163.2" r="3.2" fill="#c2570c" fill-opacity="0.75"/>
+<circle cx="628.8" cy="198.7" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="557.2" cy="222.3" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="649.5" cy="193.2" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="545.7" cy="189.5" r="3.2" fill="#c2570c" fill-opacity="0.75"/>
+<circle cx="551.5" cy="220.9" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="501.5" cy="211.1" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="648.1" cy="145.7" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="604.9" cy="209.5" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="605.3" cy="155.4" r="3.2" fill="#c2570c" fill-opacity="0.75"/>
+<circle cx="577.2" cy="178.4" r="3.2" fill="#c2570c" fill-opacity="0.75"/>
+<circle cx="604.5" cy="192.1" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="576.9" cy="163.0" r="3.2" fill="#c2570c" fill-opacity="0.75"/>
+<circle cx="523.8" cy="214.8" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="568.5" cy="231.5" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="711.9" cy="140.4" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="581.8" cy="179.7" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="541.4" cy="200.8" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="493.7" cy="244.8" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="518.3" cy="193.6" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="520.4" cy="232.5" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="637.9" cy="175.5" r="3.2" fill="#c2570c" fill-opacity="0.75"/>
+<circle cx="591.2" cy="185.9" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="538.5" cy="226.1" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="582.5" cy="193.8" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="550.8" cy="184.3" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="526.0" cy="189.3" r="3.2" fill="#c2570c" fill-opacity="0.75"/>
+<circle cx="487.9" cy="262.3" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="551.1" cy="221.9" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="560.1" cy="183.3" r="3.2" fill="#c2570c" fill-opacity="0.75"/>
+<circle cx="589.1" cy="131.6" r="3.2" fill="#c2570c" fill-opacity="0.75"/>
+<circle cx="466.6" cy="258.2" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="543.1" cy="204.2" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="626.4" cy="159.4" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="536.0" cy="210.7" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="618.5" cy="116.0" r="3.2" fill="#c2570c" fill-opacity="0.75"/>
+<circle cx="575.9" cy="214.4" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="617.3" cy="158.4" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="622.8" cy="186.9" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="519.6" cy="175.2" r="3.2" fill="#c2570c" fill-opacity="0.75"/>
+<circle cx="615.4" cy="193.9" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="539.9" cy="178.4" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="526.5" cy="231.8" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="669.0" cy="132.7" r="3.2" fill="#c2570c" fill-opacity="0.75"/>
+<circle cx="651.1" cy="167.2" r="3.2" fill="#c2570c" fill-opacity="0.75"/>
+<circle cx="649.0" cy="164.7" r="3.2" fill="#c2570c" fill-opacity="0.75"/>
+<circle cx="618.9" cy="148.8" r="3.2" fill="#c2570c" fill-opacity="0.75"/>
+<circle cx="663.4" cy="140.3" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="541.0" cy="197.5" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="542.6" cy="192.5" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="587.8" cy="185.8" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<circle cx="592.4" cy="161.8" r="3.2" fill="#c2570c" fill-opacity="0.75"/>
+<circle cx="632.0" cy="179.9" r="3.2" fill="#94a3b8" fill-opacity="0.75"/>
+<path d="M431.0 259.2L719.0 119.6" stroke="#dc2626" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+<path d="M431.0 234.3L719.0 143.2" stroke="#1d4ed8" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M430.0 72.0L452.0 72.0" stroke="#dc2626" stroke-width="2.5" fill="none"/>
+<text x="458.0" y="76.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="400">Ước lượng: dốc 3,1</text>
+<path d="M430.0 92.0L452.0 92.0" stroke="#1d4ed8" stroke-width="2.5" fill="none" stroke-dasharray="7 5"/>
+<text x="458.0" y="96.0" font-size="13" fill="#1d4ed8" text-anchor="start" font-weight="400">Tác động thật: dốc 2</text>
+<circle cx="441.0" cy="112.0" r="3.2" fill="#c2570c" fill-opacity="0.75"/>
+<text x="458.0" y="116.0" font-size="13" fill="#c2570c" text-anchor="start" font-weight="400">Tuần gần Tết</text>
+</svg>
