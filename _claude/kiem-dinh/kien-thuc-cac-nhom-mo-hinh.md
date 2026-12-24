@@ -2,6 +2,20 @@
 
 Bài: `_posts/2026-12-20-cac-nhom-mo-hinh.md` · Trang: https://lokidinh.github.io/notes/thong-ke-kinh-te/kien-thuc/cac-nhom-mo-hinh/
 
+## Vòng 2: Bổ sung hình và mô phỏng, 24/12/2026
+
+- Lý do: vòng 1 bỏ sót việc bài chỉ có một hình; người dùng hỏi và duyệt phương án 4 hình, 2 mô phỏng.
+- Hình (Claude vẽ bằng Python, dữ liệu mô phỏng có seed, `assets/img/nhom-mo-hinh/`): `noi-sinh` (2.1), `pooled-fe` (2.3), `hoi-quy-gia-mao` (2.4), `did` (2.5).
+- Mô phỏng (`thong-ke-kinh-te/kien-thuc/cac-nhom-mo-hinh/mo-phong/`):
+  - `noi-sinh`: Gemini soạn; Claude sửa vạch trục làm tròn sai, chữ đè tiêu đề, nhãn "Tuần thường", nhận xét khi mẫu nhỏ.
+  - `hoi-quy-gia-mao`: Claude viết. Gemini từ chối lần đầu (có thể do chữ "giả mạo"), lần hai kẹt ở 13.171 ký tự và cuộc trò chuyện không được lưu.
+- Test phá thử (node, numpy, Chrome không giao diện):
+  - Nội sinh, 2.000 lần, n = 100: ước lượng bỏ sót 1,998 / 2,605 / 2,932 / 3,009 với g = 0 / 1 / 2 / 3, lý thuyết 2 + 6g/(g² + 9) = 2,000 / 2,600 / 2,923 / 3,000. Có kiểm soát: 2,009; khoảng tin cậy 95% phủ giá trị thật 94,8%.
+  - Hồi quy giả mạo, 20.000 lần: báo động giả 67,7% / 76,5% / 83,3% / 89,5% với T = 50 / 100 / 200 / 500 (numpy 67,3 / 76,2 / 82,8 / 89,4); sau sai phân 4,9–5,7%.
+  - 0 lỗi console, 0 chữ đè hoặc tràn, không cuộn ngang ở bề rộng 375–1.100px.
+- Thêm link sang chuyên đề KHDL về logistic, bias–variance, xác thực chéo, rò rỉ dữ liệu, OLS/Ridge/Lasso thay vì làm lại mô phỏng.
+- Kết luận: **Đạt**.
+
 ## Vòng 1: Kiểm định đầy đủ, 24/12/2026
 
 - Phiên bản bài: commit `f3ad699` (trước khi sửa), `f6e3fa3` (sau khi sửa P2). Chưa có phiếu nào trước đó cho bài này.
