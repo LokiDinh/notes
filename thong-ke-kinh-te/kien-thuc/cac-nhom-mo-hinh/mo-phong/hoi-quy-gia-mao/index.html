@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mô phỏng hồi quy giả mạo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#1f2937;font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:10px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(220px,1fr);gap:12px}
+h2{font-size:14px;margin:0 0 2px}
+svg{width:100%;height:auto;display:block}
+.p{border:1px solid #dbe3ee;border-radius:8px;padding:8px 10px;margin-bottom:8px}
+.ctl label{display:block;font-weight:600;margin-bottom:6px;cursor:pointer}
+input[type=range]{width:100%;accent-color:#1d4ed8;margin:2px 0 0}
+input[type=checkbox]{accent-color:#1d4ed8;margin:0 5px 0 0}
+button{font:600 14px system-ui,sans-serif;padding:7px 10px;border-radius:6px;border:1px solid #cbd5e1;background:#fff;color:#1f2937;cursor:pointer;margin:2px 4px 2px 0}
+button.m{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+button:focus-visible,input:focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
+.num{display:flex;gap:14px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.num b{font-size:16px}
+.bad{color:#b91c1c;font-weight:600}.ok{color:#0f766e;font-weight:600}
+.msg{border-color:#bfdbfe;background:#eff6ff}
+.see{background:#f0fdfa;border-color:#99f6e4;margin:0}
+.a{color:#1d4ed8;font-weight:600}.b{color:#c2570c;font-weight:600}
+@media(max-width:479px){.wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div>
+<div class="p"><h2>Hai chuỗi theo thời gian: <span class="a">A</span> và <span class="b">B</span>, độc lập với nhau</h2><svg id="g1" viewBox="0 0 520 232" role="img" aria-label="Hai chuỗi theo thời gian"></svg></div>
+<div class="p"><h2>Hồi quy B theo A</h2><svg id="g2" viewBox="0 0 520 232" role="img" aria-label="Biểu đồ phân tán B theo A"></svg></div>
+</div>
+<div>
+<div class="p ctl">
+<label>Độ dài chuỗi: <span id="tv"></span> kỳ<input id="T" type="range" min="0" max="3" step="1" value="1"></label>
+<label><input id="sp" type="checkbox">Lấy sai phân trước khi hồi quy</label>
+<button id="moi" type="button">Tạo hai chuỗi mới</button><button id="chay" class="m" type="button">Chạy 1.000 lần</button>
+</div>
+<div class="p"><h2>Cặp đang xem (số <span id="sd"></span>)</h2><div class="num"><span>Dốc <b id="nb"></b></span><span>t <b id="nt"></b></span><span>R² <b id="nr"></b></span></div><div id="kl"></div></div>
+<div class="p"><h2>Tỉ lệ báo động giả</h2><svg id="g3" viewBox="0 0 320 62" role="img" aria-label="Tỉ lệ báo động giả"></svg></div>
+<div class="p msg" id="nx" aria-live="polite"></div>
+<div class="p see"><b>Điều cần thấy:</b> chuỗi không dừng làm <i>t</i> phình to theo độ dài chuỗi, nên dữ liệu dài hơn không cứu được. Hãy kiểm tra tính dừng trước, rồi lấy sai phân hoặc xét đồng liên kết.</div>
+</div>
+</div>
+<script>
+const DS=[50,100,200,500],M=1000;
+function rng(s){return function(){s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function chuan(r){return Math.sqrt(-2*Math.log(1-r()))*Math.cos(2*Math.PI*r())}
+function sinhCap(T,seed){const r=rng(Math.imul(seed,2654435761)),x=[],y=[];let a=0,b=0;for(let i=0;i<T;i++){a+=chuan(r);b+=chuan(r);x.push(a);y.push(b)}return{x,y}}
+function saiPhan(a){return a.slice(1).map((v,i)=>v-a[i])}
+function hoiQuy(x,y){const n=x.length,mx=x.reduce((s,v)=>s+v,0)/n,my=y.reduce((s,v)=>s+v,0)/n;let xx=0,xy=0,yy=0;for(let i=0;i<n;i++){const u=x[i]-mx,w=y[i]-my;xx+=u*u;xy+=u*w;yy+=w*w}const b=xy/xx,sse=Math.max(0,yy-b*xy),t=b/Math.sqrt(sse/(n-2)/xx);return{a:my-b*mx,b,t,r2:1-sse/yy,coYNghia:Math.abs(t)>1.96}}
+function chayNhieu(T,soLan,seed0,sp){let k=0;for(let i=0;i<soLan;i++){const c=sinhCap(T,seed0+i);if(hoiQuy(sp?saiPhan(c.x):c.x,sp?saiPhan(c.y):c.y).coYNghia)k++}return k/soLan}
+const $=i=>document.getElementById(i),f=(v,d)=>v.toFixed(d).replace('-','−').replace('.',',');
+let seed=1,lan=0,tl=null;
+function buoc(a,b){const r=(b-a)/4,p=10**Math.floor(Math.log10(r)),m=r/p;return(m<1.5?1:m<3.5?2:m<7.5?5:10)*p}
+function khung(x0,x1,y0,y1,xl,yl){const X=v=>56+(v-x0)/(x1-x0)*450,Y=v=>184-(v-y0)/(y1-y0)*172;let s='<path d="M56 12V184H506" stroke="#8a94a6" fill="none"/>';
+const v=(a,b,g)=>{const h=buoc(a,b);for(let k=Math.ceil(a/h);k*h<=b;k++)g(k*h)};
+v(x0,x1,k=>s+=`<path d="M${X(k)} 184v4" stroke="#8a94a6"/><text x="${X(k)}" y="202" text-anchor="middle">${f(k,Math.abs(k%1)>1e-9?1:0)}</text>`);
+v(y0,y1,k=>s+=`<path d="M52 ${Y(k)}h4" stroke="#8a94a6"/><text x="48" y="${Y(k)+4}" text-anchor="end">${f(k,Math.abs(k%1)>1e-9?1:0)}</text>`);
+s+=`<text x="281" y="224" text-anchor="middle">${xl}</text><text x="14" y="98" text-anchor="middle" transform="rotate(-90 14 98)">${yl}</text>`;return{X,Y,s:`<g font-size="13" fill="#5b6472">${s}</g>`}}
+function ve(){const T=DS[$('T').value],sp=$('sp').checked,c=sinhCap(T,seed),x=sp?saiPhan(c.x):c.x,y=sp?saiPhan(c.y):c.y,q=hoiQuy(x,y),mm=a=>[Math.min(...a),Math.max(...a)];
+$('tv').textContent=T;$('sd').textContent=seed;
+const[lo,hi]=mm(x.concat(y)),d=(hi-lo)*.04,k=khung(0,x.length-1,lo-d,hi+d,'Thời gian (kỳ)',sp?'Thay đổi mỗi kỳ':'Giá trị'),dg=a=>'M'+a.map((v,i)=>k.X(i).toFixed(1)+' '+k.Y(v).toFixed(1)).join('L');
+$('g1').innerHTML=k.s+`<path d="${dg(x)}" fill="none" stroke="#1d4ed8" stroke-width="1.8"/><path d="${dg(y)}" fill="none" stroke="#c2570c" stroke-width="1.8"/>`;
+const[a0,a1]=mm(x),[b0,b1]=mm(y),e=(a1-a0)*.04,g=(b1-b0)*.06,h=khung(a0-e,a1+e,b0-g,b1+g,sp?'Thay đổi của A':'Chuỗi A',sp?'Thay đổi của B':'Chuỗi B');
+$('g2').innerHTML=h.s+x.map((v,i)=>`<circle cx="${h.X(v).toFixed(1)}" cy="${h.Y(y[i]).toFixed(1)}" r="2.6" fill="#64748b" fill-opacity=".55"/>`).join('')+`<path d="M${h.X(a0)} ${h.Y(q.a+q.b*a0)}L${h.X(a1)} ${h.Y(q.a+q.b*a1)}" stroke="#dc2626" stroke-width="2.5"/>`;
+$('nb').textContent=f(q.b,2);$('nt').textContent=f(q.t,1);$('nr').textContent=f(q.r2,2);
+$('kl').className=q.coYNghia?'bad':'ok';$('kl').textContent=q.coYNghia?'“Có ý nghĩa” (|t| > 1,96): báo động giả':'Không có ý nghĩa: kết luận đúng';
+const w=tl===null?0:tl*300;$('g3').innerHTML=`<rect x="10" y="24" width="300" height="16" rx="3" fill="#eef2f7"/><rect x="10" y="24" width="${w}" height="16" rx="3" fill="${sp?'#0f766e':'#dc2626'}"/><path d="M25 19V45" stroke="#1f2937" stroke-width="2"/><g font-size="13" fill="#5b6472"><text x="10" y="58">5%: mức đúng ra phải có</text></g><text x="10" y="13" font-size="14" font-weight="600" fill="#1f2937">${tl===null?'Chưa chạy':f(tl*100,1)+'% trong 1.000 lần'}</text>`;
+$('nx').textContent=tl===null?'Hai chuỗi không liên quan gì tới nhau. Bấm “Chạy 1.000 lần” để xem hồi quy báo “có ý nghĩa” bao nhiêu lần.':sp?`Sau khi lấy sai phân, tỉ lệ báo động giả là ${f(tl*100,1)}%, về quanh mức 5%.`:`Có ${f(tl*100,1)}% số lần hồi quy báo “có ý nghĩa” dù hai chuỗi độc lập, cao hơn mức 5% rất nhiều.`}
+function xoa(){tl=null;ve()}
+$('T').oninput=xoa;$('sp').onchange=xoa;$('moi').onclick=()=>{seed++;ve()};$('chay').onclick=()=>{tl=chayNhieu(DS[$('T').value],M,100000+M*lan++,$('sp').checked);ve()};
+ve();
+</script>
+</body>
+</html>
