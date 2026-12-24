@@ -67,7 +67,7 @@ Ngoài ra còn mục tiêu thứ ba là **khám phá cấu trúc** khi không c�
 Đây là ý quan trọng nhất của cả tài liệu: mỗi mô hình là một tập giả định, và kiểm định kiểm tra các giả định đó.
 {: .notice--primary}
 
-Viết phương trình `Y = β₀ + β₁X + ε` nghĩa là bạn đang đặt ra nhiều giả định. Bạn giả định quan hệ là tuyến tính, sai số `ε` không tương quan với `X` và phương sai sai số không đổi. Các tính chất tốt như không chệch hay sai số chuẩn đúng chỉ tồn tại khi giả định đúng.
+Viết phương trình `Y = β₀ + β₁X + ε` nghĩa là bạn đang đặt ra nhiều giả định. Bạn giả định quan hệ là tuyến tính, sai số `ε` không tương quan với `X` và phương sai sai số không đổi. Mỗi tính chất tốt dựa vào một vài giả định riêng. Ví dụ, không chệch cần sai số không liên quan đến `X`; sai số chuẩn thông thường cần thêm phương sai không đổi.
 
 Vì vậy, mỗi nhóm mô hình đi kèm một bộ kiểm định riêng. Bộ kiểm định thực chất là danh sách giả định được chuyển thành giả thuyết thống kê:
 
@@ -100,7 +100,7 @@ Với mẫu lớn, ba kiểm định này cho kết luận tương đương nhau
 **Lỗi hay gặp khi đọc `p-value` chẩn đoán:** `H₀` thường là "giả định đúng" (như phương sai không đổi). `p < 0,05` là có bằng chứng giả định bị vi phạm. Nhưng `p ≥ 0,05` **không** chứng minh giả định đúng, mà chỉ là chưa đủ bằng chứng bác bỏ.
 {: .notice--warning}
 
-Có một ngoại lệ đáng nhớ trong chuỗi thời gian. Kiểm định ADF đặt `H₀` là "chuỗi không dừng", tức trạng thái giả định bị vi phạm. Ngược lại, KPSS đặt `H₀` là "chuỗi dừng", đúng theo quy tắc chung.
+Có một ngoại lệ đáng nhớ trong chuỗi thời gian. Kiểm định ADF (và Phillips-Perron) đặt `H₀` là "chuỗi không dừng", tức trạng thái giả định bị vi phạm. Ngược lại, KPSS đặt `H₀` là "chuỗi dừng", đúng theo quy tắc chung.
 
 ### 1.4. Bốn câu hỏi để định vị một bài toán
 
@@ -114,7 +114,7 @@ Trước khi chọn mô hình cho dữ liệu mới, hãy trả lời lần lư�
 Tài liệu tổng quan nên đọc đầu tiên để nối học máy với kinh tế học: [Athey & Imbens (2019), *Machine Learning Methods That Economists Should Know About*](https://doi.org/10.1146/annurev-economics-080217-053433).
 
 <details markdown="1"><summary>Câu hỏi tự kiểm tra 1: Một mô hình XGBoost dự báo doanh số rất chính xác và xếp biến "chi phí quảng cáo" có feature importance cao nhất. Ta có thể kết luận quảng cáo gây ra tăng doanh số không?</summary>
-Không. XGBoost tối ưu cho dự báo `ŷ`, không phải ước lượng nhân quả `β̂`. Khi các biến tương quan nhau, nhiều tổ hợp hệ số khác nhau vẫn cho dự báo tương tự, nên feature importance không phản ánh tác động nhân quả.
+Không. XGBoost tối ưu cho dự báo `ŷ`, không ước lượng tác động nhân quả `β̂`. Khi các biến tương quan nhau, mô hình có thể dựa vào biến này hoặc biến kia mà dự báo vẫn gần như nhau. Vì vậy feature importance không phản ánh tác động nhân quả.
 </details>
 
 <details markdown="1"><summary>Câu hỏi tự kiểm tra 2: Khi chạy kiểm định Breusch-Pagan ra `p = 0,18`, ta có kết luận được rằng phương sai sai số chắc chắn không đổi không? Điều gì khác biệt với kiểm định ADF?</summary>
@@ -125,7 +125,7 @@ Không. Với kiểm định chẩn đoán như Breusch-Pagan, `p ≥ 0,05` ch�
 
 ### 2.1. Hồi quy tuyến tính OLS: nền móng của mọi thứ
 
-**Dùng khi nào:** Dùng khi biến mục tiêu `Y` là số liên tục (chi tiêu, doanh thu, giá) và bạn muốn đo thay đổi của `Y` khi `X` đổi, giữ nguyên các yếu tố khác.
+**Dùng khi nào:** Dùng khi biến mục tiêu `Y` là số liên tục (chi tiêu, doanh thu, giá). Bạn muốn đo `Y` thay đổi bao nhiêu khi `X` đổi, giữ nguyên các yếu tố khác.
 {: .notice--primary}
 
 **Mô hình tiêu biểu**
@@ -160,7 +160,7 @@ Ba nguồn gây nội sinh gồm *bỏ sót biến* (omitted variable), *nhân q
 **Lỗi thường gặp:** (1) Coi `p < 0,05` là bằng chứng nhân quả, dù ý nghĩa thống kê không loại trừ nội sinh. (2) Chạy theo `R²` cao và nhồi *biến kiểm soát xấu* (bad controls, biến chịu tác động của chính `X`), khiến `β̂` thêm chệch. (3) Hiểu sai chữ "tuyến tính" là đường thẳng giữa `X` và `Y`, trong khi `Y = β₀ + β₁X + β₂X² + β₃ln(Z) + u` vẫn ước lượng bằng OLS.
 {: .notice--warning}
 
-**Đọc thêm:** [Ramsey (1969)](https://doi.org/10.1111/j.2517-6161.1969.tb00796.x); [Breusch & Pagan (1979)](https://doi.org/10.2307/1911963); [White (1980)](https://doi.org/10.2307/1912934); [Durbin & Watson (1950)](https://doi.org/10.1093/biomet/37.3-4.409); [Breusch (1978) & Godfrey (1978)](https://doi.org/10.2307/1913830); [Jarque & Bera (1980)](https://doi.org/10.1016/0165-1765\(80\)90024-5); [Newey & West (1987)](https://doi.org/10.2307/1913610); [Hausman (1978)](https://doi.org/10.2307/1913827). Giáo trình nền: Wooldridge, *Introductory Econometrics: A Modern Approach* (chương 2–8 dữ liệu chéo, chương 10–12 chuỗi thời gian).
+**Đọc thêm:** [Ramsey (1969)](https://doi.org/10.1111/j.2517-6161.1969.tb00796.x); [Breusch & Pagan (1979)](https://doi.org/10.2307/1911963); [White (1980)](https://doi.org/10.2307/1912934); [Durbin & Watson (1950)](https://doi.org/10.1093/biomet/37.3-4.409); [Breusch (1978)](https://doi.org/10.1111/j.1467-8454.1978.tb00635.x); [Godfrey (1978)](https://doi.org/10.2307/1913830); [Jarque & Bera (1980)](https://doi.org/10.1016/0165-1765%2880%2990024-5); [Newey & West (1987)](https://doi.org/10.2307/1913610); [Hausman (1978)](https://doi.org/10.2307/1913827). Giáo trình nền: Wooldridge, *Introductory Econometrics: A Modern Approach* (chương 2–8 dữ liệu chéo, chương 10–12 chuỗi thời gian).
 
 **Từ khóa:** hồi quy tuyến tính, OLS, định lý Gauss-Markov, BLUE, nội sinh, endogeneity, phương sai thay đổi, heteroskedasticity, tự tương quan, VIF.
 
@@ -175,9 +175,9 @@ Phương sai thay đổi chỉ làm hỏng sai số chuẩn, còn hệ số `β�
 
 **Mô hình tiêu biểu**
 
-Ví dụ điển hình gồm: khách có dùng ví điện tử không; chọn tiền mặt, thẻ hay QR; hài lòng 1 đến 5; số giao dịch mỗi tháng; hoặc bao lâu thì rời bỏ. Khi `Y` nhị phân, chạy OLS gọi là *mô hình xác suất tuyến tính* (LPM, Linear Probability Model). LPM mắc 4 lỗi: dự báo ngoài khoảng `[0, 1]`, phương sai `p(1 - p)` luôn thay đổi, sai số không chuẩn và tác động bị ép không đổi dù xác suất là 50% hay 99%.
+Ví dụ điển hình gồm: khách có dùng ví điện tử không; chọn tiền mặt, thẻ hay QR; hài lòng 1 đến 5; số giao dịch mỗi tháng; hoặc bao lâu thì rời bỏ. Khi `Y` nhị phân, chạy OLS gọi là *mô hình xác suất tuyến tính* (LPM, Linear Probability Model). LPM mắc 4 lỗi: dự báo ngoài khoảng `[0, 1]`, phương sai `p(1 - p)` luôn thay đổi, sai số không chuẩn và tác động bị ép không đổi. Lỗi cuối nghĩa là `X` tác động như nhau dù xác suất đang là 50% hay 99%.
 
-Trong thực hành có nhiều hiệu ứng cố định hoặc biến công cụ, LPM kèm sai số chuẩn vững vẫn thường được dùng để xấp xỉ hiệu ứng biên trung bình. Với dữ liệu đếm, OLS có thể dự báo số âm và bỏ qua phương sai tăng theo trung bình. Với thời gian sống sót, vấn đề lớn nhất là *kiểm duyệt* (censoring): nhiều khách đến cuối kỳ vẫn chưa rời bỏ; xóa họ đi làm mất nhóm "sống lâu nhất" và gây chệch ngắn.
+LPM kèm sai số chuẩn vững vẫn thường được dùng để xấp xỉ hiệu ứng biên trung bình. Cách này tiện khi mô hình có nhiều hiệu ứng cố định hoặc biến công cụ. Với dữ liệu đếm, OLS có thể dự báo số âm và bỏ qua phương sai tăng theo trung bình. Với thời gian sống sót, vấn đề lớn nhất là *kiểm duyệt* (censoring): nhiều khách đến cuối kỳ vẫn chưa rời bỏ. Nếu xóa họ đi, ta mất nhóm "sống lâu nhất" và ước lượng thời gian gắn bó ngắn hơn thực tế.
 
 Nhóm này dùng **ước lượng hợp lý cực đại** (MLE) thay cho OLS. MLE gắn đúng phân phối cho `Y` theo `X` (Bernoulli, Poisson, Negative Binomial...) rồi tối đa hóa xác suất xảy ra dữ liệu. Nhờ đó dự báo nằm đúng miền và giữ được quan sát kiểm duyệt, đồng thời dùng bộ ba LR, Wald, LM và pseudo `R²` thay cho `t`, `F`, `R²`.
 
@@ -214,7 +214,7 @@ Nhóm này dùng **ước lượng hợp lý cực đại** (MLE) thay cho OLS. 
 **Lỗi thường gặp:** (1) Đọc `β̂` của Logit như OLS: `β̂ = 0,5` là thay đổi trên *log-odds*, không phải xác suất tăng 50%. (2) Thấy nhiều số 0 liền chạy Tobit hoặc ZIP: Tobit ép chung cơ chế quyết định; dữ liệu đếm thường chỉ cần Negative Binomial, hoặc dùng mô hình hai phần. (3) Chỉ nhìn Hosmer-Lemeshow: kết quả dễ đổi theo cách chia nhóm và cỡ mẫu, nên xem cùng AUC và *biểu đồ hiệu chuẩn* (calibration plot).
 {: .notice--warning}
 
-**Đọc thêm:** [Tobin (1958)](https://doi.org/10.2307/1907382); [Cox (1972)](https://doi.org/10.1111/j.2517-6161.1972.tb00899.x); [Hosmer & Lemeshow (1980)](https://doi.org/10.1080/03610928008827941); [Hausman & McFadden (1984)](https://doi.org/10.2307/1910997); [Vuong (1989)](https://doi.org/10.2307/1912557); [Brant (1990)](https://doi.org/10.2307/2532457); [Cameron & Trivedi (1990)](https://doi.org/10.1016/0304-4076\(90\)90014-k); [Grambsch & Therneau (1994)](https://doi.org/10.1093/biomet/81.3.515); [Wilson (2015)](https://doi.org/10.1016/j.econlet.2014.12.029). Giáo trình nền: Cameron & Trivedi, *Regression Analysis of Count Data*; Train, *Discrete Choice Methods with Simulation* (bản miễn phí trực tuyến).
+**Đọc thêm:** [Tobin (1958)](https://doi.org/10.2307/1907382); [Cox (1972)](https://doi.org/10.1111/j.2517-6161.1972.tb00899.x); [Hosmer & Lemeshow (1980)](https://doi.org/10.1080/03610928008827941); [Hausman & McFadden (1984)](https://doi.org/10.2307/1910997); [Vuong (1989)](https://doi.org/10.2307/1912557); [Brant (1990)](https://doi.org/10.2307/2532457); [Cameron & Trivedi (1990)](https://doi.org/10.1016/0304-4076%2890%2990014-k); [Grambsch & Therneau (1994)](https://doi.org/10.1093/biomet/81.3.515); [Wilson (2015)](https://doi.org/10.1016/j.econlet.2014.12.029). Giáo trình nền: Cameron & Trivedi, *Regression Analysis of Count Data*; Train, *Discrete Choice Methods with Simulation* (bản miễn phí trực tuyến).
 
 **Từ khóa:** Logit, Probit, Multinomial Logit, Ordered Logit, Poisson, Negative Binomial, Tobit, Cox, MLE, censoring.
 
@@ -236,7 +236,7 @@ Phương trình cơ bản là `Yᵢₜ = βXᵢₜ + αᵢ + uᵢₜ`, trong đ�
 * **Random Effects (RE / GLS):** Trừ một phần trung bình. Hiệu quả hơn FE và giữ được biến bất biến, nhưng bị chệch nếu `αᵢ` tương quan với `X`.
 * **First Difference:** Lấy sai phân `Yᵢₜ − Yᵢ,ₜ₋₁`. Cho kết quả như FE khi `T = 2` và tốt hơn FE khi sai số tự tương quan rất mạnh.
 * **Two-way FE:** Khử thêm `λₜ` theo thời gian để loại cú sốc chung (dịch bệnh, lạm phát, thay đổi luật).
-* **Dữ liệu bảng động (Difference GMM, System GMM):** Khi `Y` có quán tính (thêm `Yᵢ,ₜ₋₁` vào vế phải), FE bị chệch gọi là **Nickell bias** (phép trừ trung bình làm biến trễ tương quan sai số, bậc `1/T`, rất nặng khi `T` nhỏ). Difference GMM ([Arellano & Bond, 1991](https://doi.org/10.2307/2297968)) lấy sai phân và dùng trễ sâu (`t−2, t−3...`) làm biến công cụ. System GMM ([Blundell & Bond, 1998](https://doi.org/10.1016/s0304-4076\(98\)00009-8)) bổ sung phương trình dạng mức khi công cụ yếu, nhưng cần thêm giả định điều kiện ban đầu.
+* **Dữ liệu bảng động (Difference GMM, System GMM):** Khi `Y` có quán tính (thêm `Yᵢ,ₜ₋₁` vào vế phải), FE bị chệch, gọi là **Nickell bias**. Phép trừ trung bình làm biến trễ tương quan với sai số; độ chệch cỡ `1/T` nên rất nặng khi `T` nhỏ. Difference GMM ([Arellano & Bond, 1991](https://doi.org/10.2307/2297968)) lấy sai phân và dùng trễ sâu (`t−2, t−3...`) làm biến công cụ. System GMM ([Blundell & Bond, 1998](https://doi.org/10.1016/s0304-4076%2898%2900009-8)) bổ sung phương trình dạng mức khi công cụ yếu, nhưng cần thêm giả định điều kiện ban đầu.
 
 Với dữ liệu bảng vĩ mô có `T` dài (tỉnh, quốc gia), biến có thể không dừng như mục 2.4. Bạn cần kiểm định nghiệm đơn vị và đồng liên kết bảng trước khi chạy FE hay RE.
 
@@ -262,7 +262,7 @@ Với dữ liệu bảng vĩ mô có `T` dài (tỉnh, quốc gia), biến có t
 **Lỗi thường gặp:** (1) Dùng Hausman gốc khi có phương sai thay đổi hoặc tự tương quan thay vì bản vững hoặc cách Mundlak. (2) Thấy `p-value` Hansen gần `1` tưởng GMM rất tốt: thực ra đây thường là dấu hiệu quá nhiều biến công cụ (Roodman, 2009). (3) Quên rằng FE chỉ khử phần nội sinh bất biến theo thời gian, không xử lý biến bỏ sót đổi theo thời gian hay nhân quả ngược.
 {: .notice--warning}
 
-**Đọc thêm:** [Hausman (1978)](https://doi.org/10.2307/1913827); [Mundlak (1978)](https://doi.org/10.2307/1913646); [Breusch & Pagan (1980)](https://doi.org/10.2307/2297111); [Nickell (1981)](https://doi.org/10.2307/1911408); [Arellano & Bond (1991)](https://doi.org/10.2307/2297968); [Blundell & Bond (1998)](https://doi.org/10.1016/s0304-4076\(98\)00009-8); [Driscoll & Kraay (1998)](https://doi.org/10.1162/003465398557825); [Pesaran (2004)](https://doi.org/10.2139/ssrn.572504); [Roodman (2009)](https://doi.org/10.1111/j.1468-0084.2008.00542.x). Giáo trình nền: Wooldridge, *Econometric Analysis of Cross Section and Panel Data*; Baltagi, *Econometric Analysis of Panel Data*.
+**Đọc thêm:** [Hausman (1978)](https://doi.org/10.2307/1913827); [Mundlak (1978)](https://doi.org/10.2307/1913646); [Breusch & Pagan (1980)](https://doi.org/10.2307/2297111); [Nickell (1981)](https://doi.org/10.2307/1911408); [Arellano & Bond (1991)](https://doi.org/10.2307/2297968); [Blundell & Bond (1998)](https://doi.org/10.1016/s0304-4076%2898%2900009-8); [Driscoll & Kraay (1998)](https://doi.org/10.1162/003465398557825); [Pesaran (2004)](https://doi.org/10.2139/ssrn.572504); [Roodman (2009)](https://doi.org/10.1111/j.1468-0084.2008.00542.x). Giáo trình nền: Wooldridge, *Econometric Analysis of Cross Section and Panel Data*; Baltagi, *Econometric Analysis of Panel Data*.
 
 **Từ khóa:** dữ liệu bảng, panel data, Fixed Effects, Random Effects, Hausman, Mundlak, Nickell bias, System GMM, Driscoll-Kraay, Pesaran CD.
 
@@ -272,25 +272,25 @@ Các kiểm định này chạy trên phần dư đã lấy sai phân `Δuᵢₜ
 
 ### 2.4. Chuỗi thời gian
 
-**Dùng khi nào:** Dùng khi dữ liệu có thứ tự thời gian: dự báo doanh số tháng tới, đo tương tác lãi suất–lạm phát, cân bằng tỷ giá–giá nhập khẩu hoặc biến động giá cổ phiếu tụ cụm.
+**Dùng khi nào:** Dùng khi dữ liệu có thứ tự thời gian. Ví dụ: dự báo doanh số tháng tới, đo tương tác lãi suất–lạm phát, hoặc theo dõi giá cổ phiếu có giai đoạn sóng gió nối tiếp nhau.
 {: .notice--primary}
 
 **Mô hình tiêu biểu**
 
-Các quan sát chuỗi thời gian phụ thuộc lẫn nhau, phá vỡ giả định độc lập của OLS. Nếu hồi quy hai chuỗi không dừng nhưng cùng xu hướng tăng, bạn dễ nhận `R²` cao và `p-value` rất nhỏ giả tạo. Đó là **hồi quy giả mạo** (spurious regression, [Granger & Newbold, 1974](https://doi.org/10.1016/0304-4076\(74\)90034-7)) vì thống kê `t`, `F` phình to theo cỡ mẫu.
+Các quan sát chuỗi thời gian phụ thuộc lẫn nhau, phá vỡ giả định độc lập của OLS. Nếu hồi quy hai chuỗi không dừng nhưng cùng xu hướng tăng, bạn dễ nhận `R²` cao và `p-value` rất nhỏ giả tạo. Đó là **hồi quy giả mạo** (spurious regression, [Granger & Newbold, 1974](https://doi.org/10.1016/0304-4076%2874%2990034-7)) vì thống kê `t`, `F` phình to theo cỡ mẫu.
 
-* **ARIMA / SARIMA (quy trình Box-Jenkins):** Dự báo một biến từ quá khứ của nó. Ba bước: lấy sai phân đến khi dừng và đọc ACF/PACF đoán bậc; so các mô hình cùng bậc sai phân bằng AIC/BIC (BIC phạt tham số nặng hơn); kiểm tra phần dư là *nhiễu trắng* (white noise).
+* **ARIMA / SARIMA (quy trình Box-Jenkins):** Dự báo một biến từ quá khứ của nó. Bước 1: lấy sai phân đến khi dừng và đọc ACF/PACF đoán bậc. Bước 2: so các mô hình cùng bậc sai phân bằng AIC/BIC (BIC phạt tham số nặng hơn). Bước 3: kiểm tra phần dư là *nhiễu trắng* (white noise).
 * **VAR ([Sims, 1980](https://doi.org/10.2307/1912017)):** Coi mọi biến đều nội sinh và chạy trên chuỗi dừng. Sau khi chọn độ trễ (AIC, BIC, HQ), bạn xem *hàm phản ứng xung* (IRF, Impulse Response Function). IRF dạng Cholesky phụ thuộc thứ tự sắp xếp biến nên cần lập luận rõ.
-* **Đồng liên kết và VECM:** Nếu các biến đều không dừng `I(1)` nhưng một tổ hợp tuyến tính lại dừng, chúng có cân bằng dài hạn. Sai phân máy móc làm mất thông tin này nên cần ước lượng VECM. Hệ số hiệu chỉnh sai số (ECT) của biến điều chỉnh cần âm (thường trong `(-1, 0)`) và có ý nghĩa.
+* **Đồng liên kết và VECM:** Nếu các biến đều không dừng `I(1)` nhưng một tổ hợp tuyến tính lại dừng, chúng có cân bằng dài hạn. Sai phân máy móc làm mất thông tin này nên cần ước lượng VECM. Trong phương trình của biến được chuẩn hóa hệ số về 1, hệ số hiệu chỉnh sai số (ECT) cần âm, thường trong `(-1, 0)`, và có ý nghĩa. Ở phương trình của biến còn lại, dấu có thể dương.
 * **ARDL bounds test ([Pesaran, Shin & Smith, 2001](https://doi.org/10.1002/jae.616)):** Áp dụng khi dữ liệu lẫn lộn `I(0)` và `I(1)`, tuyệt đối không có biến `I(2)`. Thống kê `F` trên cận trên là có đồng liên kết, dưới cận dưới là không, nằm giữa thì chưa kết luận được.
-* **ARCH / GARCH ([Engle, 1982](https://doi.org/10.2307/1912773); [Bollerslev, 1986](https://doi.org/10.1016/0304-4076\(86\)90063-1)):** Mô hình hóa hiện tượng *biến động tụ cụm* (volatility clustering, giai đoạn sóng gió nối tiếp nhau) thay vì chỉ sửa sai số chuẩn.
+* **ARCH / GARCH ([Engle, 1982](https://doi.org/10.2307/1912773); [Bollerslev, 1986](https://doi.org/10.1016/0304-4076%2886%2990063-1)):** Mô hình hóa hiện tượng *biến động tụ cụm* (volatility clustering, giai đoạn sóng gió nối tiếp nhau) thay vì chỉ sửa sai số chuẩn.
 
 Khi đánh giá dự báo, không dùng `R²` trong mẫu và không chia mẫu ngẫu nhiên kẻo lộ tương lai. Hãy giữ đoạn cuối làm *tập kiểm tra* (holdout) hoặc *dịch dần gốc dự báo* (rolling origin). Các thước đo gồm MAE, RMSE, MAPE (hỏng khi `Y` gần 0) và MASE ([Hyndman & Koehler, 2006](https://doi.org/10.1016/j.ijforecast.2006.03.001), `MASE < 1` là thắng dự báo ngây thơ).
 
 **Giả định cốt lõi**
 
 * **Tính dừng (stationarity):** Kỳ vọng và phương sai không đổi theo thời gian; hiệp phương sai chỉ phụ thuộc khoảng cách giữa hai thời điểm.
-* **Tính ổn định VAR:** Mọi nghiệm đặc trưng phải nằm trong vòng tròn đơn vị.
+* **Tính ổn định VAR:** Mọi trị riêng của ma trận đồng hành (companion matrix) phải nằm trong vòng tròn đơn vị. Có phần mềm báo nghiệm của đa thức đặc trưng, khi đó các nghiệm phải nằm *ngoài* vòng tròn.
 * **Điều kiện ARDL:** Biến phụ thuộc nên là `I(1)`, không có biến `I(2)` và phần dư không tự tương quan.
 * **Lựa chọn dạng hàm:** Vẽ đồ thị trước khi chọn đưa hằng số hay xu hướng vào các kiểm định nghiệm đơn vị.
 
@@ -299,16 +299,16 @@ Khi đánh giá dự báo, không dùng `R²` trong mẫu và không chia mẫu 
 | ADF, Phillips-Perron (`H₀`: chuỗi không dừng) | Kiểm tra nghiệm đơn vị (ADF thêm trễ; PP chỉnh phi tham số) | Tránh hồi quy giả mạo. Nếu không bác bỏ `H₀`, cần lấy sai phân rồi kiểm tra lại. |
 | KPSS (`H₀`: chuỗi dừng) | Kiểm chứng chéo với ADF/PP vì `H₀` đặt ngược chiều | Khi ADF bác bỏ và KPSS không bác bỏ thì chuỗi khá chắc là dừng. Hai kết quả mâu thuẫn gợi ý dừng quanh xu hướng, đứt gãy cấu trúc hoặc mẫu ngắn. |
 | Ljung-Box (`H₀`: không tự tương quan đến bậc `m`) | Phần dư ARIMA đã là nhiễu trắng chưa | Nếu bác bỏ `H₀`, mô hình vẫn bỏ sót thông tin theo thời gian và cần chỉnh lại bậc. |
-| Điều kiện ổn định VAR | Vị trí các nghiệm đặc trưng | Xác nhận hệ VAR không bùng nổ để các phân tích IRF có ý nghĩa. |
+| Điều kiện ổn định VAR | Vị trí các trị riêng (hoặc nghiệm đặc trưng) so với vòng tròn đơn vị | Xác nhận hệ VAR không bùng nổ để các phân tích IRF có ý nghĩa. |
 | Granger causality (`H₀`: các trễ của `X` bằng 0) | Quá khứ của `X` có giúp dự báo `Y` không | Chỉ dùng Wald/F trực tiếp khi chuỗi dừng; với chuỗi `I(1)` phải dùng Toda-Yamamoto (1995) hoặc VECM. |
-| Engle-Granger, Johansen, ARDL bounds (`H₀`: không đồng liên kết) | Cân bằng dài hạn (Engle-Granger: 2 biến; Johansen: kiểm định tuần tự `r` vector) | Xác định nên ước lượng mô hình sai phân thuần túy hay giữ cân bằng dài hạn qua VECM / ARDL-ECM. |
+| Engle-Granger, Johansen, ARDL bounds (`H₀`: không đồng liên kết) | Cân bằng dài hạn (Engle-Granger: chỉ tìm được một quan hệ, thường dùng với 2 biến; Johansen: tìm được nhiều quan hệ, kiểm định tuần tự số quan hệ `r`) | Xác định nên ước lượng mô hình sai phân thuần túy hay giữ cân bằng dài hạn qua VECM / ARDL-ECM. |
 | ARCH-LM (`H₀`: không có hiệu ứng ARCH) | Biến động (phương sai sai số) có tụ cụm không | Nếu bác bỏ `H₀`, nên chuyển sang ước lượng mô hình ARCH/GARCH. |
 | Diebold-Mariano (`H₀`: hai mô hình dự báo ngang nhau) | So sánh sai số dự báo của hai mô hình không lồng nhau | Kiểm tra mô hình A thắng B là do thực lực hay chỉ ngẫu nhiên. |
 
 **Lỗi thường gặp:** (1) Nhầm *nhân quả Granger* (Granger causality) với nhân quả thực sự: nó chỉ đo khả năng dự báo. (2) So sánh AIC giữa mô hình trên chuỗi gốc với mô hình trên chuỗi đã lấy sai phân. (3) Chạy kiểm định Granger bằng Wald/F thường trên chuỗi `I(1)` mà không dùng Toda-Yamamoto hoặc VECM.
 {: .notice--warning}
 
-**Đọc thêm:** [Granger (1969)](https://doi.org/10.2307/1912791); [Granger & Newbold (1974)](https://doi.org/10.1016/0304-4076\(74\)90034-7); [Ljung & Box (1978)](https://doi.org/10.1093/biomet/65.2.297); [Dickey & Fuller (1979)](https://doi.org/10.1080/01621459.1979.10482531); [Sims (1980)](https://doi.org/10.2307/1912017); [Engle (1982)](https://doi.org/10.2307/1912773); [Bollerslev (1986)](https://doi.org/10.1016/0304-4076\(86\)90063-1); [Engle & Granger (1987)](https://doi.org/10.2307/1913236); [Johansen (1988)](https://doi.org/10.1016/0165-1889\(88\)90041-3); [Phillips & Perron (1988)](https://doi.org/10.1093/biomet/75.2.335); [Kwiatkowski et al. (1992)](https://doi.org/10.1016/0304-4076\(92\)90104-y); [Diebold & Mariano (1995)](https://doi.org/10.1080/07350015.1995.10524599); [Toda & Yamamoto (1995)](https://doi.org/10.1016/0304-4076\(94\)01616-8); [Pesaran, Shin & Smith (2001)](https://doi.org/10.1002/jae.616); [Hyndman & Koehler (2006)](https://doi.org/10.1016/j.ijforecast.2006.03.001). Giáo trình nền: Hyndman & Athanasopoulos, *Forecasting: Principles and Practice* (bản miễn phí trực tuyến); Enders, *Applied Econometric Time Series*; Hamilton, *Time Series Analysis*.
+**Đọc thêm:** [Granger (1969)](https://doi.org/10.2307/1912791); [Granger & Newbold (1974)](https://doi.org/10.1016/0304-4076%2874%2990034-7); [Ljung & Box (1978)](https://doi.org/10.1093/biomet/65.2.297); [Dickey & Fuller (1979)](https://doi.org/10.1080/01621459.1979.10482531); [Sims (1980)](https://doi.org/10.2307/1912017); [Engle (1982)](https://doi.org/10.2307/1912773); [Bollerslev (1986)](https://doi.org/10.1016/0304-4076%2886%2990063-1); [Engle & Granger (1987)](https://doi.org/10.2307/1913236); [Johansen (1988)](https://doi.org/10.1016/0165-1889%2888%2990041-3); [Phillips & Perron (1988)](https://doi.org/10.1093/biomet/75.2.335); [Kwiatkowski et al. (1992)](https://doi.org/10.1016/0304-4076%2892%2990104-y); [Diebold & Mariano (1995)](https://doi.org/10.1080/07350015.1995.10524599); [Toda & Yamamoto (1995)](https://doi.org/10.1016/0304-4076%2894%2901616-8); [Pesaran, Shin & Smith (2001)](https://doi.org/10.1002/jae.616); [Hyndman & Koehler (2006)](https://doi.org/10.1016/j.ijforecast.2006.03.001). Giáo trình nền: Hyndman & Athanasopoulos, *Forecasting: Principles and Practice* (bản miễn phí trực tuyến); Enders, *Applied Econometric Time Series*; Hamilton, *Time Series Analysis*.
 
 **Từ khóa:** chuỗi thời gian, time series, tính dừng, ADF, KPSS, ARIMA, VAR, đồng liên kết, VECM, ARDL, GARCH, Granger.
 
@@ -318,7 +318,7 @@ Vì hai kiểm định đặt giả thuyết không ngược nhau: ADF đặt `H
 
 ### 2.5. Suy luận nhân quả
 
-**Dùng khi nào:** Dùng khi cần xử lý nội sinh và chứng minh tác động nhân quả, như hoàn tiền có *làm tăng* giao dịch không hay quy định mới có đổi hành vi không.
+**Dùng khi nào:** Dùng khi cần xử lý nội sinh và ước lượng tác động nhân quả. Ví dụ: hoàn tiền có *làm tăng* giao dịch không, quy định mới có đổi hành vi không.
 {: .notice--primary}
 
 **Mô hình tiêu biểu**
@@ -337,7 +337,7 @@ Ví dụ, khách tự đăng ký hoàn tiền vốn đã giao dịch nhiều, g�
 
 **Giả định cốt lõi**
 
-Giả định chung của khung này là **SUTVA**: can thiệp không lan tỏa sang đơn vị khác (ví dụ khách nhận hoàn tiền rủ bạn dùng ví sẽ vi phạm) và chỉ có một phiên bản can thiệp. Nhiều giả định nhận dạng không thể kiểm định trực tiếp vì nói về thứ không quan sát được. Do đó cần 3 lớp bằng chứng: lập luận thể chế/lý thuyết, kiểm định gián tiếp và kiểm định *placebo* (giả dược)/độ vững.
+Giả định chung của khung này là **SUTVA**: can thiệp không lan tỏa sang đơn vị khác và chỉ có một phiên bản can thiệp. Khách nhận hoàn tiền rủ bạn dùng ví là một ví dụ vi phạm. Nhiều giả định nhận dạng không thể kiểm định trực tiếp vì nói về thứ không quan sát được. Do đó cần 3 lớp bằng chứng: lập luận thể chế/lý thuyết, kiểm định gián tiếp và kiểm định *placebo* (giả dược)/độ vững.
 
 * **IV / 2SLS:** *Liên quan* (relevance: `Z` mạnh với `D`), *độc lập* (independence: `Z` như ngẫu nhiên), *loại trừ* (exclusion: `Z` chỉ qua `D` mới chạm `Y`) và *đơn điệu* (monotonicity) nếu diễn giải là LATE. Độc lập và loại trừ không kiểm định trực tiếp được.
 * **DiD:** *Xu hướng song song* (parallel trends: nếu không can thiệp, hai nhóm biến động giống nhau) và *không phản ứng trước* (no anticipation).
@@ -380,21 +380,21 @@ Mục tiêu của *học máy có giám sát* (supervised learning) đổi từ 
 
 Nhóm này không dùng `p-value` vì thường có hàng trăm biến và quan hệ phi tuyến. Không có công thức sai số chuẩn quen thuộc. Hơn nữa, mô hình khớp tốt trong mẫu vẫn có thể dự báo tệ ngoài mẫu.
 
-* **Ridge, LASSO, Elastic Net:** Thêm *hình phạt* (regularization) vào OLS để thu nhỏ hệ số; LASSO ép hệ số thừa về `0`. *Siêu tham số* (hyperparameter) gồm cường độ phạt `λ` và tỉ lệ trộn `α`. Mạnh: chống *quá khớp* (overfitting), giảm đa cộng tuyến, tự chọn biến (LASSO), chạy nhanh. Yếu: vẫn tuyến tính, khó bắt tương tác phức tạp; cần chuẩn hóa biến trên tập `train` trước.
+* **Ridge, LASSO, Elastic Net:** Thêm *hình phạt* (regularization) vào OLS để thu nhỏ hệ số; LASSO ép hệ số thừa về `0`. *Siêu tham số* (hyperparameter) gồm cường độ phạt `λ` và tỉ lệ trộn `α`. Mạnh: chống *quá khớp* (overfitting), giữ hệ số ổn định hơn khi có đa cộng tuyến, tự chọn biến (LASSO), chạy nhanh. Yếu: vẫn tuyến tính, khó bắt tương tác phức tạp; cần chuẩn hóa biến trên tập `train` trước.
 * **Cây quyết định (decision tree):** Chia dữ liệu bằng chuỗi câu hỏi có/không. Siêu tham số gồm độ sâu cây và số mẫu tối thiểu ở lá. Mạnh: trực quan, tự bắt phi tuyến. Yếu: rất dễ quá khớp và kém ổn định.
 * **Random Forest:** Trung bình hàng trăm cây học trên mẫu *bootstrap* (lấy mẫu có hoàn lại) và tập biến ngẫu nhiên. Siêu tham số gồm số cây và số biến xét mỗi nút. Mạnh: giảm mạnh phương sai, ít nhạy siêu tham số. Yếu: khó diễn giải, *ngoại suy* (extrapolation) kém.
 * **Gradient Boosting (XGBoost, LightGBM):** Xây cây tuần tự theo gradient âm hàm mất mát (với MSE chính là phần dư). Siêu tham số gồm tốc độ học, số cây, độ sâu và hình phạt. Mạnh: thường chính xác nhất trên dữ liệu dạng bảng. Yếu: nhiều siêu tham số, dễ quá khớp khi mẫu nhỏ.
 
 **Giả định cốt lõi**
 
-* **Đánh đổi độ chệch – phương sai (bias-variance tradeoff):** Sai số ngoài mẫu gồm độ chệch, phương sai và nhiễu bất khả kháng. Mô hình quá phức tạp sẽ học thuộc cả nhiễu.
+* **Đánh đổi độ chệch – phương sai (bias-variance tradeoff):** Sai số bình phương kỳ vọng ngoài mẫu gồm bình phương độ chệch, phương sai và nhiễu bất khả kháng. Mô hình quá phức tạp sẽ học thuộc cả nhiễu.
 * **Chia dữ liệu chuẩn:** Tập `train` để học tham số; `validation` để chọn mô hình và siêu tham số; `test` giữ kín, chỉ dùng một lần.
 * **Không rò rỉ dữ liệu (data leakage):** Chuẩn hóa, điền khuyết, chọn biến hay lấy mẫu lại đều phải làm riêng trên tập `train`. Nếu rò rỉ từ `test`, kết quả chỉ đẹp giả tạo.
 * **Tôn trọng cấu trúc dữ liệu:** Chuỗi thời gian không xáo trộn mà dùng cửa sổ mở rộng hoặc trượt. Dữ liệu nhóm (nhiều giao dịch cùng khách) phải chia theo nhóm (`GroupKFold`).
 
 | Kiểm định | Kiểm tra điều gì | Vì sao cần |
 | :--- | :--- | :--- |
-| `k-fold cross-validation` (`k = 5` hoặc `10`) | Chia `train` thành `k` phần, xoay vòng kiểm tra rồi lấy trung bình | Đo khả năng tổng quát hóa ngoài mẫu; kết hợp cửa sổ trượt cho chuỗi thời gian hoặc `GroupKFold` cho dữ liệu nhóm. |
+| `k-fold cross-validation` (`k = 5` hoặc `10`) | Chia `train` thành `k` phần, xoay vòng kiểm tra rồi lấy trung bình | Đo khả năng tổng quát hóa ngoài mẫu. `k = 5` hay `10` là thói quen thực hành, không phải quy tắc bắt buộc. Kết hợp cửa sổ trượt cho chuỗi thời gian hoặc `GroupKFold` cho dữ liệu nhóm. |
 | `MAE` (hồi quy) | Sai số tuyệt đối trung bình ngoài mẫu | Hợp khi mọi sai số nghiêm trọng như nhau và cần ít nhạy ngoại lai. |
 | `RMSE` (hồi quy) | Căn trung bình bình phương sai số | Phạt nặng sai số lớn. Hợp bài toán rủi ro cao như quản lý tồn kho. |
 | `Accuracy` (phân loại) | Tỉ lệ dự báo đúng tổng thể | Chỉ hợp khi các lớp cân bằng và chi phí hai loại sai lầm tương đương. |
@@ -451,7 +451,7 @@ Nhóm này nối suy luận nhân quả (2.5) với học máy (2.6). Ví dụ: 
 **Từ khóa:** học máy nhân quả, causal ML, Double ML, DML, Causal Forest, CATE, Neyman orthogonality, cross-fitting, AIPW, unconfoundedness.
 
 <details markdown="1"><summary>Câu hỏi tự kiểm tra: Double ML có thay thế được thiết kế IV, DiD hay RDD khi nghi ngờ tồn tại yếu tố nhiễu ẩn không?</summary>
-Không. Double ML và Causal Forest chỉ kiểm soát các biến quan sát `X` linh hoạt hơn mà không khử được nhiễu ẩn. Khi nghi ngờ có yếu tố ẩn, bạn vẫn cần thí nghiệm ngẫu nhiên (RCT) hoặc các thiết kế nhân quả ở mục 2.5.
+Không. Double ML và Causal Forest ở dạng cơ bản chỉ kiểm soát các biến quan sát `X` linh hoạt hơn mà không khử được nhiễu ẩn. Khi nghi ngờ có yếu tố ẩn, bạn vẫn cần thí nghiệm ngẫu nhiên (RCT) hoặc các thiết kế nhân quả ở mục 2.5. Double ML có biến thể kết hợp với IV hay DiD, nhưng khi đó chính thiết kế IV hay DiD mới xử lý nhiễu ẩn.
 </details>
 
 ### 2.8. Học không giám sát và phân tích nhân tố
@@ -461,7 +461,7 @@ Không. Double ML và Causal Forest chỉ kiểm soát các biến quan sát `X`
 
 **Mô hình tiêu biểu**
 
-Vì không có `Y`, không có "đáp án đúng" để đo sai số dự báo. Một vài kiểm định phụ trợ như Bartlett vẫn có `p-value`. Thay vào đó, ta đánh giá bằng *cấu trúc nội tại* (trong cụm gần, giữa cụm xa), *độ ổn định* và *ý nghĩa kinh tế*.
+Vì không có `Y`, không có "đáp án đúng" để đo sai số dự báo. Thay vào đó, ta đánh giá bằng *cấu trúc nội tại* (trong cụm gần, giữa cụm xa), *độ ổn định* và *ý nghĩa kinh tế*. Một vài kiểm định phụ trợ như Bartlett vẫn có `p-value`.
 
 * **K-means:** Chia dữ liệu thành `K` cụm để tổng bình phương khoảng cách đến tâm cụm nhỏ nhất.
 * **Phân cụm thứ bậc (hierarchical clustering):** Không cần chọn `K` trước. Thuật toán gộp dần điểm gần nhau thành *biểu đồ cây* (dendrogram), rồi cắt ở độ cao phù hợp.
@@ -486,13 +486,13 @@ Vì không có `Y`, không có "đáp án đúng" để đo sai số dự báo. 
 | `Silhouette` (Rousseeuw, 1987) | Mức gắn kết nội cụm so với cụm khác (`−1` đến `1`) | Giá trị càng gần `1`, các cụm càng tách bạch rõ ràng. |
 | `Gap statistic` (Tibshirani et al., 2001) | So sánh cụm tìm được với dữ liệu ngẫu nhiên đều | Tránh chia cụm giả trên dữ liệu vốn không có cấu trúc. |
 | Độ ổn định mẫu con | Chạy lại trên mẫu con có ra nhóm tương tự không | Đảm bảo cụm ổn định chứ không sinh ra do nhiễu ngẫu nhiên. |
-| `KMO` (Kaiser, 1974) | Dữ liệu có đủ phù hợp để rút nhân tố không | Ngưỡng `≥ 0,5` chấp nhận được; `≥ 0,8` rất tốt. |
-| `Bartlett's test of sphericity` (`H₀`: ma trận tương quan là ma trận đơn vị) | Các biến có tương quan với nhau không | Cần bác bỏ `H₀` trước khi chạy EFA; nếu không, dữ liệu không có nhân tố chung. |
+| `KMO` (Kaiser, 1970) | Dữ liệu có đủ phù hợp để rút nhân tố không | Dưới `0,5` là không dùng được; `0,5`–`0,6` vẫn rất yếu; từ `0,8` trở lên là tốt. |
+| `Bartlett's test of sphericity` (`H₀`: ma trận tương quan là ma trận đơn vị) | Các biến có tương quan với nhau không | Nên bác bỏ `H₀` trước khi chạy EFA; nếu không, chưa đủ bằng chứng là các biến có tương quan để rút nhân tố. Mẫu lớn gần như luôn bác bỏ, nên xem kèm `KMO`. |
 
 **Lỗi thường gặp:** (1) Quên chuẩn hóa biến trước `K-means`, để biến đơn vị lớn như thu nhập tính bằng đồng chi phối khoảng cách. (2) Nhầm `PCA` với `EFA`, dùng `PCA` để kiểm định thang đo khảo sát. (3) Chọn số cụm theo cảm tính mà bỏ qua kiểm tra độ ổn định và ý nghĩa kinh tế.
 {: .notice--warning}
 
-**Đọc thêm:** [Kaiser (1974)](https://doi.org/10.1007/bf02291575); [Rousseeuw (1987)](https://doi.org/10.1016/0377-0427\(87\)90125-7); [Tibshirani, Walther & Hastie (2001)](https://doi.org/10.1111/1467-9868.00293). Giáo trình nền: James et al., *An Introduction to Statistical Learning* (chương về học không giám sát).
+**Đọc thêm:** [Kaiser (1970)](https://doi.org/10.1007/bf02291817); [Rousseeuw (1987)](https://doi.org/10.1016/0377-0427%2887%2990125-7); [Tibshirani, Walther & Hastie (2001)](https://doi.org/10.1111/1467-9868.00293). Giáo trình nền: James et al., *An Introduction to Statistical Learning* (chương về học không giám sát).
 
 **Từ khóa:** học không giám sát, unsupervised learning, K-means, phân cụm thứ bậc, dendrogram, PCA, EFA, silhouette, gap statistic, KMO.
 
@@ -650,7 +650,7 @@ Mỗi mô hình là một tập giả định. Bộ kiểm định chính là c�
 </details>
 
 <details markdown="1"><summary>3. Có ba loại kiểm định nào? Cách đọc `p-value` trong kiểm định chẩn đoán ra sao?</summary>
-Gồm kiểm định giả thuyết về tham số (`t`, `F`, Wald/LR/LM), kiểm định chẩn đoán giả định (Breusch-Pagan, ADF, Hansen...) và kiểm định lựa chọn mô hình (Hausman, Vuong). Trong chẩn đoán, `H₀` thường là giả định đúng nên `p < 0,05` báo hiệu vi phạm; `p ≥ 0,05` chỉ là chưa đủ bằng chứng bác bỏ (riêng ADF đặt ngược `H₀` là không dừng).
+Gồm kiểm định giả thuyết về tham số (`t`, `F`, Wald/LR/LM), kiểm định chẩn đoán giả định (Breusch-Pagan, ADF, Hansen...) và kiểm định lựa chọn mô hình (Hausman, Vuong). Trong chẩn đoán, `H₀` thường là giả định đúng nên `p < 0,05` báo hiệu vi phạm; `p ≥ 0,05` chỉ là chưa đủ bằng chứng bác bỏ (ADF và Phillips-Perron đặt ngược `H₀` là không dừng).
 </details>
 
 <details markdown="1"><summary>4. Giả định nào của OLS khi vi phạm làm hỏng `β̂`, giả định nào chỉ làm hỏng sai số chuẩn?</summary>
@@ -707,7 +707,8 @@ PCA nén toàn bộ phương sai thành ít chỉ số; EFA chỉ phân tích ph
 **2. Mô hình là tập giả định:** Kiểm định tồn tại để kiểm tra các giả định đó có đứng vững trên dữ liệu thật hay không.  
 **3. Nội sinh nguy hiểm nhất:** Vi phạm này làm sai chính `β̂`; đổi sai số chuẩn hay thêm dữ liệu đều khó cứu được.  
 **4. Đánh giá đúng mục tiêu:** Giải thích dựa vào nhận dạng và độ vững; dự báo dựa vào sai số ngoài mẫu và so mô hình nền.  
-**5. Ngưỡng số chỉ là quy ước:** Các mốc như `p < 0,05`, `F > 10` hay `HTMT < 0,85` là quy ước thực hành, nên ghi rõ nguồn khi viết luận văn.
+**5. Ngưỡng số chỉ là quy ước:** Các mốc như `p < 0,05`, `F > 10` hay `HTMT < 0,85` là quy ước thực hành, nên ghi rõ nguồn khi viết luận văn.  
+**6. Bẫy cần tránh:** Đọc `p < 0,05` hay SHAP thành nhân quả; coi `p ≥ 0,05` là giả định đúng; xử lý dữ liệu trước khi chia tập; chọn mô hình phức tạp mà chưa so với mô hình nền.
 {: .notice--success}
 
 ## Tài liệu tham khảo
@@ -721,16 +722,16 @@ Mọi bài báo dưới đây đều đã được đối chiếu trên OpenAlex
 * [Arellano & Bond (1991)](https://doi.org/10.2307/2297968) — mục 2.3
 * [Athey & Imbens (2019), *Machine Learning Methods That Economists Should Know About*](https://doi.org/10.1146/annurev-economics-080217-053433) — Phần 1, 5
 * [Athey, Tibshirani & Wager (2019)](https://doi.org/10.1214/18-aos1709) — mục 2.7
-* [Blundell & Bond (1998)](https://doi.org/10.1016/s0304-4076\(98\)00009-8) — mục 2.3
-* [Bollerslev (1986)](https://doi.org/10.1016/0304-4076\(86\)90063-1) — mục 2.4
+* [Blundell & Bond (1998)](https://doi.org/10.1016/s0304-4076%2898%2900009-8) — mục 2.3
+* [Bollerslev (1986)](https://doi.org/10.1016/0304-4076%2886%2990063-1) — mục 2.4
 * [Brant (1990)](https://doi.org/10.2307/2532457) — mục 2.2
 * [Breiman (2001)](https://doi.org/10.1214/ss/1009213726) — mục 1.1, 5
-* [Breusch (1978) & Godfrey (1978)](https://doi.org/10.2307/1913830) — mục 2.1
+* [Breusch (1978)](https://doi.org/10.1111/j.1467-8454.1978.tb00635.x) — mục 2.1
 * [Breusch & Pagan (1979)](https://doi.org/10.2307/1911963) — mục 2.1
 * [Breusch & Pagan (1980)](https://doi.org/10.2307/2297111) — mục 1.3, 2.3
 * [Callaway & Sant'Anna (2021)](https://doi.org/10.1016/j.jeconom.2020.12.001) — mục 2.5
 * [Calonico, Cattaneo & Titiunik (2014)](https://doi.org/10.3982/ecta11757) — mục 2.5
-* [Cameron & Trivedi (1990)](https://doi.org/10.1016/0304-4076\(90\)90014-k) — mục 2.2
+* [Cameron & Trivedi (1990)](https://doi.org/10.1016/0304-4076%2890%2990014-k) — mục 2.2
 * [Chernozhukov et al. (2018)](https://doi.org/10.1111/ectj.12097) — mục 2.7
 * [Chernozhukov, Demirer, Duflo & Fernández-Val (NBER 2018, Econometrica 2025)](https://doi.org/10.3386/w24678) — mục 2.7
 * [Cox (1972)](https://doi.org/10.1111/j.2517-6161.1972.tb00899.x) — mục 2.2
@@ -741,10 +742,11 @@ Mọi bài báo dưới đây đều đã được đối chiếu trên OpenAlex
 * [Engle (1982)](https://doi.org/10.2307/1912773) — mục 2.4
 * [Engle & Granger (1987)](https://doi.org/10.2307/1913236) — mục 2.4
 * [Fornell & Larcker (1981)](https://doi.org/10.1177/002224378101800104) — mục 2.9
+* [Godfrey (1978)](https://doi.org/10.2307/1913830) — mục 2.1
 * [Goodman-Bacon (2021)](https://doi.org/10.1016/j.jeconom.2021.03.014) — mục 2.5
 * [Grambsch & Therneau (1994)](https://doi.org/10.1093/biomet/81.3.515) — mục 2.2
 * [Granger (1969)](https://doi.org/10.2307/1912791) — mục 2.4
-* [Granger & Newbold (1974)](https://doi.org/10.1016/0304-4076\(74\)90034-7) — mục 2.4
+* [Granger & Newbold (1974)](https://doi.org/10.1016/0304-4076%2874%2990034-7) — mục 2.4
 * [Hair et al. (2019)](https://doi.org/10.1108/ebr-11-2018-0203) — mục 2.9
 * [Hausman (1978)](https://doi.org/10.2307/1913827) — mục 2.1, 2.3
 * [Hausman & McFadden (1984)](https://doi.org/10.2307/1910997) — mục 2.2
@@ -754,12 +756,12 @@ Mọi bài báo dưới đây đều đã được đối chiếu trên OpenAlex
 * [Hyndman & Koehler (2006)](https://doi.org/10.1016/j.ijforecast.2006.03.001) — mục 2.4
 * [Imbens & Angrist (1994)](https://doi.org/10.2307/2951620) — mục 2.5
 * [Imbens & Lemieux (2008)](https://doi.org/10.1016/j.jeconom.2007.05.001) — mục 2.5
-* [Jarque & Bera (1980)](https://doi.org/10.1016/0165-1765\(80\)90024-5) — mục 2.1
-* [Johansen (1988)](https://doi.org/10.1016/0165-1889\(88\)90041-3) — mục 2.4
-* [Kaiser (1974)](https://doi.org/10.1007/bf02291575) — mục 2.8
+* [Jarque & Bera (1980)](https://doi.org/10.1016/0165-1765%2880%2990024-5) — mục 2.1
+* [Johansen (1988)](https://doi.org/10.1016/0165-1889%2888%2990041-3) — mục 2.4
+* [Kaiser (1970)](https://doi.org/10.1007/bf02291817) — mục 2.8
 * [King & Nielsen (2019)](https://doi.org/10.1017/pan.2019.11) — mục 2.5
 * [Kock (2015)](https://doi.org/10.4018/ijec.2015100101) — mục 2.9
-* [Kwiatkowski et al. (1992)](https://doi.org/10.1016/0304-4076\(92\)90104-y) — mục 2.4
+* [Kwiatkowski et al. (1992)](https://doi.org/10.1016/0304-4076%2892%2990104-y) — mục 2.4
 * [Ljung & Box (1978)](https://doi.org/10.1093/biomet/65.2.297) — mục 2.4
 * [Lundberg & Lee (2017)](https://doi.org/10.48550/arxiv.1705.07874) — mục 2.6
 * [Makridakis, Spiliotis & Assimakopoulos (2018)](https://doi.org/10.1016/j.ijforecast.2018.06.001) — mục 2.10
@@ -779,7 +781,7 @@ Mọi bài báo dưới đây đều đã được đối chiếu trên OpenAlex
 * [Roodman (2009)](https://doi.org/10.1111/j.1468-0084.2008.00542.x) — mục 2.3
 * [Rosenbaum & Rubin (1983)](https://doi.org/10.1093/biomet/70.1.41) — mục 2.5
 * [Roth (2022)](https://doi.org/10.1257/aeri.20210236) — mục 2.5
-* [Rousseeuw (1987)](https://doi.org/10.1016/0377-0427\(87\)90125-7) — mục 2.8
+* [Rousseeuw (1987)](https://doi.org/10.1016/0377-0427%2887%2990125-7) — mục 2.8
 * [Rubin (1974)](https://doi.org/10.1037/h0037350) — mục 2.5
 * [Shmueli (2010)](https://doi.org/10.1214/10-sts330) — mục 1.1, 5
 * [Shmueli et al. (2019)](https://doi.org/10.1108/ejm-02-2019-0189) — mục 2.9
@@ -787,7 +789,7 @@ Mọi bài báo dưới đây đều đã được đối chiếu trên OpenAlex
 * [Stock & Yogo (2005)](https://doi.org/10.1017/cbo9780511614491.006) — mục 2.5
 * [Tibshirani, Walther & Hastie (2001)](https://doi.org/10.1111/1467-9868.00293) — mục 2.8
 * [Tobin (1958)](https://doi.org/10.2307/1907382) — mục 2.2
-* [Toda & Yamamoto (1995)](https://doi.org/10.1016/0304-4076\(94\)01616-8) — mục 2.4
+* [Toda & Yamamoto (1995)](https://doi.org/10.1016/0304-4076%2894%2901616-8) — mục 2.4
 * [Vuong (1989)](https://doi.org/10.2307/1912557) — mục 2.2
 * [Wager & Athey (2018)](https://doi.org/10.1080/01621459.2017.1319839) — mục 2.7
 * [White (1980)](https://doi.org/10.2307/1912934) — mục 2.1
