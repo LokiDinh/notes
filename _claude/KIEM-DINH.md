@@ -211,7 +211,7 @@ Các chủ đề mới: Gemini đề xuất hình ảnh theo cùng mẫu (có c�
 | KHDL | 1. Khám phá dữ liệu (EDA) | Vòng 1, kiểm định đầy đủ và sửa, 21/12/2026 | 1 / 1 → 3 / 2 | Không (chờ người dùng đọc để gỡ nhãn nháp) |
 | KHDL | 2. Chuẩn hóa dữ liệu và biến đổi log | Vòng 1, kiểm định đầy đủ và sửa, 21/12/2026 | 1 / 1 → 3 / 2 | Không (chờ người dùng đọc để gỡ nhãn nháp) |
 | KHDL | 4–7 | Chưa kiểm | | |
-| Kiến thức tự tìm hiểu | Bản đồ các nhóm mô hình | Vòng 1, kiểm định đầy đủ, đã sửa P2, 24/12/2026 | 1 / 1 | 10 lỗi P1 chờ duyệt |
+| Kiến thức tự tìm hiểu | Bản đồ các nhóm mô hình | Vòng 1, kiểm định đầy đủ và sửa, 24/12/2026 | 1 / 1 → 3 / 2 | Không |
 
 ## Nhật ký thay đổi
 
@@ -221,3 +221,4 @@ Các chủ đề mới: Gemini đề xuất hình ảnh theo cùng mẫu (có c�
 - 21/12/2026: kiểm định đầy đủ bài 1 (EDA), lập bảng thuật ngữ `kiem-dinh/thuat-ngu-khdl.md` lần đầu (chọn "xác thực chéo"; bài 2, 5, 6 còn dùng "kiểm tra chéo", "kiểm định chéo").
 - 21/12/2026: kiểm định đầy đủ bài 2 (chuẩn hóa), phiếu `kiem-dinh/khdl-chuan-hoa-du-lieu.md`. Chạy lõi tính toán của mô phỏng bằng node trong sandbox để đối chiếu số qua nhiều seed (trang thật chỉ dùng để kiểm console và chiều cao iframe). Cách này rẻ hơn bấm từng nút trên trình duyệt. Sửa xong theo phiếu (Claude viết lại trực tiếp); mô phỏng giữ hai cột tới 480px, iframe 720px.
 - 24/12/2026: kiểm định đầy đủ bài "Bản đồ các nhóm mô hình", phiếu `kiem-dinh/kien-thuc-cac-nhom-mo-hinh.md`. Kiểm DOI hàng loạt bằng cách gọi OpenAlex từ trang thật trong trình duyệt (sandbox bị chặn). Trong link DOI, viết ngoặc thành `%28`, `%29`, không viết `\(`.
+- 24/12/2026: sửa xong bài "Bản đồ các nhóm mô hình". Cách đưa nội dung dài vào Gemini gọn hơn `postMessage`: ghi yêu cầu và các đoạn gốc vào một tệp .txt, đính kèm vào cuộc trò chuyện Gemini bằng công cụ tải tệp của Chrome, dặn trả về một khối code có mã đoạn. Tệp khoảng 10.700 ký tự, 15 đoạn, chạy khoảng 6 phút.
