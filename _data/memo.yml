@@ -1,0 +1,20 @@
+# Nhãn dùng chung cho hộp Memo và trang /memo/ (xem _claude/MEMO.md).
+# Chỉ 3 loại cho toàn site. Thêm môn mới vào mục "mon".
+loai:
+  truc-giac:
+    ten: "Trực giác"
+    icon: "fas fa-lightbulb"
+  chan-doan:
+    ten: "Chẩn đoán"
+    icon: "fas fa-stethoscope"
+  bay:
+    ten: "Bẫy"
+    icon: "fas fa-triangle-exclamation"
+
+mon:
+  khdl:
+    ten: "Khoa học dữ liệu ứng dụng"
+    ngan: "KHDL"
+  kinh-te-luong:
+    ten: "Kinh tế lượng"
+    ngan: "Kinh tế lượng"

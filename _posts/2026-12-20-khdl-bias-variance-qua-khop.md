@@ -77,6 +77,11 @@ Mỗi phần mang một ý nghĩa riêng và cần cách xử lý riêng:
 
 Một lưu ý cho người học kinh tế lượng: chữ *bias* mang sắc thái khác nhau giữa hai lĩnh vực. Trong kinh tế lượng, *bias* là độ chệch của ước lượng hệ số $\hat{\beta}$ so với tham số thật $\beta$. Mục tiêu thường là ước lượng không chệch để diễn giải hệ số. Trong học máy, *bias* là sai số dự báo có hệ thống. Người làm mô hình sẵn sàng **chấp nhận một chút chệch** nếu nhờ đó phương sai giảm mạnh và tổng lỗi dự báo nhỏ hơn.
 
+{% endraw %}
+
+{% include memo.html id="khdl-bias-variance-lech-tam-run-tay" %}
+
+{% raw %}
 ## Độ phức tạp mô hình và đường cong lỗi hình chữ U
 
 Nếu tổng lỗi gồm chệch, phương sai và nhiễu, sao không giảm cả chệch lẫn phương sai về 0? Câu trả lời nằm ở **sự đánh đổi chệch–phương sai (bias–variance tradeoff)**, gắn với độ phức tạp của mô hình.
@@ -124,6 +129,11 @@ Trong hồi quy có một dấu hiệu cảnh báo rất mạnh: **$R^2$ trên d
 
 Vì vậy, luôn đọc $R^2$ kèm một thước đo sai số theo đơn vị gốc. Hai thước đo hay dùng là RMSE (căn của trung bình bình phương sai số) và MAE (trung bình trị tuyệt đối sai số).
 
+{% endraw %}
+
+{% include memo.html id="khdl-bias-variance-doc-cap-loi" %}
+
+{% raw %}
 ## Quy trình chẩn đoán và xử lý từng bước
 
 ![Lược đồ quy trình chẩn đoán thiếu khớp và quá khớp](/notes/assets/img/khdl/bias-variance-qua-khop-quy-trinh-chan-doan.svg)
@@ -152,6 +162,11 @@ So kết quả với một **mô hình cơ sở (baseline)**: luôn đoán trung
 
 **Siêu tham số (hyperparameter)** là các "nút vặn" ta đặt trước khi huấn luyện, như bậc đa thức hay số láng giềng $k$. Dùng `GridSearchCV` trên cùng bộ fold xác thực chéo để thử nhiều giá trị và chọn giá trị tốt nhất. Nếu giá trị tốt nhất nằm sát rìa lưới thử, hãy mở rộng lưới về phía đó rồi chạy lại. Tuyệt đối không dùng tập test để dò siêu tham số. Làm vậy biến tập test thành một phần của quá trình học, và ta mất thước đo khách quan.
 
+{% endraw %}
+
+{% include memo.html id="khdl-bias-variance-bay-them-du-lieu" %}
+
+{% raw %}
 ## Liên hệ với kNN, cây quyết định và Ridge/Lasso
 
 Mỗi thuật toán có cơ chế riêng, nhưng thuật toán nào cũng có những nút vặn siêu tham số quyết định vị trí của mô hình trên trục đánh đổi chệch–phương sai.

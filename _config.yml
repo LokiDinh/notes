@@ -12,6 +12,10 @@ search: true
 search_full_content: true
 enable_copy_code_button: true
 
+collections:
+  memos:
+    output: false   # Memo: mỗi file một hộp, xem _claude/MEMO.md
+
 markdown: kramdown
 kramdown:
   input: GFM

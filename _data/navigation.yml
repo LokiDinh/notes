@@ -9,6 +9,8 @@ main:
     url: /marketing/
   - title: "Ôn thi hạng B"
     url: /on-thi-ly-thuyet-hang-b/
+  - title: "Memo"
+    url: /memo/
   - title: "Trợ lý làm bài"
     url: /tro-ly-lam-bai/
   - title: "Portfolio ↗"

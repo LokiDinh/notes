@@ -1,0 +1,24 @@
+{%- comment -%}
+  Hộp Memo (xem _claude/MEMO.md). Đặt NGOÀI khối raw.
+  include memo.html            → mọi Memo của trang này, theo thu_tu
+  include memo.html id="slug"  → đúng một Memo (slug = tên file trong _memos, bỏ .md)
+{%- endcomment -%}
+{%- if include.id -%}
+  {%- assign memo_ds = site.memos | where_exp: "m", "m.slug == include.id" -%}
+{%- else -%}
+  {%- assign memo_ds = site.memos | where: "trang", page.url | sort: "thu_tu" -%}
+{%- endif -%}
+{%- for m in memo_ds -%}
+{%- assign l = site.data.memo.loai[m.loai] -%}
+{%- assign mon = site.data.memo.mon[m.mon] -%}
+<div class="memo memo--{{ m.loai }}" id="memo-{{ m.slug }}">
+<div class="memo__head">
+<span class="memo__loai"><i class="{{ l.icon }}" aria-hidden="true"></i> {{ l.ten }}</span>
+<p class="memo__title">{{ mon.ngan | default: m.mon }} Memo · {{ m.tieu_de }}</p>
+</div>
+<div class="memo__body">
+{{ m.content | markdownify }}
+</div>
+<div class="memo__foot">Loại: {{ l.ten }} · Thẻ: {{ m.the | join: ", " }} · <a href="{{ '/memo/' | relative_url }}">Tất cả Memo</a></div>
+</div>
+{%- endfor -%}

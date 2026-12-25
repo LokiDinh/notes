@@ -46,3 +46,81 @@ $max-width: 1600px;
 @media (max-width: 1023px) {
   .side-extra { display: none; }
 }
+
+/* ---------- Memo (hộp ghi nhớ kiểu Kotler, xem _claude/MEMO.md) ---------- */
+.memo {
+  --memo-head-bg: #E3EFFB; --memo-border: #BFD8F2; --memo-head-text: #2B5A87;
+  --memo-body-bg: #FFFBF7; --memo-goc-bg: #FFF3EA;
+  margin: 1.5em 0;
+  border: 1px solid var(--memo-border);
+  border-radius: 12px;
+  background: var(--memo-body-bg);
+  overflow: hidden;
+  font-size: $type-size-6;
+  line-height: 1.6;
+}
+.memo--truc-giac { --memo-head-bg: #E3EFFB; --memo-border: #BFD8F2; --memo-head-text: #2B5A87; }
+.memo--chan-doan { --memo-head-bg: #E4F3E2; --memo-border: #BFE0BA; --memo-head-text: #336B2E; }
+.memo--bay       { --memo-head-bg: #FFE8D6; --memo-border: #F7C9A3; --memo-head-text: #8A4A14; }
+
+.memo__head {
+  padding: 0.6em 1em;
+  background: var(--memo-head-bg);
+  border-bottom: 1px solid var(--memo-border);
+  color: var(--memo-head-text);
+}
+.memo__loai {
+  display: inline-block;
+  font-size: $type-size-7;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.memo__title { margin: 0.2em 0 0; font-weight: bold; font-size: 1.05em; line-height: 1.4; }
+.memo__body { padding: 0.8em 1em 0.2em; }
+.memo__body p, .memo__body ul, .memo__body table { margin-bottom: 0.8em; }
+.memo__body ul { padding-left: 1.2em; }
+.memo__body table { display: table; width: 100%; font-size: $type-size-7; }
+.memo__goc-nhin {
+  padding: 0.6em 0.8em;
+  background: var(--memo-goc-bg);
+  border-radius: 8px;
+}
+.memo__foot {
+  padding: 0.5em 1em;
+  border-top: 1px dashed var(--memo-border);
+  font-size: $type-size-7;
+  color: $muted-text-color;
+}
+
+/* Chế độ tối: site hiện dùng skin "default" (không có chế độ tối).
+   Bật khi trang có thuộc tính data-theme="dark" trên thẻ html. */
+html[data-theme="dark"] {
+  .memo { --memo-body-bg: transparent; --memo-goc-bg: #3A2A20; }
+  .memo--truc-giac { --memo-head-bg: #1F3347; --memo-border: #36577A; --memo-head-text: #CFE3F7; }
+  .memo--chan-doan { --memo-head-bg: #22371F; --memo-border: #3E6438; --memo-head-text: #D3EDCF; }
+  .memo--bay       { --memo-head-bg: #4A2E1C; --memo-border: #7A4E2E; --memo-head-text: #FFD9BC; }
+}
+
+/* Trang tổng hợp /memo/ */
+.memo-loc { margin: 1em 0; display: flex; flex-wrap: wrap; gap: 0.4em; align-items: center; }
+.memo-loc span { font-size: $type-size-7; color: $muted-text-color; margin-right: 0.2em; }
+.memo-loc button {
+  padding: 0.25em 0.8em;
+  border: 1px solid $border-color;
+  border-radius: 999px;
+  background: $background-color;
+  font-size: $type-size-7;
+  cursor: pointer;
+  &.is-active { border-color: $primary-color; color: $primary-color; font-weight: bold; }
+}
+.memo-luoi {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1em;
+  align-items: start;
+  .memo { margin: 0; }
+  details > summary { cursor: pointer; font-size: $type-size-7; color: $primary-color; padding: 0.5em 1em; }
+  details[open] > summary { border-bottom: 1px dashed var(--memo-border); }
+}
+.memo-the__mon { font-size: $type-size-7; font-weight: normal; opacity: 0.85; }
