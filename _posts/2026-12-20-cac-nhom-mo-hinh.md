@@ -62,6 +62,11 @@ Ngoài ra còn mục tiêu thứ ba là **khám phá cấu trúc** khi không c�
 | Công cụ đánh giá | Kiểm định giả thuyết, giả định và nhận dạng | Chia train/test, cross-validation, RMSE, AUC | Silhouette, độ ổn định, ý nghĩa kinh tế |
 | Ví dụ mô hình | OLS, FE, IV, DiD | XGBoost, ARIMA, LSTM | K-means, PCA |
 
+{% endraw %}
+
+{% include memo.html id="ktl-ban-do-mo-hinh-giai-thich-hay-du-bao" %}
+
+{% raw %}
 ### 1.2. Mô hình là một tập giả định, kiểm định là cách kiểm tra giả định
 
 Đây là ý quan trọng nhất của cả tài liệu: mỗi mô hình là một tập giả định. Kiểm định kiểm tra được một phần; phần còn lại phải dựa vào thiết kế nghiên cứu.
@@ -104,6 +109,11 @@ Với mẫu lớn, ba kiểm định này cho kết luận tương đương nhau
 
 Có một ngoại lệ đáng nhớ trong chuỗi thời gian. Kiểm định ADF (và Phillips-Perron) đặt `H₀` là "chuỗi không dừng", tức trạng thái giả định bị vi phạm. Ngược lại, KPSS đặt `H₀` là "chuỗi dừng", đúng theo quy tắc chung.
 
+{% endraw %}
+
+{% include memo.html id="ktl-ban-do-mo-hinh-p-value-chan-doan" %}
+
+{% raw %}
 ### 1.4. Bốn câu hỏi để định vị một bài toán
 
 Trước khi chọn mô hình cho dữ liệu mới, hãy trả lời lần lượt bốn câu hỏi sau:
@@ -183,6 +193,11 @@ Ba nguồn gây nội sinh gồm *bỏ sót biến* (omitted variable), *nhân q
 Phương sai thay đổi chỉ làm hỏng sai số chuẩn, còn hệ số `β̂` trung bình vẫn đúng và có thể khắc phục bằng sai số chuẩn vững. Ngược lại, nội sinh làm chệch chính `β̂` (thậm chí ngược dấu) và không công thức sai số chuẩn nào hay việc tăng cỡ mẫu sửa được.
 </details>
 
+{% endraw %}
+
+{% include memo.html id="ktl-ban-do-mo-hinh-noi-sinh-hay-phuong-sai" %}
+
+{% raw %}
 ### 2.2. Biến phụ thuộc giới hạn và phân tích sống sót
 
 **Dùng khi nào:** Dùng khi `Y` không liên tục trên toàn trục số: nhị phân, đa lựa chọn, thứ bậc, số đếm, bị kiểm duyệt hoặc thời gian đến sự kiện.
