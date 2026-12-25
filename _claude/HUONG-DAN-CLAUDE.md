@@ -4,7 +4,7 @@
 > Khi cấu trúc, quy ước hay quy trình thay đổi, Claude cập nhật file này qua kết nối GitHub (repo `LokiDinh/notes`, nhánh `main`, đường dẫn `_claude/HUONG-DAN-CLAUDE.md`) và ghi ngày vào mục "Nhật ký thay đổi" cuối file.
 > Thư mục `_claude/` bắt đầu bằng dấu gạch dưới nên Jekyll bỏ qua, file không xuất hiện trên website.
 
-Cập nhật lần cuối: 25/12/2026 (triển khai Memo)
+Cập nhật lần cuối: 26/12/2026 (Memo cho bài bản đồ các nhóm mô hình)
 
 ---
 
@@ -253,7 +253,7 @@ Người dùng sẽ mở một cuộc trò chuyện mới trong project và cho 
 - KHDL: chuyên đề 8 trở đi (danh sách ở `_data/khdl-chuyen-de.yml`); có thể đặt lịch chạy hằng ngày 05:00 giờ Việt Nam cho từng môn (lời nhắn của lịch chỉ cần nêu tên môn, đọc file này và làm mục 5.3).
 - Các môn khác: chưa bắt đầu; người dùng sẽ mở cuộc trò chuyện riêng cho từng môn trong project Creator_Web (mục 5.2).
 - Trang ôn thi KHDL (mẫu A), xem lại mục 5.2/5.3 bài tổng hợp, link NotebookLM cho ask-ai-config, phần placeholder của portfolio, quyết định về WordPress cũ, xóa file tạm trên Drive ("Ban do cac nhom mo hinh - nguon cho Gemini").
-- Memo cho các trang còn lại theo `_claude/MEMO.md` mục 7 (đã có: chuyên đề 3 KHDL); người dùng báo khi phần kiến thức của trang đã xong.
+- Memo cho các trang còn lại theo `_claude/MEMO.md` mục 7 (đã có: chuyên đề 3 KHDL, bài bản đồ các nhóm mô hình); người dùng báo khi phần kiến thức của trang đã xong.
 - Người dùng đã cân nhắc và **chọn giữ canh trái** (không canh đều) cho đoạn văn.
 
 ## Nhật ký thay đổi
@@ -272,3 +272,4 @@ Người dùng sẽ mở một cuộc trò chuyện mới trong project và cho 
 - 25/12/2026: thêm bộ quy tắc Memo `_claude/MEMO.md` (brainstorm với Gemini, người dùng chọn mẫu B "Bridge Memo", màu pastel, loại Bẫy cam pastel, nhãn chỉ gồm biểu tượng + tên loại); dòng trỏ ở mục 0, việc chờ ở mục 8. Chưa triển khai trên website.
 - 25/12/2026: người dùng chọn đặt trang tổng hợp Memo `/memo/` trên menu chính (ghi ở MEMO.md mục 6, bước 5).
 - 25/12/2026: triển khai Memo lần đầu (MEMO.md mục 6): collection `_memos`, `_data/memo.yml`, `_includes/memo.html`, CSS pastel (kèm bộ màu tối chờ `data-theme="dark"`), trang `/memo/` có lọc theo môn và loại, mục "Memo" trên menu chính; 3 Memo cho chuyên đề 3 KHDL (Gemini Neon mức Thấp soạn, Claude kiểm tra nhẹ và sửa câu Bản chất của Memo 1).
+- 26/12/2026: thêm 3 Memo cho bài bản đồ các nhóm mô hình, xếp vào môn `kinh-te-luong` (Gemini Neon mức Trung bình đề xuất và soạn, Claude kiểm tra nhẹ và sửa). Giới hạn độ dài Memo nới tới 250–300 từ khi cần (MEMO.md mục 2, 4).

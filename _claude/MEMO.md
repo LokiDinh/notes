@@ -20,7 +20,7 @@
 | **Ứng xử thực chiến** | Khi làm bài thì làm gì khác đi? | 2–3 gạch đầu dòng dạng "gặp X → làm Y" |
 | Chân hộp: `Loại: … · Thẻ: …` | Lọc vào nhóm nào ở trang tổng hợp? | 1 dòng |
 
-- Tổng 130–180 từ (đọc khoảng 1 phút).
+- Độ dài: gọn thì 130–180 từ; **khi cần để đủ nghĩa và dễ hiểu thì được tới 250–300 từ** (người dùng quyết định 26/12/2026). Số câu ở bảng trên là gợi ý, có thể dài hơn khi viết ở mức này. Phần thêm dùng để giải nghĩa thuật ngữ, nối ví dụ với khái niệm, nói rõ "vì sao", không để thêm nút thắt mới.
 - Với Memo loại Chẩn đoán, phần Ứng xử thực chiến có thể viết dạng bảng `Bạn thấy | Nghĩa là | Nên làm`.
 - Ví dụ trong ô Góc nhìn phải kèm một câu nói rõ chỗ ví dụ không còn đúng nếu có nguy cơ hiểu sai (theo KIEM-DINH mục 5.1). Môn không có ví dụ Hóa/Marketing hợp lý thì dùng ví dụ đời thường, đổi nhãn thành "Góc nhìn đời thường".
 
@@ -39,7 +39,7 @@ Chỉ dùng đúng 3 loại này trên toàn website. Nhãn loại chỉ ghi **b
 
 ## 4. Ba quy tắc để Memo không loãng
 
-1. **Tối đa 180 từ, mỗi Memo gỡ đúng một nút thắt.** Thấy cần dẫn công thức quá 2 dòng hoặc liệt kê 5–6 gạch đầu dòng thì đưa phần đó về bài chính.
+1. **Tối đa 300 từ (ưu tiên ngắn hơn nếu vẫn đủ nghĩa), mỗi Memo gỡ đúng một nút thắt.** Thấy cần dẫn công thức quá 2 dòng hoặc liệt kê 5–6 gạch đầu dòng thì đưa phần đó về bài chính.
 2. **Phép thử "So what?"**: Memo phải trả lời được "hiểu điều này thì khi làm bài mình làm gì khác đi?". Đọc giống mục từ điển thì bỏ hoặc gộp vào bài.
 3. **Khan hiếm có chủ đích:** chỉ 3 loại cho toàn site, mỗi chuyên đề 1–3 Memo.
 
@@ -96,7 +96,7 @@ Thiết kế gốc (để tham khảo khi sửa):
 
 1. Chỉ làm khi phần kiến thức của trang đó đã xong (người dùng sẽ báo).
 2. Gemini (Neon, mức suy nghĩ Thấp, cuộc trò chuyện riêng) soạn 1–3 Memo theo mục 2–5, dán kèm đoạn bài liên quan và bảng thuật ngữ của môn nếu có. Yêu cầu trả về Markdown, không SVG.
-3. Claude kiểm tra nhẹ theo `_claude/KIEM-DINH.md` (đúng học thuật, ≤ 180 từ, qua phép thử "So what?", ví dụ không sai bản chất), sửa đường dẫn `trang` cho đúng.
+3. Claude kiểm tra nhẹ theo `_claude/KIEM-DINH.md` (đúng học thuật, ≤ 300 từ, qua phép thử "So what?", ví dụ không sai bản chất), sửa đường dẫn `trang` cho đúng.
 4. Đẩy file `_memos/…` và dòng include, chờ build, kiểm tra trên trang thật: hộp hiện đúng màu, công thức hiển thị, Memo có trên `/memo/`, link về bài đúng.
 5. Ghi vào bảng tình trạng mục 8.
 
@@ -105,3 +105,4 @@ Thiết kế gốc (để tham khảo khi sửa):
 | Môn | Chuyên đề / trang | Số Memo | Ngày |
 |---|---|---|---|
 | Khoa học dữ liệu ứng dụng | Chuyên đề 3 · Bias–variance và quá khớp | 3 (Trực giác, Chẩn đoán, Bẫy) | 25/12/2026 |
+| Kinh tế lượng (kiến thức tự tìm hiểu) | Bản đồ các nhóm mô hình (`ktl-ban-do-mo-hinh-*`) | 3 (Bẫy, Chẩn đoán, Trực giác) | 26/12/2026 |
