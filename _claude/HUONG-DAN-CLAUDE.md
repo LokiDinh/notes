@@ -16,6 +16,7 @@ Cập nhật lần cuối: 24/12/2026 (hình và mô phỏng cho bài bản đ�
 - Phân vai để tiết kiệm token: **Gemini soạn nội dung và code**, Claude điều phối, chuyển file, kiểm tra và sửa lỗi nhỏ.
 - Sửa thẳng file có sẵn, không tạo bản sao (`-v2`, `-copy`).
 - **Kiểm định nội dung:** bộ hướng dẫn ở `_claude/KIEM-DINH.md` (phiếu từng bài và bảng thuật ngữ ở `_claude/kiem-dinh/`). Người dùng có thể yêu cầu kiểm định đầy đủ bất cứ lúc nào ("kiểm định bài 3", "kiểm định các bài chưa kiểm"); mỗi bài mới tự qua bước kiểm tra nhẹ (5.3 bước 11).
+- **Memo (hộp ghi nhớ kiểu Kotler):** bộ quy tắc ở `_claude/MEMO.md` (mẫu Bridge Memo, 3 loại màu pastel, cách triển khai). Chưa triển khai; chỉ làm khi người dùng yêu cầu, sau khi phần kiến thức của trang đã xong.
 - Không đăng nguyên văn nội dung có bản quyền (giáo trình, slide) lên trang công khai; chỉ tổng hợp, diễn giải.
 - Tiết kiệm token: chờ một lượt dài rồi kiểm tra một lần thay vì chụp màn hình liên tục; kiểm tra bằng script trước, chỉ chụp ảnh khi cần nhìn (hình minh họa, bố cục); không đọc lại toàn bộ nội dung Gemini viết, chỉ đọc thử một đoạn.
 
@@ -251,6 +252,7 @@ Người dùng sẽ mở một cuộc trò chuyện mới trong project và cho 
 - KHDL: chuyên đề 8 trở đi (danh sách ở `_data/khdl-chuyen-de.yml`); có thể đặt lịch chạy hằng ngày 05:00 giờ Việt Nam cho từng môn (lời nhắn của lịch chỉ cần nêu tên môn, đọc file này và làm mục 5.3).
 - Các môn khác: chưa bắt đầu; người dùng sẽ mở cuộc trò chuyện riêng cho từng môn trong project Creator_Web (mục 5.2).
 - Trang ôn thi KHDL (mẫu A), xem lại mục 5.2/5.3 bài tổng hợp, link NotebookLM cho ask-ai-config, phần placeholder của portfolio, quyết định về WordPress cũ, xóa file tạm trên Drive ("Ban do cac nhom mo hinh - nguon cho Gemini").
+- Memo cho từng trang và trang tổng hợp `/memo/` theo `_claude/MEMO.md`: người dùng sẽ làm sau khi hoàn thành kiến thức từng trang; chưa chọn vị trí menu cho trang tổng hợp.
 - Người dùng đã cân nhắc và **chọn giữ canh trái** (không canh đều) cho đoạn văn.
 
 ## Nhật ký thay đổi
@@ -266,3 +268,4 @@ Người dùng sẽ mở một cuộc trò chuyện mới trong project và cho 
 - 21/12/2026: kiểm định đầy đủ và sửa chuyên đề 2 KHDL (chuẩn hóa) theo KIEM-DINH; thêm 1 lỗi vào mục 7. Claude vẽ 2 hình cho chuyên đề 2 (khoảng cách trước/sau chuẩn hóa; histogram gốc, z-score, log), bỏ lược đồ Pipeline vì chuyên đề 5 đã có.
 - 22/12/2026: thêm trang `/tro-ly-lam-bai/` (bộ quy tắc gốc Claude + Gemini làm bài tập, nhánh theo môn ở `_claude/lam-bai/`) và mục menu "Trợ lý làm bài".
 - 24/12/2026: bài bản đồ các nhóm mô hình có 4 hình và 2 mô phỏng. Khung iframe của bài này tự cao theo nội dung bằng `onload="this.style.height=(this.contentDocument.documentElement.scrollHeight+30)+'px'"`, nên không bị cắt trên điện thoại; dùng được cho các bài sau. Yêu cầu gửi Gemini nên tránh chữ "giả mạo" (từng bị từ chối).
+- 25/12/2026: thêm bộ quy tắc Memo `_claude/MEMO.md` (brainstorm với Gemini, người dùng chọn mẫu B "Bridge Memo", màu pastel, loại Bẫy cam pastel, nhãn chỉ gồm biểu tượng + tên loại); dòng trỏ ở mục 0, việc chờ ở mục 8. Chưa triển khai trên website.
