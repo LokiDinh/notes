@@ -1,6 +1,6 @@
 # Bộ quy tắc Memo (hộp ghi nhớ trong bài, kiểu "Marketing Memo" của Kotler)
 
-> Trạng thái: **đã chốt mẫu, CHƯA triển khai trên website.** Người dùng sẽ làm sau khi hoàn thành phần kiến thức của từng trang cụ thể. Khi người dùng yêu cầu ("thêm Memo cho chuyên đề 3", "triển khai Memo"), đọc file này rồi làm theo mục 6 và 7. Vẫn hỏi người dùng trước khi đẩy thay đổi lên website.
+> Trạng thái: **đã triển khai phần chung ngày 25/12/2026** (mục 6), thử trên chuyên đề 3 KHDL. Thêm Memo cho trang khác: làm theo mục 7 khi người dùng yêu cầu ("thêm Memo cho chuyên đề N"), sau khi phần kiến thức của trang đã xong. Vẫn hỏi người dùng trước khi đẩy thay đổi lên website.
 >
 > Nguồn: thảo luận ngày 25/12/2026 giữa người dùng, Claude và Gemini (Neon, mức suy nghĩ Thấp). Người dùng chọn mẫu B "Bridge Memo", màu pastel.
 
@@ -69,9 +69,21 @@ Hai mẫu Gemini soạn và Claude đã kiểm tra học thuật (dùng lại kh
 - Kinh tế lượng, loại Chẩn đoán: "Đa cộng tuyến: không hỏng dự báo, nhưng 'mù' khi giải thích" (đa cộng tuyến không hoàn hảo không vi phạm Gauss–Markov, OLS vẫn BLUE, sai số chuẩn phình to; ví dụ giảm giá luôn đi kèm tăng ngân sách quảng cáo; VIF > 5 hoặc 10; đừng xóa biến theo phản xạ vì dễ gây chệch do bỏ sót biến; chỉ xử lý khi rơi vào biến quan tâm chính).
 - Cuộc trò chuyện Gemini: "Thiết kế Memo học tập" (gemini.google.com/app/50295031bd1e65b5).
 
-## 6. Kỹ thuật triển khai (khi người dùng yêu cầu)
+## 6. Kỹ thuật triển khai (đã làm 25/12/2026)
 
 Nguyên tắc: **mỗi Memo chỉ viết ở một nơi** (một file trong collection), bài viết và trang tổng hợp đều đọc từ đó.
+
+Đã có trên site (commit `cb775d8`):
+- `_config.yml`: collection `memos` (`output: false`).
+- `_data/memo.yml`: tên và biểu tượng Font Awesome của 3 loại (`fas fa-lightbulb`, `fas fa-stethoscope`, `fas fa-triangle-exclamation`), tên đầy đủ và tên ngắn của môn (`ngan` dùng trong tiêu đề "KHDL Memo · …"). **Thêm môn mới vào mục `mon` trước khi đăng Memo của môn đó.**
+- `_includes/memo.html`: `{% include memo.html id="<tên file, bỏ .md>" %}` in đúng một Memo (cách đang dùng); không truyền `id` thì in mọi Memo có `trang == page.url`. Hộp có `id="memo-<tên file>"` để trang tổng hợp dẫn về.
+- Trong file Memo, đoạn Góc nhìn kết thúc bằng dòng `{: .memo__goc-nhin}` (ngay dưới đoạn, không dòng trống) để có ô nền kem.
+- Trong bài (thân bài nằm trong raw): chèn `{% endraw %}` + dòng trống + include + dòng trống + `{% raw %}` ngay trước tiêu đề `##` của mục kế tiếp.
+- CSS cuối `assets/css/main.scss`; màu dùng biến CSS `--memo-…`. Site dùng skin `default`, **không có chế độ tối**; bộ màu tối chỉ bật khi thẻ `html` có `data-theme="dark"` (đã thử, chạy đúng).
+- `memo.md` → `/memo/`: lọc theo môn, theo loại, "Xem toàn văn" (`<details>`), "Đọc trong bài ›". Menu chính có mục "Memo".
+- Đẩy lên bằng `push_files` của kết nối GitHub (một commit nhiều file; file ≥ 2.000 ký tự truyền `sha256:<hex>:<đường dẫn>`, file nhỏ viết thẳng). Sau khi đẩy, trình duyệt có thể giữ `main.css` cũ: tải lại bỏ bộ nhớ tạm (Cmd/Ctrl + Shift + R) trước khi kết luận màu sai.
+
+Thiết kế gốc (để tham khảo khi sửa):
 
 1. `_config.yml`: thêm collection `memos` (`output: false`) và giữ `sidebar` mặc định không ảnh hưởng.
 2. `_memos/<mon>-<slug>.md`: mỗi Memo một file, front matter như mục 5 (`tieu_de`, `mon`, `trang`, `loai`, `the`, `thu_tu`).
@@ -92,4 +104,4 @@ Nguyên tắc: **mỗi Memo chỉ viết ở một nơi** (một file trong coll
 
 | Môn | Chuyên đề / trang | Số Memo | Ngày |
 |---|---|---|---|
-| (chưa có) | | | |
+| Khoa học dữ liệu ứng dụng | Chuyên đề 3 · Bias–variance và quá khớp | 3 (Trực giác, Chẩn đoán, Bẫy) | 25/12/2026 |

@@ -4,7 +4,7 @@
 > Khi cấu trúc, quy ước hay quy trình thay đổi, Claude cập nhật file này qua kết nối GitHub (repo `LokiDinh/notes`, nhánh `main`, đường dẫn `_claude/HUONG-DAN-CLAUDE.md`) và ghi ngày vào mục "Nhật ký thay đổi" cuối file.
 > Thư mục `_claude/` bắt đầu bằng dấu gạch dưới nên Jekyll bỏ qua, file không xuất hiện trên website.
 
-Cập nhật lần cuối: 24/12/2026 (hình và mô phỏng cho bài bản đồ các nhóm mô hình)
+Cập nhật lần cuối: 25/12/2026 (triển khai Memo)
 
 ---
 
@@ -16,7 +16,7 @@ Cập nhật lần cuối: 24/12/2026 (hình và mô phỏng cho bài bản đ�
 - Phân vai để tiết kiệm token: **Gemini soạn nội dung và code**, Claude điều phối, chuyển file, kiểm tra và sửa lỗi nhỏ.
 - Sửa thẳng file có sẵn, không tạo bản sao (`-v2`, `-copy`).
 - **Kiểm định nội dung:** bộ hướng dẫn ở `_claude/KIEM-DINH.md` (phiếu từng bài và bảng thuật ngữ ở `_claude/kiem-dinh/`). Người dùng có thể yêu cầu kiểm định đầy đủ bất cứ lúc nào ("kiểm định bài 3", "kiểm định các bài chưa kiểm"); mỗi bài mới tự qua bước kiểm tra nhẹ (5.3 bước 11).
-- **Memo (hộp ghi nhớ kiểu Kotler):** bộ quy tắc ở `_claude/MEMO.md` (mẫu Bridge Memo, 3 loại màu pastel, cách triển khai). Chưa triển khai; chỉ làm khi người dùng yêu cầu, sau khi phần kiến thức của trang đã xong.
+- **Memo (hộp ghi nhớ kiểu Kotler):** bộ quy tắc ở `_claude/MEMO.md` (mẫu Bridge Memo, 3 loại màu pastel). Phần chung đã triển khai 25/12/2026 (collection `_memos`, `_includes/memo.html`, trang `/memo/` trên menu chính); thêm Memo cho từng trang theo MEMO.md mục 7 khi người dùng yêu cầu, sau khi phần kiến thức của trang đã xong.
 - Không đăng nguyên văn nội dung có bản quyền (giáo trình, slide) lên trang công khai; chỉ tổng hợp, diễn giải.
 - Tiết kiệm token: chờ một lượt dài rồi kiểm tra một lần thay vì chụp màn hình liên tục; kiểm tra bằng script trước, chỉ chụp ảnh khi cần nhìn (hình minh họa, bố cục); không đọc lại toàn bộ nội dung Gemini viết, chỉ đọc thử một đoạn.
 
@@ -37,6 +37,7 @@ Cập nhật lần cuối: 24/12/2026 (hình và mô phỏng cho bài bản đ�
 - `assets/js/side-extra.js`: cột phải "Thẻ từ khóa" và "Bài liên quan" trên màn hình rộng.
 - `assets/js/ask-ai.js` + `assets/ask-ai-config.json`: nút "Sao chép & hỏi AI của bạn" (chọn Gemini / ChatGPT / Claude); nút "Hỏi notebook của tôi" chỉ hiện ở chế độ chủ trang (`#chu-trang`). Link notebook trong config còn trống.
 - `_includes/footer/custom.html`: nạp ask-ai.js, side-extra.js; nạp MathJax 3 khi bài có `mathjax: true` (nhận `$...$`, `$$...$$`, `\(...\)`; bỏ qua `pre`/`code`).
+- `_memos/`, `_data/memo.yml`, `_includes/memo.html`, `memo.md` → `/notes/memo/`: hộp Memo và trang tổng hợp (MEMO.md mục 6).
 - `prompt-on-thi.md` → `/notes/prompt-on-thi/`: thư viện prompt Gemini (mẫu A quiz, B mô phỏng project, C quy trình project, D bài kiến thức).
 
 ### Các trang chính
@@ -252,7 +253,7 @@ Người dùng sẽ mở một cuộc trò chuyện mới trong project và cho 
 - KHDL: chuyên đề 8 trở đi (danh sách ở `_data/khdl-chuyen-de.yml`); có thể đặt lịch chạy hằng ngày 05:00 giờ Việt Nam cho từng môn (lời nhắn của lịch chỉ cần nêu tên môn, đọc file này và làm mục 5.3).
 - Các môn khác: chưa bắt đầu; người dùng sẽ mở cuộc trò chuyện riêng cho từng môn trong project Creator_Web (mục 5.2).
 - Trang ôn thi KHDL (mẫu A), xem lại mục 5.2/5.3 bài tổng hợp, link NotebookLM cho ask-ai-config, phần placeholder của portfolio, quyết định về WordPress cũ, xóa file tạm trên Drive ("Ban do cac nhom mo hinh - nguon cho Gemini").
-- Memo cho từng trang và trang tổng hợp `/memo/` theo `_claude/MEMO.md`: người dùng sẽ làm sau khi hoàn thành kiến thức từng trang; trang tổng hợp đặt trên menu chính.
+- Memo cho các trang còn lại theo `_claude/MEMO.md` mục 7 (đã có: chuyên đề 3 KHDL); người dùng báo khi phần kiến thức của trang đã xong.
 - Người dùng đã cân nhắc và **chọn giữ canh trái** (không canh đều) cho đoạn văn.
 
 ## Nhật ký thay đổi
@@ -270,3 +271,4 @@ Người dùng sẽ mở một cuộc trò chuyện mới trong project và cho 
 - 24/12/2026: bài bản đồ các nhóm mô hình có 4 hình và 2 mô phỏng. Khung iframe của bài này tự cao theo nội dung bằng `onload="this.style.height=(this.contentDocument.documentElement.scrollHeight+30)+'px'"`, nên không bị cắt trên điện thoại; dùng được cho các bài sau. Yêu cầu gửi Gemini nên tránh chữ "giả mạo" (từng bị từ chối).
 - 25/12/2026: thêm bộ quy tắc Memo `_claude/MEMO.md` (brainstorm với Gemini, người dùng chọn mẫu B "Bridge Memo", màu pastel, loại Bẫy cam pastel, nhãn chỉ gồm biểu tượng + tên loại); dòng trỏ ở mục 0, việc chờ ở mục 8. Chưa triển khai trên website.
 - 25/12/2026: người dùng chọn đặt trang tổng hợp Memo `/memo/` trên menu chính (ghi ở MEMO.md mục 6, bước 5).
+- 25/12/2026: triển khai Memo lần đầu (MEMO.md mục 6): collection `_memos`, `_data/memo.yml`, `_includes/memo.html`, CSS pastel (kèm bộ màu tối chờ `data-theme="dark"`), trang `/memo/` có lọc theo môn và loại, mục "Memo" trên menu chính; 3 Memo cho chuyên đề 3 KHDL (Gemini Neon mức Thấp soạn, Claude kiểm tra nhẹ và sửa câu Bản chất của Memo 1).

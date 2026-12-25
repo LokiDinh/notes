@@ -80,7 +80,7 @@ $max-width: 1600px;
 .memo__body { padding: 0.8em 1em 0.2em; }
 .memo__body p, .memo__body ul, .memo__body table { margin-bottom: 0.8em; }
 .memo__body ul { padding-left: 1.2em; }
-.memo__body table { display: table; width: 100%; font-size: $type-size-7; }
+.memo__body table { display: table; width: 100%; font-size: 0.9em; }
 .memo__goc-nhin {
   padding: 0.6em 0.8em;
   background: var(--memo-goc-bg);
@@ -97,6 +97,7 @@ $max-width: 1600px;
    Bật khi trang có thuộc tính data-theme="dark" trên thẻ html. */
 html[data-theme="dark"] {
   .memo { --memo-body-bg: transparent; --memo-goc-bg: #3A2A20; }
+  .memo__goc-nhin { color: #F3E6DC; }
   .memo--truc-giac { --memo-head-bg: #1F3347; --memo-border: #36577A; --memo-head-text: #CFE3F7; }
   .memo--chan-doan { --memo-head-bg: #22371F; --memo-border: #3E6438; --memo-head-text: #D3EDCF; }
   .memo--bay       { --memo-head-bg: #4A2E1C; --memo-border: #7A4E2E; --memo-head-text: #FFD9BC; }
