@@ -77,7 +77,7 @@ Nguyên tắc: **mỗi Memo chỉ viết ở một nơi** (một file trong coll
 2. `_memos/<mon>-<slug>.md`: mỗi Memo một file, front matter như mục 5 (`tieu_de`, `mon`, `trang`, `loai`, `the`, `thu_tu`).
 3. `_includes/memo.html`: lặp `site.memos` lọc `trang == page.url` (sắp theo `thu_tu`), in hộp theo màu của `loai`. Nội dung Memo qua `markdownify`. Trong bài đặt `{% include memo.html %}` (đặt NGOÀI khối `{% raw %}`) ở cuối mục liên quan; hoặc `{% include memo.html id="..." %}` để chèn đúng một Memo.
 4. CSS trong `assets/css/main.scss`: lớp `.memo`, `.memo--truc-giac`, `.memo--chan-doan`, `.memo--bay`, `.memo__goc-nhin`, kèm biến cho chế độ tối nếu theme có.
-5. Trang tổng hợp `memo.md` → `/memo/`: lưới thẻ (loại, môn, tiêu đề, link "Đọc trong bài"), nút lọc theo môn và loại bằng JavaScript nhỏ; mở thẻ xem toàn văn bằng `<details>` (viết nhiều dòng, xem mục 4 HUONG-DAN). Thêm mục menu khi người dùng chọn vị trí (menu chính hay mục "Khác").
+5. Trang tổng hợp `memo.md` → `/memo/`: lưới thẻ (loại, môn, tiêu đề, link "Đọc trong bài"), nút lọc theo môn và loại bằng JavaScript nhỏ; mở thẻ xem toàn văn bằng `<details>` (viết nhiều dòng, xem mục 4 HUONG-DAN). **Thêm mục "Memo" vào menu chính** (`main` trong `_data/navigation.yml`), theo quyết định của người dùng ngày 25/12/2026.
 6. MathJax: nếu Memo có công thức thì bài chứa nó phải có `mathjax: true`; trang `/memo/` cũng bật `mathjax: true`.
 
 ## 7. Quy trình thêm Memo cho một chuyên đề
