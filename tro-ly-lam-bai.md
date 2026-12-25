@@ -10,7 +10,7 @@ toc_sticky: true
 {% raw %}
 Trang này là **bộ quy tắc gốc** để Claude và Gemini cùng hỗ trợ mình làm bài tập trên lớp. Mỗi môn có một **nhánh quy tắc riêng**, do Claude sinh ra từ bộ gốc này.
 
-Cách dùng: mở một cuộc trò chuyện mới với Claude (trong project Creator_Web hoặc bất kỳ đâu có kết nối GitHub), sao chép một lệnh ở mục 1, thay các chỗ trong **[NGOẶC VUÔNG]** rồi gửi. Bấm biểu tượng sao chép ở góc mỗi khung.
+Cách dùng: mở một cuộc trò chuyện mới với Claude (trong project Creator_Web hoặc bất kỳ đâu có kết nối GitHub), sao chép một lệnh ở mục 1 (làm bài tập) hoặc mục 9 (xây sổ tay), thay các chỗ trong **[NGOẶC VUÔNG]** rồi gửi. Bấm biểu tượng sao chép ở góc mỗi khung.
 
 | Việc | Dùng lệnh |
 | --- | --- |
@@ -18,6 +18,11 @@ Cách dùng: mở một cuộc trò chuyện mới với Claude (trong project C
 | Làm một bài tập | 1.2 Làm bài |
 | Sửa bản nháp, hỏi lại chỗ chưa hiểu | 1.3 Sửa và giải thích |
 | Bộ quy tắc gốc cần đổi | 1.4 Cập nhật bộ gốc |
+| Mở một môn mới trên sổ tay | 9.1 Bắt đầu môn mới |
+| Viết chuyên đề kế tiếp của một môn | 9.2 Làm chuyên đề tiếp theo |
+| Rà soát kỹ một bài đã đăng | 9.3 Kiểm định đầy đủ |
+| Dựng khung Memo (chỉ một lần) | 9.4 Triển khai Memo lần đầu |
+| Thêm Memo cho một trang | 9.5 Thêm Memo |
 
 ## 1. Lệnh để sao chép
 
@@ -154,7 +159,44 @@ Khi nhận lệnh 1.1, Claude:
 | --- | --- | --- | --- |
 | (chưa có) | | | |
 
+## 9. Lệnh xây sổ tay
+
+Các lệnh dưới đây dùng để xây và sửa website sổ tay, không phải để làm bài tập. Gửi trong một cuộc trò chuyện mới của project **Creator_Web**. Claude sẽ đọc `_claude/HUONG-DAN-CLAUDE.md` (cấu trúc website, quy trình) trước khi làm, và luôn kiểm tra trang thật sau khi đẩy lên.
+
+### 9.1. Bắt đầu một môn mới
+
+```
+Bắt đầu môn [TÊN MÔN] trên sổ tay theo _claude/HUONG-DAN-CLAUDE.md mục 5.2 (repo LokiDinh/notes). Sổ Gemini của môn: [LINK SỔ GEMINI]. Đọc file hướng dẫn trước, đề xuất thông số môn (mục 5.1) và danh sách chuyên đề để mình duyệt rồi mới tạo trang.
+```
+
+### 9.2. Làm chuyên đề tiếp theo
+
+```
+Làm chuyên đề tiếp theo của môn [TÊN MÔN] theo _claude/HUONG-DAN-CLAUDE.md mục 5.3 (repo LokiDinh/notes). Gemini soạn bài, trang mô phỏng và hình; Claude kiểm tra nhẹ theo _claude/KIEM-DINH.md. Đẩy lên xong thì kiểm tra trang thật và báo mình kèm điểm kiểm định.
+```
+
+### 9.3. Kiểm định đầy đủ một bài
+
+```
+Kiểm định đầy đủ [TÊN BÀI, ví dụ: chuyên đề 4 KHDL] theo _claude/KIEM-DINH.md (repo LokiDinh/notes). Đọc HUONG-DAN-CLAUDE.md và KIEM-DINH.md trước. Gửi mình phiếu kiểm định; lỗi P2/P3 sửa luôn, lỗi P0/P1 chờ mình duyệt rồi mới sửa.
+```
+
+### 9.4. Triển khai Memo lần đầu (chỉ dùng một lần)
+
+Lệnh này dựng khung chung cho Memo (thư mục `_memos`, khuôn hộp, màu pastel, trang tổng hợp `/memo/`, mục "Memo" trên menu chính) và thử trên một trang. Sau khi đã triển khai, chỉ dùng lệnh 9.5.
+
+```
+Triển khai Memo lần đầu theo _claude/MEMO.md, thử trên [TÊN TRANG, ví dụ: chuyên đề 3 KHDL (Bias–variance)]. Đọc _claude/HUONG-DAN-CLAUDE.md và _claude/MEMO.md trước. Dựng phần chung theo MEMO.md mục 6 (collection _memos, _includes/memo.html, CSS màu pastel, trang tổng hợp /memo/, mục "Memo" trên menu chính). Nhờ Gemini (Neon, mức suy nghĩ Thấp) soạn 1–3 Memo theo mẫu B, kiểm tra nhẹ theo KIEM-DINH. Gửi mình xem bản nháp Memo và danh sách file sẽ sửa, chờ mình đồng ý rồi mới đẩy lên. Đẩy xong thì kiểm tra trang thật (hộp Memo trong bài, trang /memo/, menu, chế độ tối, điện thoại).
+```
+
+### 9.5. Thêm Memo cho một trang
+
+```
+Thêm Memo cho [TÊN TRANG, ví dụ: chuyên đề 5 KHDL – Rò rỉ dữ liệu] theo _claude/MEMO.md mục 7 (repo LokiDinh/notes). Đọc HUONG-DAN-CLAUDE.md và MEMO.md trước. Gửi mình xem bản nháp Memo trước khi đẩy lên, đẩy xong thì kiểm tra trang thật.
+```
+
 ## Nhật ký thay đổi
 
 - 22/12/2026: tạo bộ quy tắc gốc từ kinh nghiệm xây sổ tay (`_claude/HUONG-DAN-CLAUDE.md`) và bộ kiểm định (`_claude/KIEM-DINH.md`).
+- 25/12/2026: thêm mục 9 "Lệnh xây sổ tay" (bắt đầu môn mới, làm chuyên đề tiếp theo, kiểm định đầy đủ, triển khai Memo lần đầu, thêm Memo) và các dòng tương ứng trong bảng đầu trang.
 {% endraw %}
