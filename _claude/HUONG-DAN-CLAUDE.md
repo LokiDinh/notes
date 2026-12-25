@@ -252,7 +252,7 @@ Người dùng sẽ mở một cuộc trò chuyện mới trong project và cho 
 - KHDL: chuyên đề 8 trở đi (danh sách ở `_data/khdl-chuyen-de.yml`); có thể đặt lịch chạy hằng ngày 05:00 giờ Việt Nam cho từng môn (lời nhắn của lịch chỉ cần nêu tên môn, đọc file này và làm mục 5.3).
 - Các môn khác: chưa bắt đầu; người dùng sẽ mở cuộc trò chuyện riêng cho từng môn trong project Creator_Web (mục 5.2).
 - Trang ôn thi KHDL (mẫu A), xem lại mục 5.2/5.3 bài tổng hợp, link NotebookLM cho ask-ai-config, phần placeholder của portfolio, quyết định về WordPress cũ, xóa file tạm trên Drive ("Ban do cac nhom mo hinh - nguon cho Gemini").
-- Memo cho từng trang và trang tổng hợp `/memo/` theo `_claude/MEMO.md`: người dùng sẽ làm sau khi hoàn thành kiến thức từng trang; chưa chọn vị trí menu cho trang tổng hợp.
+- Memo cho từng trang và trang tổng hợp `/memo/` theo `_claude/MEMO.md`: người dùng sẽ làm sau khi hoàn thành kiến thức từng trang; trang tổng hợp đặt trên menu chính.
 - Người dùng đã cân nhắc và **chọn giữ canh trái** (không canh đều) cho đoạn văn.
 
 ## Nhật ký thay đổi
@@ -269,3 +269,4 @@ Người dùng sẽ mở một cuộc trò chuyện mới trong project và cho 
 - 22/12/2026: thêm trang `/tro-ly-lam-bai/` (bộ quy tắc gốc Claude + Gemini làm bài tập, nhánh theo môn ở `_claude/lam-bai/`) và mục menu "Trợ lý làm bài".
 - 24/12/2026: bài bản đồ các nhóm mô hình có 4 hình và 2 mô phỏng. Khung iframe của bài này tự cao theo nội dung bằng `onload="this.style.height=(this.contentDocument.documentElement.scrollHeight+30)+'px'"`, nên không bị cắt trên điện thoại; dùng được cho các bài sau. Yêu cầu gửi Gemini nên tránh chữ "giả mạo" (từng bị từ chối).
 - 25/12/2026: thêm bộ quy tắc Memo `_claude/MEMO.md` (brainstorm với Gemini, người dùng chọn mẫu B "Bridge Memo", màu pastel, loại Bẫy cam pastel, nhãn chỉ gồm biểu tượng + tên loại); dòng trỏ ở mục 0, việc chờ ở mục 8. Chưa triển khai trên website.
+- 25/12/2026: người dùng chọn đặt trang tổng hợp Memo `/memo/` trên menu chính (ghi ở MEMO.md mục 6, bước 5).
