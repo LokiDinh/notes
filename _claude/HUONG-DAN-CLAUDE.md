@@ -4,7 +4,7 @@
 > Khi cấu trúc, quy ước hay quy trình thay đổi, Claude cập nhật file này qua kết nối GitHub (repo `LokiDinh/notes`, nhánh `main`, đường dẫn `_claude/HUONG-DAN-CLAUDE.md`) và ghi ngày vào mục "Nhật ký thay đổi" cuối file.
 > Thư mục `_claude/` bắt đầu bằng dấu gạch dưới nên Jekyll bỏ qua, file không xuất hiện trên website.
 
-Cập nhật lần cuối: 26/12/2026 (10 Memo cho bài bản đồ các nhóm mô hình)
+Cập nhật lần cuối: 26/12/2026 (bài kiến thức P-value)
 
 ---
 
@@ -49,6 +49,7 @@ Cập nhật lần cuối: 26/12/2026 (10 Memo cho bài bản đồ các nhóm m
     - `kien-thuc/`: bài tổng hợp kiến thức (`_posts/2026-12-20-khdl-ung-dung-tong-hop.md`).
     - `chuyen-de/<slug>/`: các bài chuyên đề; mô phỏng ở `chuyen-de/<slug>/mo-phong/index.html`.
   - `/notes/thong-ke-kinh-te/kien-thuc/cac-nhom-mo-hinh/`: bài bản đồ các nhóm mô hình (hình `assets/img/cay-chon-mo-hinh.svg` và `assets/img/nhom-mo-hinh/`; mô phỏng ở `mo-phong/noi-sinh/` và `mo-phong/hoi-quy-gia-mao/`).
+  - `/notes/thong-ke-kinh-te/kien-thuc/p-value/`: bài P-value, bản nháp (file `_posts/2026-12-26-p-value.md`, hình `assets/img/p-value/`, mô phỏng ở `mo-phong/`). Bài kiến thức tự tìm hiểu dùng `categories: [Thống kê kinh tế]`, thêm tay vào `thong-ke-kinh-te.md` và `_data/navigation.yml`.
 - Quiz: `tieng-anh/on-thi/*`, `tieng-phap/on-thi/phap-van-can-ban-3`.
 - `/notes/tro-ly-lam-bai/` (file `tro-ly-lam-bai.md`, có trên menu chính và mục "Khác"): **bộ quy tắc gốc để Claude + Gemini hỗ trợ làm bài tập trên lớp**, kèm các lệnh để người dùng sao chép. Nhánh quy tắc từng môn lưu ở `_claude/lam-bai/<mã môn>.md`; trang có bảng "Các nhánh đã có" cần cập nhật khi thêm nhánh.
 
@@ -274,3 +275,4 @@ Người dùng sẽ mở một cuộc trò chuyện mới trong project và cho 
 - 25/12/2026: triển khai Memo lần đầu (MEMO.md mục 6): collection `_memos`, `_data/memo.yml`, `_includes/memo.html`, CSS pastel (kèm bộ màu tối chờ `data-theme="dark"`), trang `/memo/` có lọc theo môn và loại, mục "Memo" trên menu chính; 3 Memo cho chuyên đề 3 KHDL (Gemini Neon mức Thấp soạn, Claude kiểm tra nhẹ và sửa câu Bản chất của Memo 1).
 - 26/12/2026: thêm 3 Memo cho bài bản đồ các nhóm mô hình, xếp vào môn `kinh-te-luong` (Gemini Neon mức Trung bình đề xuất và soạn, Claude kiểm tra nhẹ và sửa). Giới hạn độ dài Memo nới tới 250–300 từ khi cần (MEMO.md mục 2, 4).
 - 26/12/2026: bài bản đồ các nhóm mô hình có thêm 7 Memo (tổng 10), là ngoại lệ cho bài tổng hợp dài (MEMO.md mục 4). Cách làm: thảo luận nút thắt với Gemini qua nhiều lượt, người dùng duyệt danh sách, rồi mới soạn. Gemini treo khi tệp dài khoảng 78.000 ký tự, chạy được với khoảng 39.000; một số tệp bị từ chối, khi đó mở cuộc trò chuyện mới và hỏi ngắn, không kèm tệp. Mức suy nghĩ của Neon tự về Thấp ở mỗi cuộc trò chuyện mới, phải đặt lại Trung bình.
+- 26/12/2026: thêm bài kiến thức P-value theo mục 5.3 (không thuộc môn nào nên dùng cuộc trò chuyện Gemini thường, không dùng sổ). Gemini Neon Trung bình soạn bài, mô phỏng, 4 hình ở 3 cuộc trò chuyện song song, xong trong khoảng 2 phút. Claude tính sẵn số cho ví dụ rồi đưa vào prompt để Gemini không tự đặt số. Bản nháp chuyển qua nhánh tạm (upload vào `_claude/tam/`), tải về máy làm việc sửa và thử, rồi mới đẩy lên `main`; xong thì xóa nhánh tạm.
