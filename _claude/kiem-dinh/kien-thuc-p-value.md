@@ -4,8 +4,9 @@ Bài: `_posts/2026-12-26-p-value.md` · Trang: https://lokidinh.github.io/notes/
 
 ## Vòng 2: Kiểm định đầy đủ, 26/12/2026
 
-- Phiên bản bài: commit `3815ce0` (trước khi sửa), `fee4183` (sau khi sửa P2/P3)
-- Điểm: **Học thuật 1/3**, **Diễn đạt 1/3**, Mô phỏng và hình: **Đạt**. Không có P0. Điểm giữ nguyên tới khi 4 lỗi P1 được duyệt và sửa.
+- Phiên bản bài: commit `3815ce0` (trước khi sửa), `fee4183` (sau khi sửa P2/P3), `8f24e22` (sau khi sửa P1)
+- Điểm ban đầu: **Học thuật 1/3**, **Diễn đạt 1/3**, Mô phỏng và hình: **Đạt**. Không có P0.
+- Điểm sau sửa: **Học thuật 3/3**, **Diễn đạt 2/3** (bài dài, nhiều thuật ngữ mới trong một lần đọc), Mô phỏng và hình: **Đạt**
 - Vòng 1 chấm Học thuật 3/3 là quá cao: kiểm tra nhẹ không soát điều kiện áp dụng và cách hiểu khoảng tin cậy.
 - Người kiểm định: Gemini (Neon, Trung bình) đọc độc lập toàn bài, nêu 24 ý; Claude đối chiếu nguồn, tính lại và thêm các ý 12, 13, 15, 18, 19. Câu viết lại: Gemini đề xuất, Claude rút gọn và chỉnh.
 - Nguồn đã đối chiếu:
@@ -16,14 +17,14 @@ Bài: `_posts/2026-12-26-p-value.md` · Trang: https://lokidinh.github.io/notes/
   - Bài gốc của Đại học Wollongong (2026): đã tìm thấy, thêm link vào hộp nháp
 - Tính lại bằng scipy và Python: sai lầm loại I của kiểm định z (liệt kê đủ mọi trường hợp, tỷ lệ mua 10%) là 5,06% / 5,20% / 4,82% / 4,96% với n = 50 / 100 / 200 / 500, nên mô phỏng vẫn đáng tin ở n = 50. Kiểm định chính xác Fisher cho ví dụ: 70 khách p = 0,064; 71 khách p = 0,052.
 
-### Lỗi P1, chờ người dùng duyệt
+### Lỗi P1, người dùng duyệt sửa ngày 26/12/2026
 
 | ID | Mức | Vị trí | Loại | Vấn đề | Hướng sửa | Trạng thái |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | P1 | Tính P-value qua 5 bước; Hai loại sai lầm | Học thuật | Bài nói "mọi giả định của mô hình" nhưng không kể giả định nào, nên người đọc không biết khi nào phép tính này dùng được. Mức α cũng chỉ được giữ khi các giả định này đúng | Thêm hộp cuối mục 5 bước: "**Khi nào phép tính này dùng được:** khách được chia ngẫu nhiên vào hai nhóm; khách này mua không ảnh hưởng khách kia; mỗi nhóm có ít nhất khoảng 10 người mua và 10 người không mua; chỉ kiểm định một lần, theo kế hoạch đã chốt. Nếu quá ít người mua, dùng kiểm định chính xác Fisher." | Mở |
-| 2 | P1 | Đọc P-value cùng ... khoảng tin cậy | Học thuật | "Vùng giá trị hợp lý" không nói 95% là gì. Người đọc dễ hiểu thành "95% khả năng giá trị thật nằm trong khoảng này", đúng kiểu đảo chiều mà bài đang cảnh báo | Thêm: "Con số 95% nói về cách làm, không nói về riêng khoảng này. Nếu lặp lại thử nghiệm rất nhiều lần và lần nào cũng tính khoảng như vậy, khoảng 95% số khoảng sẽ chứa chênh lệch thật." | Mở |
-| 3 | P1 | Bước 1, 3, 4, 5 | Diễn đạt | Ký hiệu và thuật ngữ chưa giải nghĩa: p̂ (dấu mũ), n_A, n_B, Z, "phần bù", "tổng nghịch đảo", "chỉ số chuẩn hóa", "phân phối chuẩn", "hai phía", dấu gạch đứng | Giải nghĩa từng ký hiệu ngay chỗ dùng. Bước 3 đọc theo ý nghĩa: "mẫu càng lớn thì sai số chuẩn càng nhỏ". Bước 4 ví với tỷ số tín hiệu trên nhiễu, kèm câu giới hạn | Mở |
-| 4 | P1 | P-value trả lời câu hỏi nào, công thức thứ hai | Học thuật | Viết P(dữ liệu \| H₀), lệch với định nghĩa ngay trên đó (dữ liệu cực đoan **ít nhất** như quan sát). Cũng chưa nói xác suất H₀ đúng cần thêm thông tin ban đầu mới tính được | Vế trái viết đủ "dữ liệu cực đoan ít nhất như quan sát". Thêm: "Muốn tính vế phải, bạn cần biết trước H₀ có khả năng đúng đến đâu (cách tiếp cận Bayes). Ví dụ 1.000 ý tưởng ở phần sau cho thấy điều đó." | Mở |
+| 1 | P1 | Tính P-value qua 5 bước; Hai loại sai lầm | Học thuật | Bài nói "mọi giả định của mô hình" nhưng không kể giả định nào, nên người đọc không biết khi nào phép tính này dùng được. Mức α cũng chỉ được giữ khi các giả định này đúng | Thêm hộp cuối mục 5 bước: "**Khi nào phép tính này dùng được:** khách được chia ngẫu nhiên vào hai nhóm; khách này mua không ảnh hưởng khách kia; mỗi nhóm có ít nhất khoảng 10 người mua và 10 người không mua; chỉ kiểm định một lần, theo kế hoạch đã chốt. Nếu quá ít người mua, dùng kiểm định chính xác Fisher." | Đã sửa (8f24e22) |
+| 2 | P1 | Đọc P-value cùng ... khoảng tin cậy | Học thuật | "Vùng giá trị hợp lý" không nói 95% là gì. Người đọc dễ hiểu thành "95% khả năng giá trị thật nằm trong khoảng này", đúng kiểu đảo chiều mà bài đang cảnh báo | Thêm: "Con số 95% nói về cách làm, không nói về riêng khoảng này. Nếu lặp lại thử nghiệm rất nhiều lần và lần nào cũng tính khoảng như vậy, khoảng 95% số khoảng sẽ chứa chênh lệch thật." | Đã sửa (8f24e22) |
+| 3 | P1 | Bước 1, 3, 4, 5 | Diễn đạt | Ký hiệu và thuật ngữ chưa giải nghĩa: p̂ (dấu mũ), n_A, n_B, Z, "phần bù", "tổng nghịch đảo", "chỉ số chuẩn hóa", "phân phối chuẩn", "hai phía", dấu gạch đứng | Giải nghĩa từng ký hiệu ngay chỗ dùng. Bước 3 đọc theo ý nghĩa: "mẫu càng lớn thì sai số chuẩn càng nhỏ". Bước 4 ví với tỷ số tín hiệu trên nhiễu, kèm câu giới hạn | Đã sửa (8f24e22) |
+| 4 | P1 | P-value trả lời câu hỏi nào, công thức thứ hai | Học thuật | Viết P(dữ liệu \| H₀), lệch với định nghĩa ngay trên đó (dữ liệu cực đoan **ít nhất** như quan sát). Cũng chưa nói xác suất H₀ đúng cần thêm thông tin ban đầu mới tính được | Vế trái viết đủ "dữ liệu cực đoan ít nhất như quan sát". Thêm: "Muốn tính vế phải, bạn cần biết trước H₀ có khả năng đúng đến đâu (cách tiếp cận Bayes). Ví dụ 1.000 ý tưởng ở phần sau cho thấy điều đó." | Đã sửa (8f24e22) |
 
 ### Lỗi P2, P3, đã sửa (commit `fee4183`, `02b3326`, `02641fa`)
 
@@ -52,7 +53,7 @@ Bài: `_posts/2026-12-26-p-value.md` · Trang: https://lokidinh.github.io/notes/
 - Lập bảng thuật ngữ `kiem-dinh/thuat-ngu-kien-thuc.md`.
 
 - Chưa xác minh: chưa đọc toàn văn Cowles & Davis (1982) và Amrhein và cộng sự (2019).
-- Kết luận: **Cần người dùng quyết** 4 lỗi P1.
+- Kết luận: **Đạt** sau khi sửa. Đã kiểm lại 4 mục P1 trên trang thật. Giữ nhãn bản nháp tới khi người dùng đồng ý gỡ.
 
 ## Vòng 1: Kiểm tra nhẹ, 26/12/2026
 
