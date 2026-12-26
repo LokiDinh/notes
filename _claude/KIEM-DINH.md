@@ -212,7 +212,7 @@ Các chủ đề mới: Gemini đề xuất hình ảnh theo cùng mẫu (có c�
 | KHDL | 2. Chuẩn hóa dữ liệu và biến đổi log | Vòng 1, kiểm định đầy đủ và sửa, 21/12/2026 | 1 / 1 → 3 / 2 | Không (chờ người dùng đọc để gỡ nhãn nháp) |
 | KHDL | 4–7 | Chưa kiểm | | |
 | Kiến thức tự tìm hiểu | Bản đồ các nhóm mô hình | Vòng 2, bổ sung 4 hình và 2 mô phỏng, 24/12/2026 | 1 / 1 → 3 / 2 | Không |
-| Kiến thức tự tìm hiểu | P-value | Vòng 2, kiểm định đầy đủ, 26/12/2026 | 1 / 1 | 4 lỗi P1 chờ duyệt (P2/P3 đã sửa) |
+| Kiến thức tự tìm hiểu | P-value | Vòng 2, kiểm định đầy đủ và sửa, 26/12/2026 | 1 / 1 → 3 / 2 | Không (chờ người dùng đọc để gỡ nhãn nháp) |
 
 ## Nhật ký thay đổi
 
