@@ -4,7 +4,7 @@
 > Khi cấu trúc, quy ước hay quy trình thay đổi, Claude cập nhật file này qua kết nối GitHub (repo `LokiDinh/notes`, nhánh `main`, đường dẫn `_claude/HUONG-DAN-CLAUDE.md`) và ghi ngày vào mục "Nhật ký thay đổi" cuối file.
 > Thư mục `_claude/` bắt đầu bằng dấu gạch dưới nên Jekyll bỏ qua, file không xuất hiện trên website.
 
-Cập nhật lần cuối: 26/12/2026 (bài kiến thức P-value)
+Cập nhật lần cuối: 26/12/2026 (kiểm định đầy đủ bài P-value)
 
 ---
 
@@ -276,3 +276,4 @@ Người dùng sẽ mở một cuộc trò chuyện mới trong project và cho 
 - 26/12/2026: thêm 3 Memo cho bài bản đồ các nhóm mô hình, xếp vào môn `kinh-te-luong` (Gemini Neon mức Trung bình đề xuất và soạn, Claude kiểm tra nhẹ và sửa). Giới hạn độ dài Memo nới tới 250–300 từ khi cần (MEMO.md mục 2, 4).
 - 26/12/2026: bài bản đồ các nhóm mô hình có thêm 7 Memo (tổng 10), là ngoại lệ cho bài tổng hợp dài (MEMO.md mục 4). Cách làm: thảo luận nút thắt với Gemini qua nhiều lượt, người dùng duyệt danh sách, rồi mới soạn. Gemini treo khi tệp dài khoảng 78.000 ký tự, chạy được với khoảng 39.000; một số tệp bị từ chối, khi đó mở cuộc trò chuyện mới và hỏi ngắn, không kèm tệp. Mức suy nghĩ của Neon tự về Thấp ở mỗi cuộc trò chuyện mới, phải đặt lại Trung bình.
 - 26/12/2026: thêm bài kiến thức P-value theo mục 5.3 (không thuộc môn nào nên dùng cuộc trò chuyện Gemini thường, không dùng sổ). Gemini Neon Trung bình soạn bài, mô phỏng, 4 hình ở 3 cuộc trò chuyện song song, xong trong khoảng 2 phút. Claude tính sẵn số cho ví dụ rồi đưa vào prompt để Gemini không tự đặt số. Bản nháp chuyển qua nhánh tạm (upload vào `_claude/tam/`), tải về máy làm việc sửa và thử, rồi mới đẩy lên `main`; xong thì xóa nhánh tạm.
+- 26/12/2026: kiểm định đầy đủ và sửa bài P-value theo KIEM-DINH (4 lỗi P1, 15 lỗi P2/P3); lập bảng thuật ngữ `_claude/kiem-dinh/thuat-ngu-kien-thuc.md` cho nhóm bài kiến thức tự tìm hiểu, dán các dòng liên quan vào Prompt 1 khi viết bài mới.
