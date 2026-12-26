@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b7280" />
+    </marker>
+  </defs>
+  <rect width="760" height="260" fill="#ffffff" />
+  <g font-family="sans-serif" text-anchor="middle">
+    <text x="380" y="34" font-size="18" font-weight="700" fill="#1f5f8b">Quy trình 5 bước tính P-value (so sánh hai mẫu email)</text>
+
+    
+    <rect x="16" y="60" width="128" height="156" rx="10" fill="#eef5fa" stroke="#1f5f8b" stroke-width="1.8" />
+    <circle cx="80" cy="88" r="15" fill="#1f5f8b" />
+    <text x="80" y="93" font-size="15" font-weight="700" fill="#ffffff">1</text>
+    <text x="80" y="128" font-size="14" font-weight="700" fill="#1f5f8b">Đặt H₀:</text>
+    <text x="80" y="152" font-size="14" fill="#374151">hai email như</text>
+    <text x="80" y="172" font-size="14" fill="#374151">nhau; chốt α</text>
+
+    <line x1="146" y1="138" x2="162" y2="138" stroke="#6b7280" stroke-width="2" marker-end="url(#arr)" />
+
+    
+    <rect x="166" y="60" width="128" height="156" rx="10" fill="#eef5fa" stroke="#1f5f8b" stroke-width="1.8" />
+    <circle cx="230" cy="88" r="15" fill="#1f5f8b" />
+    <text x="230" y="93" font-size="15" font-weight="700" fill="#ffffff">2</text>
+    <text x="230" y="128" font-size="14" font-weight="700" fill="#1f5f8b">Tỷ lệ gộp:</text>
+    <text x="230" y="152" font-size="14" fill="#374151">120 / 1.000</text>
+    <text x="230" y="172" font-size="14" fill="#374151">= 12%</text>
+
+    <line x1="296" y1="138" x2="312" y2="138" stroke="#6b7280" stroke-width="2" marker-end="url(#arr)" />
+
+    
+    <rect x="316" y="60" width="128" height="156" rx="10" fill="#eef5fa" stroke="#1f5f8b" stroke-width="1.8" />
+    <circle cx="380" cy="88" r="15" fill="#1f5f8b" />
+    <text x="380" y="93" font-size="15" font-weight="700" fill="#ffffff">3</text>
+    <text x="380" y="128" font-size="14" font-weight="700" fill="#1f5f8b">Sai số chuẩn:</text>
+    <text x="380" y="152" font-size="14" fill="#374151">mức dao động</text>
+    <text x="380" y="174" font-size="14" font-weight="700" fill="#1f5f8b">SE ≈ 0,0206</text>
+
+    <line x1="446" y1="138" x2="462" y2="138" stroke="#6b7280" stroke-width="2" marker-end="url(#arr)" />
+
+    
+    <rect x="466" y="60" width="128" height="156" rx="10" fill="#eef5fa" stroke="#1f5f8b" stroke-width="1.8" />
+    <circle cx="530" cy="88" r="15" fill="#1f5f8b" />
+    <text x="530" y="93" font-size="15" font-weight="700" fill="#ffffff">4</text>
+    <text x="530" y="128" font-size="14" font-weight="700" fill="#1f5f8b">Chênh lệch</text>
+    <text x="530" y="148" font-size="14" font-weight="700" fill="#1f5f8b">chia cho SE:</text>
+    <text x="530" y="174" font-size="15" font-weight="700" fill="#1f5f8b">z ≈ 1,95</text>
+
+    <line x1="596" y1="138" x2="612" y2="138" stroke="#6b7280" stroke-width="2" marker-end="url(#arr)" />
+
+    
+    <rect x="616" y="60" width="128" height="156" rx="10" fill="#fdf3ec" stroke="#e07b39" stroke-width="2.2" />
+    <circle cx="680" cy="88" r="15" fill="#e07b39" />
+    <text x="680" y="93" font-size="15" font-weight="700" fill="#ffffff">5</text>
+    <text x="680" y="128" font-size="14" font-weight="700" fill="#e07b39">Tính diện tích</text>
+    <text x="680" y="148" font-size="14" font-weight="700" fill="#e07b39">hai đuôi:</text>
+    <text x="680" y="174" font-size="15" font-weight="700" fill="#e07b39">p ≈ 0,052</text>
+
+    <text x="380" y="244" font-size="14" fill="#6b7280">p ≈ 0,052 lớn hơn α = 0,05 một chút, nên chưa đủ bằng chứng bác bỏ H₀.</text>
+  </g>
+</svg>
