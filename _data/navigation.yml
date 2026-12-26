@@ -35,6 +35,8 @@ so-tay:
         url: /thong-ke-kinh-te/khdl-ung-dung/kien-thuc/
       - title: "Bản đồ các nhóm mô hình"
         url: /thong-ke-kinh-te/kien-thuc/cac-nhom-mo-hinh/
+      - title: "P-value: đọc cho đúng"
+        url: /thong-ke-kinh-te/kien-thuc/p-value/
   - title: "Tiếng Anh"
     url: /tieng-anh/
     children:
