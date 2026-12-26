@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400">
+  <rect width="760" height="400" fill="#ffffff" />
+  <g font-family="sans-serif" text-anchor="middle">
+    
+    <rect x="240" y="18" width="280" height="48" rx="8" fill="#1f5f8b" />
+    <text x="380" y="48" font-size="16" font-weight="700" fill="#ffffff">1.000 ý tưởng email</text>
+
+    
+    <path d="M 380 66 L 380 86 L 193 86 L 193 106 M 380 86 L 567 86 L 567 106" fill="none" stroke="#6b7280" stroke-width="2" />
+
+    
+    <rect x="53" y="106" width="280" height="58" rx="8" fill="#eef5fa" stroke="#1f5f8b" stroke-width="2" />
+    <text x="193" y="131" font-size="15" font-weight="700" fill="#1f5f8b">100 ý tưởng hiệu quả thật</text>
+    <text x="193" y="152" font-size="14" fill="#6b7280">(10% tổng số ý tưởng)</text>
+
+    <rect x="427" y="106" width="280" height="58" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="2" />
+    <text x="567" y="131" font-size="15" font-weight="700" fill="#374151">900 ý tưởng không hiệu quả</text>
+    <text x="567" y="152" font-size="14" fill="#6b7280">(90% tổng số ý tưởng)</text>
+
+    
+    <path d="M 193 164 L 193 186 L 103 186 L 103 208 M 193 186 L 283 186 L 283 208" fill="none" stroke="#1f5f8b" stroke-width="2" />
+    <path d="M 567 164 L 567 186 L 477 186 L 477 208 M 567 186 L 657 186 L 657 208" fill="none" stroke="#6b7280" stroke-width="2" />
+
+    
+    <rect x="20" y="208" width="166" height="98" rx="8" fill="#eef5fa" stroke="#1f5f8b" stroke-width="2" />
+    <text x="103" y="236" font-size="18" font-weight="700" fill="#1f5f8b">80</text>
+    <text x="103" y="260" font-size="14" font-weight="700" fill="#1f5f8b">phát hiện đúng</text>
+    <text x="103" y="286" font-size="14" fill="#6b7280">(p &lt; 0,05)</text>
+
+    <rect x="200" y="208" width="166" height="98" rx="8" fill="#f9fafb" stroke="#6b7280" stroke-width="1.6" />
+    <text x="283" y="236" font-size="18" font-weight="700" fill="#6b7280">20</text>
+    <text x="283" y="260" font-size="14" font-weight="700" fill="#374151">bị bỏ lỡ</text>
+    <text x="283" y="286" font-size="14" fill="#6b7280">(p ≥ 0,05)</text>
+
+    <rect x="394" y="208" width="166" height="98" rx="8" fill="#fdf3ec" stroke="#e07b39" stroke-width="2.4" />
+    <text x="477" y="236" font-size="18" font-weight="700" fill="#e07b39">45</text>
+    <text x="477" y="260" font-size="14" font-weight="700" fill="#e07b39">báo động giả</text>
+    <text x="477" y="286" font-size="14" font-weight="700" fill="#e07b39">(p &lt; 0,05)</text>
+
+    <rect x="574" y="208" width="166" height="98" rx="8" fill="#f9fafb" stroke="#6b7280" stroke-width="1.6" />
+    <text x="657" y="234" font-size="18" font-weight="700" fill="#6b7280">855</text>
+    <text x="657" y="255" font-size="14" fill="#374151">kết luận đúng là</text>
+    <text x="657" y="274" font-size="14" fill="#374151">chưa thấy hiệu quả</text>
+    <text x="657" y="294" font-size="14" fill="#6b7280">(p ≥ 0,05)</text>
+
+    
+    <rect x="20" y="328" width="720" height="54" rx="8" fill="#fdf3ec" stroke="#e07b39" stroke-width="1.8" />
+    <text x="380" y="360" font-size="15" font-weight="700" fill="#374151">
+      Trong <tspan fill="#1f5f8b">125 kết quả có p &lt; 0,05</tspan> thì <tspan fill="#e07b39">45 là báo động giả, tức 36%</tspan>.
+    </text>
+  </g>
+</svg>
