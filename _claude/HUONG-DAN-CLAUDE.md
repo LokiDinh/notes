@@ -4,7 +4,7 @@
 > Khi cấu trúc, quy ước hay quy trình thay đổi, Claude cập nhật file này qua kết nối GitHub (repo `LokiDinh/notes`, nhánh `main`, đường dẫn `_claude/HUONG-DAN-CLAUDE.md`) và ghi ngày vào mục "Nhật ký thay đổi" cuối file.
 > Thư mục `_claude/` bắt đầu bằng dấu gạch dưới nên Jekyll bỏ qua, file không xuất hiện trên website.
 
-Cập nhật lần cuối: 26/12/2026 (Memo cho bài bản đồ các nhóm mô hình)
+Cập nhật lần cuối: 26/12/2026 (10 Memo cho bài bản đồ các nhóm mô hình)
 
 ---
 
@@ -273,3 +273,4 @@ Người dùng sẽ mở một cuộc trò chuyện mới trong project và cho 
 - 25/12/2026: người dùng chọn đặt trang tổng hợp Memo `/memo/` trên menu chính (ghi ở MEMO.md mục 6, bước 5).
 - 25/12/2026: triển khai Memo lần đầu (MEMO.md mục 6): collection `_memos`, `_data/memo.yml`, `_includes/memo.html`, CSS pastel (kèm bộ màu tối chờ `data-theme="dark"`), trang `/memo/` có lọc theo môn và loại, mục "Memo" trên menu chính; 3 Memo cho chuyên đề 3 KHDL (Gemini Neon mức Thấp soạn, Claude kiểm tra nhẹ và sửa câu Bản chất của Memo 1).
 - 26/12/2026: thêm 3 Memo cho bài bản đồ các nhóm mô hình, xếp vào môn `kinh-te-luong` (Gemini Neon mức Trung bình đề xuất và soạn, Claude kiểm tra nhẹ và sửa). Giới hạn độ dài Memo nới tới 250–300 từ khi cần (MEMO.md mục 2, 4).
+- 26/12/2026: bài bản đồ các nhóm mô hình có thêm 7 Memo (tổng 10), là ngoại lệ cho bài tổng hợp dài (MEMO.md mục 4). Cách làm: thảo luận nút thắt với Gemini qua nhiều lượt, người dùng duyệt danh sách, rồi mới soạn. Gemini treo khi tệp dài khoảng 78.000 ký tự, chạy được với khoảng 39.000; một số tệp bị từ chối, khi đó mở cuộc trò chuyện mới và hỏi ngắn, không kèm tệp. Mức suy nghĩ của Neon tự về Thấp ở mỗi cuộc trò chuyện mới, phải đặt lại Trung bình.

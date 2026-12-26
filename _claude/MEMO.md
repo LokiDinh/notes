@@ -41,7 +41,7 @@ Chỉ dùng đúng 3 loại này trên toàn website. Nhãn loại chỉ ghi **b
 
 1. **Tối đa 300 từ (ưu tiên ngắn hơn nếu vẫn đủ nghĩa), mỗi Memo gỡ đúng một nút thắt.** Thấy cần dẫn công thức quá 2 dòng hoặc liệt kê 5–6 gạch đầu dòng thì đưa phần đó về bài chính.
 2. **Phép thử "So what?"**: Memo phải trả lời được "hiểu điều này thì khi làm bài mình làm gì khác đi?". Đọc giống mục từ điển thì bỏ hoặc gộp vào bài.
-3. **Khan hiếm có chủ đích:** chỉ 3 loại cho toàn site, mỗi chuyên đề 1–3 Memo.
+3. **Khan hiếm có chủ đích:** chỉ 3 loại cho toàn site, mỗi chuyên đề 1–3 Memo. Ngoại lệ (người dùng duyệt 26/12/2026): bài tổng hợp dài gom nhiều chủ đề được nhiều hơn, khoảng một hộp cho mỗi mục lớn có nút thắt thật sự; không đặt hai hộp sát nhau, không để hai hộp dạy cùng một bài học.
 
 ## 5. Mẫu đã duyệt (dùng làm chuẩn khi soạn Memo mới)
 
@@ -105,4 +105,4 @@ Thiết kế gốc (để tham khảo khi sửa):
 | Môn | Chuyên đề / trang | Số Memo | Ngày |
 |---|---|---|---|
 | Khoa học dữ liệu ứng dụng | Chuyên đề 3 · Bias–variance và quá khớp | 3 (Trực giác, Chẩn đoán, Bẫy) | 25/12/2026 |
-| Kinh tế lượng (kiến thức tự tìm hiểu) | Bản đồ các nhóm mô hình (`ktl-ban-do-mo-hinh-*`) | 3 (Bẫy, Chẩn đoán, Trực giác) | 26/12/2026 |
+| Kinh tế lượng (kiến thức tự tìm hiểu) | Bản đồ các nhóm mô hình (`ktl-ban-do-mo-hinh-*`) | 10 (5 Bẫy, 3 Chẩn đoán, 2 Trực giác) | 26/12/2026 |
