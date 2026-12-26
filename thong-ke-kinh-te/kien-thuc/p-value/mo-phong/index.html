@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mô phỏng P-value — Thử nghiệm email A/B</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:13px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f8fafc;color:#1e293b;padding:10px}
+.wrap{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+.hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px}
+.hdr h1{font-size:16px;font-weight:700;color:#0f172a}
+.hdr p{color:#475569;font-size:13px}
+.ctrl{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.fld{display:flex;flex-direction:column;gap:2px;min-width:155px;flex:1}
+.fld label{display:flex;justify-content:space-between;gap:6px;font-weight:600;color:#334155}
+.fld label span{color:#c2410c;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:#ea580c;cursor:pointer;height:18px}
+.grp{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.grp-lbl{font-weight:600;color:#334155}
+.seg{display:inline-flex;border:1px solid #cbd5e1;border-radius:6px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:4px 8px;font:13px inherit;color:#334155;cursor:pointer;border-right:1px solid #cbd5e1}
+.seg button:last-child{border-right:0}
+.seg button.on{background:#ea580c;color:#fff;font-weight:600}
+.btn{border:1px solid #cbd5e1;background:#f1f5f9;color:#0f172a;padding:4px 9px;border-radius:6px;font:600 13px/1.3 inherit;cursor:pointer}
+.btn:hover{background:#e2e8f0}
+.btn.pri{background:#0f172a;border-color:#0f172a;color:#fff}
+.btn.pri:hover{background:#334155}
+.seed{color:#64748b;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.card h2{font-size:14px;font-weight:700;color:#0f172a;display:flex;justify-content:space-between;align-items:center}
+.card h2 small{font-weight:400;color:#64748b;font-size:13px}
+svg{width:100%;height:auto;display:block;font-family:inherit}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;font-size:13px;border-top:1px solid #f1f5f9;padding-top:5px;font-variant-numeric:tabular-nums}
+.stats .full{grid-column:1/-1}
+.stats b{color:#0f172a}
+.hi{color:#c2410c;font-weight:700}
+.note{background:#fff7ed;border:1px solid #fed7aa;border-left:4px solid #ea580c;border-radius:6px;padding:7px 10px;color:#7c2d12;font-size:13px}
+.note.ok{background:#f0fdf4;border-color:#bbf7d0;border-left-color:#16a34a;color:#14532d}
+.box{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:7px 10px}
+.box h3{font-size:13px;font-weight:700;color:#0f172a;margin-bottom:3px}
+.box ul{padding-left:18px;display:flex;flex-direction:column;gap:2px;color:#334155}
+@media(max-width:479px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <h1>Hiểu P-value qua thử nghiệm email A/B</h1>
+    <p>Tỷ lệ mua thật: mẫu A cố định <b>10%</b>, mẫu B = <b id="lblPB">10,0%</b></p>
+  </div>
+
+  <div class="ctrl">
+    <div class="fld">
+      <label for="slDiff">Mức chênh thật (B − A)<span id="vDiff">0,0 điểm %</span></label>
+      <input id="slDiff" type="range" min="0" max="6" step="0.5" value="0">
+    </div>
+    <div class="fld">
+      <label for="slN">Cỡ mẫu mỗi nhóm<span id="vN">500</span></label>
+      <input id="slN" type="range" min="0" max="5" step="1" value="3">
+    </div>
+    <div class="grp">
+      <span class="grp-lbl">Mức α:</span>
+      <div class="seg" id="alphaGrp">
+        <button type="button" data-a="0.01">0,01</button>
+        <button type="button" data-a="0.05" class="on">0,05</button>
+        <button type="button" data-a="0.10">0,10</button>
+      </div>
+    </div>
+    <div class="grp">
+      <button type="button" class="btn pri" id="btnOne">Rút một mẫu mới</button>
+      <button type="button" class="btn" id="btnMany">Lặp 1.000 lần</button>
+      <button type="button" class="btn" id="btnSeed">Đổi seed</button>
+      <span class="seed" id="vSeed">Seed: 2026</span>
+    </div>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Một lần thử <small>vùng cam = P-value</small></h2>
+      <svg id="svg1" viewBox="0 0 380 165" aria-label="Phân phối chuẩn của z và hai đuôi P-value"></svg>
+      <div class="stats" id="st1"></div>
+    </section>
+
+    <section class="card">
+      <h2>1.000 lần thử <small>cam: p &lt; α</small></h2>
+      <svg id="svg2" viewBox="0 0 380 165" aria-label="Biểu đồ cột phân phối 1.000 P-value"></svg>
+      <div class="stats" id="st2"></div>
+    </section>
+  </div>
+
+  <div class="note" id="comment"></div>
+
+  <div class="box">
+    <h3>Điều cần thấy</h3>
+    <ul>
+      <li>Khi không có chênh lệch thật, P-value rải gần đều từ 0 đến 1 (nên vẫn có khoảng α lần báo động giả).</li>
+      <li>Cùng một mức chênh thật, rút mẫu khác nhau cho P-value rất khác nhau vì nhiễu ngẫu nhiên.</li>
+      <li>Cỡ mẫu lớn làm cùng một hiệu ứng cho P-value nhỏ hơn và dễ phát hiện hơn.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const N_STEPS = [50, 100, 200, 500, 1000, 2000];
+  const st = { diff: 0, nIdx: 3, alpha: 0.05, seed: 2026, oneStep: 0, batchStep: 0 };
+  let curOne = null, curPs = [];
+
+  const $ = id => document.getElementById(id);
+  const fmt = (v, d = 1) => v.toFixed(d).replace('.', ',').replace('-', '−');
+  const fmtSigned = (v, d = 1) => (v > 0 ? '+' : '') + fmt(v, d);
+  const fmtInt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const fmtP = p => p === null ? 'Không xác định' : p < 0.0001 ? '< 0,0001' : fmt(p, p < 0.01 ? 4 : 3);
+
+  function mulberry32(a) {
+    return function() {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function erfc(x) {
+    const t = 1 / (1 + 0.3275911 * x);
+    const poly = t * (0.254829592 + t * (-0.284496736 + t * (1.421413741 + t * (-1.453152027 + t * 1.061405429))));
+    return poly * Math.exp(-x * x);
+  }
+
+  function countBuyers(n, p, rng) {
+    let k = 0;
+    for (let i = 0; i < n; i++) if (rng() < p) k++;
+    return k;
+  }
+
+  function runTrial(n, pA, pB, rng) {
+    const kA = countBuyers(n, pA, rng);
+    const kB = countBuyers(n, pB, rng);
+    const rA = kA / n, rB = kB / n, d = rB - rA;
+    const pPool = (kA + kB) / (2 * n);
+    const sePool = Math.sqrt(pPool * (1 - pPool) * (2 / n));
+    const seUnp = Math.sqrt((rA * (1 - rA) + rB * (1 - rB)) / n);
+    let z = null, p = null, ciL = null, ciH = null;
+    if (sePool > 0) {
+      z = d / sePool;
+      p = Math.min(1, Math.max(0, erfc(Math.abs(z) / Math.SQRT2)));
+    }
+    if (seUnp > 0) {
+      ciL = d - 1.96 * seUnp;
+      ciH = d + 1.96 * seUnp;
+    }
+    return { n, kA, kB, rA, rB, d, sePool, seUnp, z, p, ciL, ciH };
+  }
+
+  function el(tag, attrs, text) {
+    const node = document.createElementNS(NS, tag);
+    for (const k in attrs) node.setAttribute(k, attrs[k]);
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function renderOne() {
+    const svg = $('svg1');
+    svg.innerHTML = '';
+    const x0 = 24, x1 = 356, y0 = 16, y1 = 126, w = x1 - x0, h = y1 - y0;
+    const zx = z => x0 + ((z + 4) / 8) * w;
+    const pdf = z => Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI);
+    const zy = z => y1 - (pdf(z) / 0.41) * h;
+
+    const makeArea = (a, b) => {
+      if (a >= b) return '';
+      const pts = [`M${zx(a).toFixed(1)},${y1}`];
+      const steps = Math.max(2, Math.ceil((b - a) / 0.08));
+      for (let i = 0; i <= steps; i++) {
+        const z = a + (b - a) * (i / steps);
+        pts.push(`L${zx(z).toFixed(1)},${zy(z).toFixed(1)}`);
+      }
+      pts.push(`L${zx(b).toFixed(1)},${y1}Z`);
+      return pts.join(' ');
+    };
+
+    svg.appendChild(el('path', { d: makeArea(-4, 4), fill: '#e2e8f0' }));
+
+    if (curOne.z !== null) {
+      const az = Math.abs(curOne.z);
+      if (az < 4) {
+        svg.appendChild(el('path', { d: makeArea(-4, -az), fill: '#f97316', 'fill-opacity': '0.85' }));
+        svg.appendChild(el('path', { d: makeArea(az, 4), fill: '#f97316', 'fill-opacity': '0.85' }));
+      }
+    }
+
+    let curve = '';
+    for (let i = 0; i <= 100; i++) {
+      const z = -4 + 8 * (i / 100);
+      curve += (i ? 'L' : 'M') + zx(z).toFixed(1) + ',' + zy(z).toFixed(1);
+    }
+    svg.appendChild(el('path', { d: curve, fill: 'none', stroke: '#334155', 'stroke-width': '1.8' }));
+    svg.appendChild(el('line', { x1: x0, y1: y1, x2: x1, y2: y1, stroke: '#64748b', 'stroke-width': '1' }));
+
+    for (const t of [-4, -2, 0, 2, 4]) {
+      const tx = zx(t);
+      svg.appendChild(el('line', { x1: tx, y1: y1, x2: tx, y2: y1 + 4, stroke: '#64748b' }));
+      svg.appendChild(el('text', { x: tx, y: y1 + 17, 'text-anchor': 'middle', 'font-size': '13', fill: '#475569' }, t < 0 ? '−' + (-t) : String(t)));
+    }
+    svg.appendChild(el('text', { x: (x0 + x1) / 2, y: 160, 'text-anchor': 'middle', 'font-size': '13', fill: '#334155', 'font-weight': '600' }, 'Giá trị z (khi thật ra không có chênh lệch)'));
+
+    if (curOne.z !== null) {
+      const zc = Math.max(-4, Math.min(4, curOne.z));
+      const xz = zx(zc);
+      svg.appendChild(el('line', { x1: xz, y1: 18, x2: xz, y2: y1, stroke: '#c2410c', 'stroke-width': '2', 'stroke-dasharray': '4,3' }));
+      const anchor = zc > 2.4 ? 'end' : zc < -2.4 ? 'start' : 'middle';
+      const lx = zc > 2.4 ? xz - 4 : zc < -2.4 ? xz + 4 : xz;
+      svg.appendChild(el('text', { x: lx, y: 12, 'text-anchor': anchor, 'font-size': '13', fill: '#c2410c', 'font-weight': '700' }, 'z = ' + fmt(curOne.z, 2)));
+    }
+
+    const r = curOne;
+    const sig = r.p !== null && r.p < st.alpha;
+    const ciTxt = r.ciL === null ? 'Không xác định' : `${fmtSigned(r.ciL * 100, 1)} đến ${fmtSigned(r.ciH * 100, 1)} điểm %`;
+    $('st1').innerHTML =
+      `<div class="full">Khách mua: <b>A: ${fmtInt(r.kA)}/${fmtInt(r.n)}</b> (${fmt(r.rA * 100, 1)}%) · <b>B: ${fmtInt(r.kB)}/${fmtInt(r.n)}</b> (${fmt(r.rB * 100, 1)}%)</div>` +
+      `<div>Chênh lệch: <b>${fmtSigned(r.d * 100, 1)} điểm %</b></div>` +
+      `<div>z = <b>${r.z === null ? 'Không xác định' : fmt(r.z, 2)}</b></div>` +
+      `<div>P-value: <span class="${sig ? 'hi' : ''}"><b>${fmtP(r.p)}</b></span></div>` +
+      `<div>KTC 95%: <b>${ciTxt}</b></div>`;
+  }
+
+  function renderBatch() {
+    const svg = $('svg2');
+    svg.innerHTML = '';
+    const bins = new Array(20).fill(0);
+    let hits = 0;
+    for (let i = 0; i < curPs.length; i++) {
+      const p = curPs[i];
+      if (p < st.alpha) hits++;
+      bins[Math.min(19, Math.floor(p * 20))]++;
+    }
+    const maxB = Math.max(...bins);
+    const yMax = Math.max(100, Math.ceil(maxB / 50) * 50);
+
+    const x0 = 54, x1 = 364, y0 = 16, y1 = 124, w = x1 - x0, h = y1 - y0;
+    const bw = w / 20;
+
+    for (const tick of [0, yMax / 2, yMax]) {
+      const ty = y1 - (tick / yMax) * h;
+      svg.appendChild(el('line', { x1: x0, y1: ty, x2: x1, y2: ty, stroke: tick ? '#f1f5f9' : '#64748b' }));
+      svg.appendChild(el('text', { x: x0 - 6, y: ty + 4, 'text-anchor': 'end', 'font-size': '13', fill: '#475569' }, fmtInt(Math.round(tick))));
+    }
+
+    for (let i = 0; i < 20; i++) {
+      const bh = (bins[i] / yMax) * h;
+      const bx = x0 + i * bw + 0.8;
+      const rw = bw - 1.6;
+      const by = y1 - bh;
+      const hiBound = (i + 1) * 0.05;
+      const loBound = i * 0.05;
+      if (hiBound <= st.alpha + 1e-9) {
+        svg.appendChild(el('rect', { x: bx, y: by, width: rw, height: bh, fill: '#f97316' }));
+      } else if (loBound < st.alpha - 1e-9) {
+        svg.appendChild(el('rect', { x: bx, y: by, width: rw, height: bh, fill: '#94a3b8' }));
+        const part = ((st.alpha - loBound) / 0.05) * rw;
+        svg.appendChild(el('rect', { x: bx, y: by, width: Math.max(2, part), height: bh, fill: '#f97316' }));
+      } else {
+        svg.appendChild(el('rect', { x: bx, y: by, width: rw, height: bh, fill: '#94a3b8' }));
+      }
+    }
+
+    const ax = x0 + st.alpha * w;
+    if (st.alpha === 0.01) {
+      svg.appendChild(el('line', { x1: ax, y1: 12, x2: ax, y2: y1, stroke: '#c2410c', 'stroke-width': '2' }));
+      svg.appendChild(el('text', { x: ax + 4, y: 12, 'font-size': '13', fill: '#c2410c', 'font-weight': '700' }, 'α = 0,01'));
+    } else {
+      svg.appendChild(el('line', { x1: ax, y1: 12, x2: ax, y2: y1, stroke: '#c2410c', 'stroke-width': '1.5', 'stroke-dasharray': '3,3' }));
+    }
+
+    svg.appendChild(el('line', { x1: x0, y1: y0, x2: x0, y2: y1, stroke: '#64748b' }));
+    for (const t of [0, 0.25, 0.5, 0.75, 1]) {
+      const tx = x0 + t * w;
+      svg.appendChild(el('line', { x1: tx, y1: y1, x2: tx, y2: y1 + 4, stroke: '#64748b' }));
+      svg.appendChild(el('text', { x: tx, y: y1 + 17, 'text-anchor': 'middle', 'font-size': '13', fill: '#475569' }, t === 0 || t === 1 ? String(t) : fmt(t, t === 0.5 ? 1 : 2)));
+    }
+    svg.appendChild(el('text', { x: (x0 + x1) / 2, y: 160, 'text-anchor': 'middle', 'font-size': '13', fill: '#334155', 'font-weight': '600' }, 'P-value'));
+    svg.appendChild(el('text', { x: 14, y: (y0 + y1) / 2, 'text-anchor': 'middle', 'font-size': '13', fill: '#334155', 'font-weight': '600', transform: `rotate(-90 14 ${(y0 + y1) / 2})` }, 'Số lần thử'));
+
+    const rate = (hits / curPs.length) * 100;
+    $('st2').innerHTML =
+      `<div class="full">Tỷ lệ lần thử có p &lt; ${fmt(st.alpha, 2)}: <span class="hi">${fmt(rate, 1)}%</span> (<b>${fmtInt(hits)}/1.000</b> lần)</div>` +
+      `<div class="full" style="color:#475569">Mỗi cột rộng 0,05 (20 khoảng từ 0 đến 1)</div>`;
+
+    const c = $('comment');
+    if (st.diff === 0) {
+      c.className = 'note';
+      c.textContent = `Khi chênh thật bằng 0, mọi kết quả p < ${fmt(st.alpha, 2)} đều là báo động giả; tỷ lệ này (${fmt(rate, 1)}%) xấp xỉ mức α (${fmt(st.alpha * 100, 0)}%).`;
+    } else if (rate < 50) {
+      c.className = 'note';
+      c.textContent = `Tỷ lệ p < ${fmt(st.alpha, 2)} (${fmt(rate, 1)}%) chính là lực kiểm định — dưới 50%, cảnh báo cỡ mẫu ${fmtInt(N_STEPS[st.nIdx])} quá nhỏ nên rất dễ bỏ lỡ chênh lệch thật.`;
+    } else {
+      c.className = 'note ok';
+      c.textContent = `Tỷ lệ p < ${fmt(st.alpha, 2)} (${fmt(rate, 1)}%) chính là lực kiểm định: xác suất phát hiện được mức chênh thật +${fmt(st.diff, 1)} điểm % với cỡ mẫu ${fmtInt(N_STEPS[st.nIdx])}/nhóm.`;
+    }
+  }
+
+  function simOne() {
+    const n = N_STEPS[st.nIdx];
+    const rng = mulberry32((st.seed + st.oneStep * 1009) >>> 0);
+    curOne = runTrial(n, 0.1, 0.1 + st.diff / 100, rng);
+    renderOne();
+  }
+
+  function simBatch() {
+    const n = N_STEPS[st.nIdx], pB = 0.1 + st.diff / 100;
+    const rng = mulberry32((st.seed + 7919 + st.batchStep * 1009) >>> 0);
+    curPs = new Array(1000);
+    for (let i = 0; i < 1000; i++) {
+      const r = runTrial(n, 0.1, pB, rng);
+      curPs[i] = r.p === null ? 1 : r.p;
+    }
+    renderBatch();
+  }
+
+  function updateLabels() {
+    $('vDiff').textContent = fmt(st.diff, 1) + ' điểm %';
+    $('lblPB').textContent = fmt(10 + st.diff, 1) + '%';
+    $('vN').textContent = fmtInt(N_STEPS[st.nIdx]);
+    $('vSeed').textContent = 'Seed: ' + st.seed;
+  }
+
+  function recomputeAll() { updateLabels(); simOne(); simBatch(); }
+
+  $('slDiff').addEventListener('input', e => { st.diff = parseFloat(e.target.value); recomputeAll(); });
+  $('slN').addEventListener('input', e => { st.nIdx = parseInt(e.target.value, 10); recomputeAll(); });
+  $('alphaGrp').addEventListener('click', e => {
+    const b = e.target.closest('button[data-a]');
+    if (!b) return;
+    st.alpha = parseFloat(b.dataset.a);
+    $('alphaGrp').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    renderOne();
+    renderBatch();
+  });
+  $('btnOne').addEventListener('click', () => { st.oneStep++; simOne(); });
+  $('btnMany').addEventListener('click', () => { st.batchStep++; simBatch(); });
+  $('btnSeed').addEventListener('click', () => { st.seed = ((st.seed * 1664525 + 1013904223) >>> 0) % 90000 + 1000; st.oneStep = 0; st.batchStep = 0; recomputeAll(); });
+
+  recomputeAll();
+})();
+</script>
+</body>
+</html>
