@@ -3,7 +3,7 @@
 > Dùng kèm `_claude/HUONG-DAN-CLAUDE.md`. File này không hiện trên website (thư mục bắt đầu bằng `_`).
 > Thiết kế: brainstorm giữa Claude và Gemini, 21/12/2026. Khi quy trình kiểm định thay đổi, cập nhật file này và ghi vào "Nhật ký thay đổi" cuối file.
 
-Cập nhật lần cuối: 24/12/2026 (kiểm định bài bản đồ các nhóm mô hình)
+Cập nhật lần cuối: 26/12/2026 (kiểm định đầy đủ bài P-value)
 
 ---
 
@@ -212,7 +212,7 @@ Các chủ đề mới: Gemini đề xuất hình ảnh theo cùng mẫu (có c�
 | KHDL | 2. Chuẩn hóa dữ liệu và biến đổi log | Vòng 1, kiểm định đầy đủ và sửa, 21/12/2026 | 1 / 1 → 3 / 2 | Không (chờ người dùng đọc để gỡ nhãn nháp) |
 | KHDL | 4–7 | Chưa kiểm | | |
 | Kiến thức tự tìm hiểu | Bản đồ các nhóm mô hình | Vòng 2, bổ sung 4 hình và 2 mô phỏng, 24/12/2026 | 1 / 1 → 3 / 2 | Không |
-| Kiến thức tự tìm hiểu | P-value | Vòng 1, kiểm tra nhẹ, 26/12/2026 | 3 / 2 | Không (chờ người dùng đọc để gỡ nhãn nháp) |
+| Kiến thức tự tìm hiểu | P-value | Vòng 2, kiểm định đầy đủ, 26/12/2026 | 1 / 1 | 4 lỗi P1 chờ duyệt (P2/P3 đã sửa) |
 
 ## Nhật ký thay đổi
 
@@ -225,3 +225,4 @@ Các chủ đề mới: Gemini đề xuất hình ảnh theo cùng mẫu (có c�
 - 24/12/2026: sửa xong bài "Bản đồ các nhóm mô hình". Cách đưa nội dung dài vào Gemini gọn hơn `postMessage`: ghi yêu cầu và các đoạn gốc vào một tệp .txt, đính kèm vào cuộc trò chuyện Gemini bằng công cụ tải tệp của Chrome, dặn trả về một khối code có mã đoạn. Tệp khoảng 10.700 ký tự, 15 đoạn, chạy khoảng 6 phút.
 - 24/12/2026: khi kiểm định đầy đủ, ghi cả việc **thiếu hình** ở những mục khó hình dung, không chỉ soát hình đã có. Mô phỏng thử được trong sandbox bằng Playwright với Chrome có sẵn (đo chiều cao, chữ đè, lỗi console).
 - 26/12/2026: kiểm tra nhẹ bài P-value, phiếu `kiem-dinh/kien-thuc-p-value.md`. Bài học: xem mô phỏng bằng mắt trên trang thật vẫn cần, vì script không thấy cột trống mâu thuẫn với lời nhận xét.
+- 26/12/2026: kiểm định đầy đủ bài P-value. Đính kèm tệp .txt khoảng 17.000 ký tự có mã đoạn, gộp K1 và K2 trong một yêu cầu: Gemini trả 24 ý trong khoảng 2 phút, đọc bằng `get_page_text`. Bài học: khi kiểm tra nhẹ, soát thêm hai điều là bài đã kể điều kiện áp dụng chưa và mọi ký hiệu trong công thức đã được giải nghĩa chưa.
