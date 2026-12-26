@@ -287,7 +287,7 @@ svg{width:100%;height:auto;display:block;font-family:inherit}
     const rate = (hits / curPs.length) * 100;
     $('st2').innerHTML =
       `<div class="full">Tỷ lệ lần thử có p &lt; ${fmt(st.alpha, 2)}: <span class="hi">${fmt(rate, 1)}%</span> (<b>${fmtInt(hits)}/1.000</b> lần)</div>` +
-      `<div class="full" style="color:#475569">Mỗi cột rộng 0,05 (20 khoảng từ 0 đến 1)</div>`;
+      `<div class="full" style="color:#475569">Mỗi cột rộng 0,05. Có cột trống hoặc nhô cao vì số khách mua là số nguyên, nên P-value chỉ nhận một số giá trị; mẫu càng nhỏ càng rõ.</div>`;
 
     const c = $('comment');
     if (st.diff === 0) {
