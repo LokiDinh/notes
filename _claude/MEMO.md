@@ -106,3 +106,4 @@ Thiết kế gốc (để tham khảo khi sửa):
 |---|---|---|---|
 | Khoa học dữ liệu ứng dụng | Chuyên đề 3 · Bias–variance và quá khớp | 3 (Trực giác, Chẩn đoán, Bẫy) | 25/12/2026 |
 | Kinh tế lượng (kiến thức tự tìm hiểu) | Bản đồ các nhóm mô hình (`ktl-ban-do-mo-hinh-*`) | 10 (5 Bẫy, 3 Chẩn đoán, 2 Trực giác) | 26/12/2026 |
+| Kinh tế lượng (kiến thức tự tìm hiểu) | P-value (`ktl-p-value-*`) | 3 (Trực giác, Chẩn đoán, Bẫy) | 26/12/2026 |
