@@ -224,7 +224,7 @@ svg{width:100%;height:auto;display:block;font-family:inherit}
       `<div>Chênh lệch: <b>${fmtSigned(r.d * 100, 1)} điểm %</b></div>` +
       `<div>z = <b>${r.z === null ? 'Không xác định' : fmt(r.z, 2)}</b></div>` +
       `<div>P-value: <span class="${sig ? 'hi' : ''}"><b>${fmtP(r.p)}</b></span></div>` +
-      `<div>KTC 95%: <b>${ciTxt}</b></div>`;
+      `<div>Khoảng tin cậy 95%: <b>${ciTxt}</b></div>`;
   }
 
   function renderBatch() {
