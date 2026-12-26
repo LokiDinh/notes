@@ -172,6 +172,11 @@ Ba nguồn gây nội sinh gồm *bỏ sót biến* (omitted variable), *nhân q
 [Mở mô phỏng toàn màn hình ↗](/notes/thong-ke-kinh-te/kien-thuc/cac-nhom-mo-hinh/mo-phong/noi-sinh/){: target="_blank"}
 {% raw %}
 
+{% endraw %}
+
+{% include memo.html id="ktl-ban-do-mo-hinh-bien-kiem-soat-xau" %}
+
+{% raw %}
 | Kiểm định | Kiểm tra điều gì | Vì sao cần |
 | :--- | :--- | :--- |
 | Ramsey RESET (`H₀`: không bỏ sót dạng phi tuyến) | Thêm lũy thừa của giá trị dự báo để tìm dạng phi tuyến bị sót | Sai dạng hàm làm `β̂` chệch và không vững. Kiểm định không phát hiện biến bị bỏ sót hoàn toàn; cách sửa là thêm `X²`, biến tương tác hoặc lấy log. |
@@ -254,6 +259,11 @@ Nhóm này dùng **ước lượng hợp lý cực đại** (MLE) thay cho OLS. 
 Vì tham số phân tán `α` không thể âm, giá trị `α = 0` nằm ngay tại biên của miền tham số. Do đó, `p-value` cần được chia đôi so với kiểm định LR thông thường.
 </details>
 
+{% endraw %}
+
+{% include memo.html id="ktl-ban-do-mo-hinh-y-nhieu-so-0" %}
+
+{% raw %}
 ### 2.3. Dữ liệu bảng (panel data)
 
 **Dùng khi nào:** Dùng khi theo dõi nhiều đối tượng `i` qua nhiều thời điểm `t`, chẳng hạn 100 cửa hàng trong 24 tháng.
@@ -307,6 +317,11 @@ Với dữ liệu bảng vĩ mô có `T` dài (tỉnh, quốc gia), biến có t
 Các kiểm định này chạy trên phần dư đã lấy sai phân `Δuᵢₜ`. Việc lấy sai phân tự tạo ra tự tương quan bậc 1 nên AR(1) bác bỏ `H₀` là bình thường. Ngược lại, nếu AR(2) bác bỏ `H₀` thì biến trễ `t−2` không còn độc lập với sai số và mất tư cách làm biến công cụ hợp lệ.
 </details>
 
+{% endraw %}
+
+{% include memo.html id="ktl-ban-do-mo-hinh-fe-tru-bi" %}
+
+{% raw %}
 ### 2.4. Chuỗi thời gian
 
 **Dùng khi nào:** Dùng khi dữ liệu có thứ tự thời gian. Ví dụ: dự báo doanh số tháng tới, đo tương tác lãi suất–lạm phát, hoặc theo dõi giá cổ phiếu có giai đoạn sóng gió nối tiếp nhau.
@@ -368,6 +383,11 @@ Khi đánh giá dự báo, không dùng `R²` trong mẫu và không chia mẫu 
 Vì hai kiểm định đặt giả thuyết không ngược nhau: ADF đặt `H₀` là không dừng, còn KPSS đặt `H₀` là dừng. Khi ADF bác bỏ và KPSS không bác bỏ thì khá chắc chuỗi dừng. Nếu mâu thuẫn, đó là dấu hiệu dừng quanh xu hướng, đứt gãy cấu trúc hoặc mẫu ngắn.
 </details>
 
+{% endraw %}
+
+{% include memo.html id="ktl-ban-do-mo-hinh-chuoi-khong-dung" %}
+
+{% raw %}
 ### 2.5. Suy luận nhân quả
 
 **Dùng khi nào:** Dùng khi cần xử lý nội sinh và ước lượng tác động nhân quả. Ví dụ: hoàn tiền có *làm tăng* giao dịch không, quy định mới có đổi hành vi không.
@@ -432,6 +452,11 @@ Giả định chung của khung này là **SUTVA**: can thiệp không lan tỏa
 Xu hướng song song nói về diễn biến của nhóm can thiệp *sau* thời điểm can thiệp trong kịch bản phản thực không bao giờ quan sát được. Event study chỉ kiểm tra giai đoạn *trước* can thiệp nên chỉ là bằng chứng gián tiếp và thường có lực kiểm định yếu.
 </details>
 
+{% endraw %}
+
+{% include memo.html id="ktl-ban-do-mo-hinh-event-study-phang" %}
+
+{% raw %}
 ### 2.6. Machine learning có giám sát
 
 **Dùng khi nào:** Dùng khi cần dự báo `ŷ` chính xác từ dữ liệu dòng–cột (tabular) có nhiều biến, như khách sắp rời bỏ hay gian lận.
@@ -519,6 +544,11 @@ Nhóm này nối suy luận nhân quả (2.5) với học máy (2.6). Ví dụ: 
 Không. Double ML và Causal Forest ở dạng cơ bản chỉ kiểm soát các biến quan sát `X` linh hoạt hơn mà không khử được nhiễu ẩn. Khi nghi ngờ có yếu tố ẩn, bạn vẫn cần thí nghiệm ngẫu nhiên (RCT) hoặc các thiết kế nhân quả ở mục 2.5. Double ML có biến thể kết hợp với IV hay DiD, nhưng khi đó chính thiết kế IV hay DiD mới xử lý nhiễu ẩn.
 </details>
 
+{% endraw %}
+
+{% include memo.html id="ktl-ban-do-mo-hinh-mu-truoc-yeu-to-an" %}
+
+{% raw %}
 ### 2.8. Học không giám sát và phân tích nhân tố
 
 **Dùng khi nào:** Dùng khi không có biến mục tiêu `Y`, cần phân khúc hành vi khách hàng hoặc rút gọn hàng chục câu hỏi khảo sát.
@@ -611,6 +641,11 @@ Nếu lấy trung bình câu hỏi rồi chạy OLS, sai số đo gây *chệch 
 Nên dùng `PLSpredict` (Shmueli et al., 2019). Chỉ số `Q²` từ blindfolding pha trộn cả thông tin trong mẫu lẫn ngoài mẫu nên không phản ánh thuần túy năng lực dự báo ngoài mẫu thật.
 </details>
 
+{% endraw %}
+
+{% include memo.html id="ktl-ban-do-mo-hinh-got-cau-hoi-ave" %}
+
+{% raw %}
 ### 2.10. Deep learning
 
 **Dùng khi nào:** Dùng khi dự báo trên dữ liệu rất lớn hoặc *phi cấu trúc* (unstructured) như văn bản, ảnh vệ tinh và chuỗi tần suất cao.
