@@ -4,7 +4,7 @@ mon: kinh-te-luong
 trang: /thong-ke-kinh-te/kien-thuc/cac-nhom-mo-hinh/
 loai: truc-giac
 the: [nội sinh, phương sai thay đổi, sai số chuẩn]
-thu_tu: 3
+thu_tu: 4
 ---
 **Bản chất.** `β̂` là con số ước lượng tác động; sai số chuẩn cho biết con số đó chắc tới đâu. Phương sai thay đổi (sai số chỗ nhiều chỗ ít) làm sai số chuẩn sai, còn `β̂` trung bình vẫn đúng. Nội sinh (`X` liên quan đến phần sai số, thường do yếu tố ẩn) làm lệch chính `β̂`. Con số gốc đã lệch thì đổi sai số chuẩn hay tăng mẫu đều không cứu được.
 
